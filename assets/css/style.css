@@ -235,3 +235,48 @@ section[id],#result{scroll-margin-top:80px}
 .img-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .img-acts button,.img-acts a{display:block;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
 .img-tip{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+/* ===== panchangam ===== */
+.pc-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0 6px}
+.pc-controls label{margin:0}
+.pc-nav{display:flex;gap:6px}
+.pc-nav button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:10px;padding:9px 10px;cursor:pointer;white-space:nowrap}
+.pc-nav button#pToday{background:var(--maroon);color:#fff}
+@media (max-width:640px){.pc-controls{grid-template-columns:1fr 1fr}.pc-nav{grid-column:1/-1}.pc-nav button{flex:1}}
+.pc-loading{text-align:center;color:var(--muted);padding:30px}
+.pc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--maroon),#4f0a15);color:#fff;border-radius:14px;padding:16px 18px;margin-top:14px}
+.pc-date{font-family:var(--f-head);font-size:22px;margin:0}
+.pc-tamil{margin:2px 0 0;color:var(--gold-soft);font-weight:700}
+.pc-sun{display:flex;gap:14px;font-weight:700;flex-wrap:wrap}
+.pc-nalla{background:#eef8ec;border:1.5px solid #b9dcb2;border-radius:14px;padding:14px 16px;margin:14px 0}
+.pc-nalla h2{margin:0 0 8px;color:#1d5a20;font-family:var(--f-head);font-size:21px}
+.pc-nalla-list{display:flex;flex-wrap:wrap;gap:8px}
+.pc-nalla-list div{background:#fff;border:1px solid #b9dcb2;border-radius:10px;padding:7px 12px}
+.pc-nalla-list b{display:block;color:#1d5a20;font-size:16px}
+.pc-nalla-list span{font-size:13px;color:var(--muted)}
+.pc-avoid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.pc-avoid{grid-template-columns:1fr}}
+.pc-avoid div{background:#fff5f6;border:1px solid #f4c9cf;border-left:5px solid var(--bad);border-radius:12px;padding:10px 14px}
+.pc-avoid span{display:block;font-size:14px;font-weight:700;color:var(--bad)}
+.pc-avoid b{font-size:16.5px}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pc-cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pc-cell span{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.pc-cell b{display:block;font-size:18px;color:var(--maroon);font-family:var(--f-head)}
+.pc-cell small{display:block;font-size:13.5px;color:var(--ink);line-height:1.45;margin-top:2px}
+.pc-share{margin:16px 0}
+.pc-share a{display:flex;justify-content:center;border-radius:12px;padding:13px;font-weight:800;text-decoration:none;font-size:16.5px}
+.pc-gowri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.pc-gowri{grid-template-columns:1fr}}
+.pc-gowri h3{margin:0 0 6px;font-size:16px}
+.pc-gowri ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pc-gowri li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #f3e6cf;font-size:15px}
+.pc-gowri li:last-child{border-bottom:0}
+.pc-gowri li.g-good span:first-child{color:#1d5a20;font-weight:800}
+.pc-gowri li.g-bad span:first-child{color:var(--bad);font-weight:700}
+.pc-gowri li.g-best{background:#f1faef}
+.pc-gowri li.g-live{outline:2px solid var(--gold);outline-offset:-2px;background:#fff7e0}
+.pc-gowri em{font-style:normal;font-size:11px;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 6px;margin-left:4px}
+.pc-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.home-pc{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#fff;border:1.5px solid var(--gold);color:var(--maroon);font-weight:800;text-decoration:none;border-radius:999px;padding:8px 16px}
+@media (max-width:640px){.pc-nalla-list{display:grid;grid-template-columns:1fr 1fr}.pc-nalla-list div{padding:6px 9px}.pc-nalla-list b{font-size:13.5px}.pc-date{font-size:19px}}

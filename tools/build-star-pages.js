@@ -75,7 +75,7 @@ function layout({ prefix, title, desc, canonical, body, schema }) {
 <div class="thoranam" aria-hidden="true"></div>
 <header class="site-head"><div class="wrap head-row">
   <a href="${prefix}" class="brand"><img src="${prefix}assets/img/favicon.svg" alt="" width="40" height="40"><span><b>${BRAND}</b><small>Madhura Thirumana Porutham</small></span></a>
-  <nav class="nav" aria-label="Main"><a href="${prefix}#check">பொருத்தம் பார்</a><a href="${prefix}#guide">10 பொருத்தங்கள்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}#faq">கேள்விகள்</a></nav>
+  <nav class="nav" aria-label="Main"><a href="${prefix}#check">பொருத்தம் பார்</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}#faq">கேள்விகள்</a></nav>
 </div></header>
 <main class="wrap">
 ${body}
@@ -83,7 +83,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="kolam" aria-hidden="true"></div><div class="wrap">
   <p class="foot-brand">${BRAND} · <span>மங்களம் உண்டாகட்டும்</span></p>
-  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
+  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
   <p class="disclaimer">இந்தப் பொருத்தங்கள் பாரம்பரிய ஜோதிட விதிகளின் அடிப்படையில் தகவலுக்காக மட்டுமே. திருமண முடிவுக்கு முன் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டவும்.</p>
   <p class="copy">© Madhura Thirumana Porutham</p>
 </div></footer>
@@ -227,7 +227,7 @@ P.STARS.forEach(s => {
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'index.html'), starPage(s.id));
 });
-const urls = [['/', '1.0', 'weekly'], ['/natchathiram/', '0.9', 'monthly']]
+const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/natchathiram/', '0.9', 'monthly']]
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
   .concat([['/about.html', '0.3', 'yearly'], ['/privacy.html', '0.2', 'yearly'], ['/terms.html', '0.2', 'yearly']]);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
