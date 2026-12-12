@@ -136,6 +136,7 @@
       }).join('') + '</ol>' +
       '<div class="actions">' +
         '<a class="btn-wa" id="waShare" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp-இல் பகிர்</a>' +
+        '<button type="button" class="btn-img" id="imgShare">🖼 படமாகப் பகிர்</button>' +
         '<button type="button" class="btn-sec" id="copyLink">🔗 இணைப்பை நகலெடு</button>' +
         '<button type="button" class="btn-sec" id="printRes">🖨 PDF / அச்சு</button>' +
         '<button type="button" class="btn-sec" id="again">↺ மீண்டும் பார்</button>' +
@@ -157,6 +158,7 @@
       else prompt('Copy link:', url);
       track('share_copy');
     });
+    $('#imgShare').addEventListener('click', function () { openImage(res, names); });
     $('#printRes').addEventListener('click', function () { track('print'); window.print(); });
     $('#again').addEventListener('click', function () { $('#check').scrollIntoView(); });
     var pb = $('#premiumBtn'); if (pb) pb.addEventListener('click', function () { track('premium_click'); });
@@ -183,6 +185,36 @@
       '⭐ மதிப்பெண்: *' + res.score + '/100* · பொருத்தங்கள் ' + res.matched + '/10\n' +
       '📌 ' + res.verdict.ta + '\n\n' + lines.join('\n') +
       '\n\nமுழு விளக்கம் 👇\n' + url;
+  }
+
+  // ---------- result as image ----------
+  function openImage(res, names) {
+    if (!window.ShareCard) return;
+    var btn = $('#imgShare'); var label = btn.innerHTML; btn.innerHTML = '⏳ படம் தயாராகிறது…'; btn.disabled = true;
+    window.ShareCard.make(res, names).then(function (out) {
+      btn.innerHTML = label; btn.disabled = false;
+      var fname = 'madhuraporutham-' + (names.g || 'groom') + '-' + (names.b || 'bride') + '.png';
+      fname = fname.replace(/[^\w\u0B80-\u0BFF.-]+/g, '-');
+      var file = null;
+      try { file = new File([out.blob], fname, { type: 'image/png' }); } catch (e) {}
+      var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+      var m = document.createElement('div');
+      m.className = 'img-modal';
+      m.innerHTML = '<div class="img-box" role="dialog" aria-label="பொருத்தப் படம்"><button class="img-x" aria-label="மூடு">✕</button>' +
+        '<img src="' + out.url + '" alt="பொருத்த முடிவு படம்">' +
+        '<div class="img-acts">' + (canShare ? '<button class="btn-wa" id="imgNative">📲 WhatsApp / Status-இல் பகிர்</button>' : '') +
+        '<a class="btn-sec" id="imgDl" href="' + out.url + '" download="' + fname + '">⬇ படத்தைச் சேமி</a></div>' +
+        (canShare ? '' : '<p class="img-tip">படத்தைச் சேமித்து WhatsApp-இல் அனுப்பலாம் அல்லது Status-இல் வைக்கலாம்.</p>') + '</div>';
+      document.body.appendChild(m);
+      var close = function () { m.remove(); };
+      m.addEventListener('click', function (e) { if (e.target === m) close(); });
+      $('.img-x', m).addEventListener('click', close);
+      $('#imgDl', m).addEventListener('click', function () { track('share_image', { method: 'download' }); });
+      var nb = $('#imgNative', m);
+      if (nb) nb.addEventListener('click', function () {
+        navigator.share({ files: [file], text: 'மதுரா திருமணப் பொருத்தம் – ' + shareUrl(res, names) }).then(function () { track('share_image', { method: 'share' }); }).catch(function () {});
+      });
+    }).catch(function () { btn.innerHTML = label; btn.disabled = false; toast('படம் உருவாக்க முடியவில்லை'); });
   }
 
   function toast(msg) {
