@@ -64,35 +64,6 @@
   <section id="check" class="wrap">
     <form id="matchForm" class="match-form" novalidate>
       <div class="people">
-        <fieldset class="person bride" data-who="b">
-          <legend><span class="ico">👰</span> மணமகள் <small>Bride</small></legend>
-          <label>பெயர் <small>(விருப்பம்)</small>
-            <input type="text" name="bn" maxlength="40" placeholder="எ.கா. மீனாட்சி" autocomplete="off">
-          </label>
-          <div class="mode" role="tablist">
-            <button type="button" class="on" data-mode="star">நட்சத்திரம் தெரியும்</button>
-            <button type="button" data-mode="birth">பிறந்த விவரம்</button>
-          </div>
-          <div class="mode-star">
-            <label>நட்சத்திரம் <small>Star</small>
-              <select name="bstar" required></select>
-            </label>
-            <label>ராசி <small>Rasi</small>
-              <select name="brasi" required></select>
-            </label>
-          </div>
-          <div class="mode-birth" hidden>
-            <div class="row2">
-              <label>பிறந்த தேதி<input type="date" name="bdate"></label>
-              <label>நேரம்<input type="time" name="btime"></label>
-            </div>
-            <label>நேர மண்டலம் <small>Time zone</small><select name="btz" class="tz"></select></label>
-            <p class="calc-out" aria-live="polite"></p>
-          </div>
-        </fieldset>
-
-        <div class="knot" aria-hidden="true">💍</div>
-
         <fieldset class="person groom" data-who="g">
           <legend><span class="ico">🤵</span> மணமகன் <small>Groom</small></legend>
           <label>பெயர் <small>(விருப்பம்)</small>
@@ -116,6 +87,35 @@
               <label>நேரம்<input type="time" name="gtime"></label>
             </div>
             <label>நேர மண்டலம் <small>Time zone</small><select name="gtz" class="tz"></select></label>
+            <p class="calc-out" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <div class="knot" aria-hidden="true">💍</div>
+
+        <fieldset class="person bride" data-who="b">
+          <legend><span class="ico">👰</span> மணமகள் <small>Bride</small></legend>
+          <label>பெயர் <small>(விருப்பம்)</small>
+            <input type="text" name="bn" maxlength="40" placeholder="எ.கா. மீனாட்சி" autocomplete="off">
+          </label>
+          <div class="mode" role="tablist">
+            <button type="button" class="on" data-mode="star">நட்சத்திரம் தெரியும்</button>
+            <button type="button" data-mode="birth">பிறந்த விவரம்</button>
+          </div>
+          <div class="mode-star">
+            <label>நட்சத்திரம் <small>Star</small>
+              <select name="bstar" required></select>
+            </label>
+            <label>ராசி <small>Rasi</small>
+              <select name="brasi" required></select>
+            </label>
+          </div>
+          <div class="mode-birth" hidden>
+            <div class="row2">
+              <label>பிறந்த தேதி<input type="date" name="bdate"></label>
+              <label>நேரம்<input type="time" name="btime"></label>
+            </div>
+            <label>நேர மண்டலம் <small>Time zone</small><select name="btz" class="tz"></select></label>
             <p class="calc-out" aria-live="polite"></p>
           </div>
         </fieldset>

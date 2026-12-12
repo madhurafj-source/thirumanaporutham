@@ -122,8 +122,8 @@
     var html = '<div class="res-card">' +
       '<div class="res-top">' +
         '<div class="ring" style="--p:' + res.score + '"><div><span>மதிப்பெண்</span><b>' + res.score + '</b><span>/ 100</span></div></div>' +
-        '<div><p class="couple">' + bn + ' ❤ ' + gn + '</p>' +
-        '<p class="couple-stars">' + P.STARS[b.star - 1].ta + ' · ' + P.RASIS[b.rasi - 1].ta + ' &nbsp;|&nbsp; ' + P.STARS[g.star - 1].ta + ' · ' + P.RASIS[g.rasi - 1].ta + '</p>' +
+        '<div><p class="couple">' + gn + ' ❤ ' + bn + '</p>' +
+        '<p class="couple-stars">' + P.STARS[g.star - 1].ta + ' · ' + P.RASIS[g.rasi - 1].ta + ' &nbsp;|&nbsp; ' + P.STARS[b.star - 1].ta + ' · ' + P.RASIS[b.rasi - 1].ta + '</p>' +
         '<span class="verdict ' + v.level + '">' + v.ta + '<span class="verdict-en">' + v.en + '</span></span>' +
         '<p class="counts">பொருத்தங்கள்: <b>' + res.matched + ' / 10</b> &nbsp;(உத்தமம் ' + res.uthamam + ', மத்திமம் ' + (res.matched - res.uthamam) + ')</p></div>' +
       '</div>' +
@@ -178,8 +178,8 @@
     var b = res.bride, g = res.groom;
     var lines = res.items.map(function (it) { return (it.status === 'uthamam' ? '✅' : it.status === 'madhyamam' ? '🟡' : '❌') + ' ' + it.info.ta; });
     return '💍 *திருமணப் பொருத்தம்*\n\n' +
-      '👰 ' + (names.b || 'மணமகள்') + ' – ' + P.STARS[b.star - 1].ta + ', ' + P.RASIS[b.rasi - 1].ta + '\n' +
-      '🤵 ' + (names.g || 'மணமகன்') + ' – ' + P.STARS[g.star - 1].ta + ', ' + P.RASIS[g.rasi - 1].ta + '\n\n' +
+      '🤵 ' + (names.g || 'மணமகன்') + ' – ' + P.STARS[g.star - 1].ta + ', ' + P.RASIS[g.rasi - 1].ta + '\n' +
+      '👰 ' + (names.b || 'மணமகள்') + ' – ' + P.STARS[b.star - 1].ta + ', ' + P.RASIS[b.rasi - 1].ta + '\n\n' +
       '⭐ மதிப்பெண்: *' + res.score + '/100* · பொருத்தங்கள் ' + res.matched + '/10\n' +
       '📌 ' + res.verdict.ta + '\n\n' + lines.join('\n') +
       '\n\nமுழு விளக்கம் 👇\n' + url;
