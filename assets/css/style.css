@@ -396,3 +396,16 @@ section[id],#result{scroll-margin-top:80px}
   .p-head{align-items:flex-start}
   .p-name{min-width:0}
 }
+
+/* ===== installable app ===== */
+.install-offer{margin:0 22px 16px;padding:12px 14px;border-radius:12px;background:#fff7e0;border:1.5px solid var(--gold);display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.45}
+.install-offer span{flex:1}
+.install-offer .inst-go{border:0;background:var(--maroon);color:#fff;font:inherit;font-weight:800;border-radius:10px;padding:8px 14px;cursor:pointer}
+.install-offer .inst-x{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px}
+@media (max-width:640px){.install-offer{margin:0 14px 14px}}
+/* when opened from the home-screen icon on iPhone: keep the status-bar area maroon */
+.is-app body{padding-top:env(safe-area-inset-top)}
+.is-app body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--maroon);z-index:30}
+.is-app .site-head{top:env(safe-area-inset-top)}
+.is-app .thoranam{display:none}
+.is-app .sticky-share{bottom:calc(10px + env(safe-area-inset-bottom))}

@@ -1,0 +1,22 @@
+{
+  "name": "மதுரா திருமணப் பொருத்தம்",
+  "short_name": "மதுரா",
+  "description": "திருமணப் பொருத்தம், இன்றைய பஞ்சாங்கம், நல்ல நேரம், முகூர்த்த நாட்கள்",
+  "lang": "ta",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf3e4",
+  "theme_color": "#7a1020",
+  "icons": [
+    { "src": "/assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "பொருத்தம் பார்", "url": "/?source=app#check" },
+    { "name": "இன்றைய பஞ்சாங்கம்", "url": "/panchangam/?source=app" },
+    { "name": "முகூர்த்த நாட்கள்", "url": "/muhurtham/2027/?source=app" }
+  ]
+}

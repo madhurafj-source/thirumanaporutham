@@ -52,7 +52,7 @@ function layout({ prefix, title, desc, canonical, body, schema }) {
 <html lang="ta">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
@@ -63,6 +63,12 @@ function layout({ prefix, title, desc, canonical, body, schema }) {
 <meta property="og:image" content="${SITE}/assets/img/og-image.png">
 <meta name="theme-color" content="#7a1020">
 <link rel="icon" href="${prefix}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/img/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="மதுரா">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;800&family=Noto+Serif+Tamil:wght@600;800&display=swap" rel="stylesheet">

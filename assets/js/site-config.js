@@ -171,6 +171,39 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMenu); else setupMenu();
 
+
+  // ---------- Installable app (PWA) ----------
+  var installEvt = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', function () { track('app_installed'); });
+  if (standalone) { document.documentElement.classList.add('is-app'); track('app_open'); }
+
+  // Fills <div id="installSlot"> (shown under a result) with an install offer, at most once every 10 days
+  window.SiteConfig.offerInstall = function () {
+    var slot = document.getElementById('installSlot');
+    if (!slot || standalone) return;
+    var last = 0; try { last = +localStorage.getItem('pwa_offer') || 0; } catch (e) {}
+    if (Date.now() - last < 10 * 86400000) return;
+    var html;
+    if (installEvt) html = '<span>📲 இந்தத் தளத்தை உங்கள் மொபைலில் <b>App-ஆக</b> வைத்துக்கொள்ளுங்கள்</span><button type="button" class="inst-go">நிறுவு</button>';
+    else if (isIOS) html = '<span>📲 <b>App-ஆகச் சேர்க்க:</b> கீழே உள்ள <b>Share</b> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg> → <b>Add to Home Screen</b></span>';
+    else return;
+    slot.innerHTML = '<div class="install-offer">' + html + '<button type="button" class="inst-x" aria-label="மூடு">✕</button></div>';
+    var remember = function () { try { localStorage.setItem('pwa_offer', String(Date.now())); } catch (e) {} };
+    slot.querySelector('.inst-x').addEventListener('click', function () { remember(); slot.innerHTML = ''; });
+    var go = slot.querySelector('.inst-go');
+    if (go) go.addEventListener('click', function () {
+      remember(); installEvt.prompt();
+      installEvt.userChoice.then(function (c) { track('install_prompt', { outcome: c.outcome }); installEvt = null; slot.innerHTML = ''; });
+    });
+    track('install_offer_shown', { ios: isIOS });
+  };
+
   // Cache-bust every 5 minutes so admin changes appear quickly
   var v = Math.floor(Date.now() / 300000);
   window.SiteConfig.ready = fetch(BASE + 'config/site-config.json?v=' + v)

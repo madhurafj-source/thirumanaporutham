@@ -143,6 +143,7 @@
       '</div>' +
       (pr.enabled ? '<div class="premium"><div><b>' + esc(pr.title || '') + '</b><br><span>' + esc(pr.text || '') + '</span></div>' +
         (pr.link ? '<a href="' + esc(pr.link) + '" target="_blank" rel="noopener" id="premiumBtn">' + esc(pr.buttonText || 'Get report') + ' ' + esc(pr.price || '') + '</a>' : '<span><b>விரைவில்…</b></span>') + '</div>' : '') +
+      '<div id="installSlot"></div>' +
       '<p class="res-note">குறிப்பு: இது நட்சத்திரப் பொருத்தம் மட்டுமே. செவ்வாய் தோஷம், தசா சந்திப்பு போன்றவற்றிற்கு முழு ஜாதகத்தை ஜோதிடரிடம் காட்டவும். பகுதி வாரியாக விதிகள் சிறிது மாறுபடலாம்.</p>' +
     '</div>';
     var box = $('#result');
@@ -165,6 +166,7 @@
 
     history.replaceState(null, '', url.replace(location.origin, '') );
     setupStickyShare();
+    setTimeout(function () { if (window.SiteConfig && window.SiteConfig.offerInstall) window.SiteConfig.offerInstall(); }, 1500);
     if (window.SiteConfig && window.SiteConfig.ready) window.SiteConfig.ready.then(function () { window.SiteConfig.fillDeferred('after_result'); });
   }
 
