@@ -1,0 +1,35 @@
+{
+  "site": {
+    "name": "திருமணப் பொருத்தம்",
+    "contactEmail": "contact@example.com",
+    "announcement": { "enabled": false, "text": "" }
+  },
+  "analytics": {
+    "ga4Id": "",
+    "metaPixelId": ""
+  },
+  "adsense": {
+    "publisherId": "",
+    "autoScript": true
+  },
+  "ads": {
+    "enabled": false,
+    "lazyLoad": true,
+    "slots": {
+      "top":          { "enabled": false, "showOn": "all", "adsenseSlot": "", "code": "", "note": "Below the intro, above the form" },
+      "after_result": { "enabled": false, "showOn": "all", "adsenseSlot": "", "code": "", "note": "After the result & share buttons" },
+      "in_guide":     { "enabled": false, "showOn": "all", "adsenseSlot": "", "code": "", "note": "Inside the 10 porutham guide" },
+      "in_table":     { "enabled": false, "showOn": "all", "adsenseSlot": "", "code": "", "note": "Above the star compatibility table" },
+      "bottom":       { "enabled": false, "showOn": "all", "adsenseSlot": "", "code": "", "note": "Before the footer" }
+    }
+  },
+  "headScripts": [],
+  "premium": {
+    "enabled": false,
+    "title": "முழு ஜாதகப் பொருத்த அறிக்கை",
+    "text": "செவ்வாய் தோஷம், தசா சந்திப்பு, பாவ சாம்யம் உட்பட விரிவான PDF அறிக்கை",
+    "price": "₹99",
+    "buttonText": "அறிக்கை பெற",
+    "link": ""
+  }
+}

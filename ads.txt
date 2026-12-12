@@ -1,0 +1,1 @@
+# Add your Google AdSense line here from the admin panel (Admin → AdSense → Generate ads.txt line)

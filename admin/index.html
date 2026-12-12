@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – Thirumana Porutham</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--m:#7a1020;--g:#d99a14;--bg:#f7f3ec;--ink:#251812;--mut:#6e5a4c;--line:#e6d7bd;--ok:#2f7d32;--bad:#b3122e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--m);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:17px}
+header a{color:#f6dc9a}
+main{max-width:920px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+.card h2{margin:0 0 4px;font-size:18px;color:var(--m)}
+.card > p.d{margin:0 0 12px;color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;margin:10px 0 0;font-size:14px}
+label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=password],input[type=url],select,textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;margin-top:4px;background:#fffdf9}
+textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.sw{display:flex;align-items:center;gap:8px;font-weight:600;margin-top:10px;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--m)}
+button{font:inherit;font-weight:700;border-radius:9px;padding:9px 16px;cursor:pointer;border:1.5px solid var(--m);background:#fff;color:var(--m)}
+button.pri{background:var(--m);color:#fff}
+button.sm{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffdf8}
+.slot h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot h3 code{background:#f3e6cf;padding:1px 6px;border-radius:5px}
+.muted{color:var(--mut);font-size:13px}
+pre{background:#1e1712;color:#f6dc9a;padding:12px;border-radius:10px;overflow:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-all}
+.status{padding:10px 14px;border-radius:10px;margin:0 0 14px;font-weight:600}
+.status.ok{background:#e5f4e2;color:#1d5a20}.status.err{background:#fde3e6;color:#8c0f22}.status.info{background:#fff2d6;color:#7a4b00}
+.savebar{position:sticky;bottom:0;background:rgba(247,243,236,.96);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.hs{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--m)}
+ol li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><b>⚙ Porutham Admin</b><span><a href="../" target="_blank">View site ↗</a> · <a href="../?adslots=1" target="_blank">Preview ad positions ↗</a></span></header>
+<main>
+  <div id="status" class="status info">Connect to your GitHub repository to load the settings.</div>
+
+  <!-- CONNECT -->
+  <section class="card" id="connectCard">
+    <h2>1. Connect to GitHub</h2>
+    <p class="d">Your site is static (GitHub Pages), so settings are saved as a file in your repo. Saving here makes a commit; the live site updates in about 1–2 minutes.</p>
+    <div class="grid">
+      <label>GitHub username / org<input type="text" id="owner" placeholder="your-username"></label>
+      <label>Repository name<input type="text" id="repo" placeholder="porutham-site"></label>
+      <label>Branch<input type="text" id="branch" value="main"></label>
+      <label>Access token <small>(fine-grained, this repo only, Contents: Read &amp; write)</small><input type="password" id="token" placeholder="github_pat_…" autocomplete="off"></label>
+    </div>
+    <label class="sw"><input type="checkbox" id="remember"> Remember token on this device (only on your own computer)</label>
+    <div class="row"><button class="pri" id="connectBtn">Connect &amp; load settings</button><button id="logoutBtn">Forget token</button></div>
+    <details style="margin-top:12px"><summary>How do I create the token?</summary>
+      <ol class="muted">
+        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+        <li>Repository access: <b>Only select repositories</b> → choose this site's repo.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>. Nothing else.</li>
+        <li>Set an expiry (e.g. 90 days), generate, and paste it above. Never put the token in any file in the repo.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div id="editor" hidden>
+    <!-- ANALYTICS -->
+    <section class="card">
+      <h2>2. Google Analytics (GA4)</h2>
+      <p class="d">Paste your Measurement ID. The tracking code is added to every page automatically, and these events are sent: <code>porutham_check</code>, <code>share_whatsapp</code>, <code>share_copy</code>, <code>print</code>, <code>shared_link_open</code>, <code>star_from_birth</code>, <code>premium_click</code>.</p>
+      <label>GA4 Measurement ID <small>(analytics.google.com → Admin → Data streams → Web → "G-XXXXXXXXXX")</small><input type="text" id="ga4Id" placeholder="G-XXXXXXXXXX"></label>
+      <details style="margin-top:10px"><summary>Ready-to-use code that will be added</summary>
+        <pre id="gaCode"></pre>
+        <button class="sm" id="copyGa">Copy code</button> <span class="muted">You don't need to paste this anywhere — it's here so you can verify it or use it on another site.</span>
+      </details>
+      <label style="margin-top:16px">Meta (Facebook) Pixel ID <small>(optional – to measure Facebook/Instagram ad campaigns)</small><input type="text" id="metaPixelId" placeholder="123456789012345"></label>
+      <p class="muted">Note: Meta no longer shows ads on websites (Audience Network is app-only since 2020). Use the Pixel to track people coming from your own Facebook/Instagram ads.</p>
+    </section>
+
+    <!-- ADSENSE -->
+    <section class="card">
+      <h2>3. Google AdSense</h2>
+      <p class="d">Apply at adsense.google.com with your custom domain. Once approved, paste your Publisher ID.</p>
+      <label>Publisher ID<input type="text" id="pubId" placeholder="ca-pub-1234567890123456"></label>
+      <label class="sw"><input type="checkbox" id="autoScript" checked> Load AdSense script on every page (needed for site verification, Auto ads and manual units)</label>
+      <label>ads.txt <small>(served at yourdomain.com/ads.txt – auto-filled from the Publisher ID)</small><textarea id="adsTxt" style="min-height:70px"></textarea></label>
+      <div class="row"><button class="sm" id="genAdsTxt">Generate ads.txt line from Publisher ID</button></div>
+    </section>
+
+    <!-- SLOTS -->
+    <section class="card">
+      <h2>4. Ad placements</h2>
+      <p class="d">Ads only appear in these 5 fixed spots — never as pop-ups, never over the form. Each spot has reserved space so the page doesn't jump. For AdSense, just put the <b>ad unit's slot ID</b>; for any other network, paste its full code.</p>
+      <label class="sw"><input type="checkbox" id="adsEnabled"> <span>Ads ON (master switch)</span></label>
+      <label class="sw"><input type="checkbox" id="lazyLoad" checked> Lazy-load ads (load only when the user scrolls near them – faster site)</label>
+      <div id="slots"></div>
+    </section>
+
+    <!-- HEAD SCRIPTS -->
+    <section class="card">
+      <h2>5. Other scripts (advanced)</h2>
+      <p class="d">Any extra verification tag or script for the &lt;head&gt; (e.g. Google Search Console, Microsoft Clarity, a consent banner). Only paste code from services you trust.</p>
+      <div id="heads"></div>
+      <button class="sm" id="addHead">+ Add script</button>
+    </section>
+
+    <!-- PREMIUM -->
+    <section class="card">
+      <h2>6. Paid report (for later)</h2>
+      <p class="d">Shows a box under each result. Use a Razorpay / Instamojo / Cashfree <b>payment page link</b> — works without a server.</p>
+      <label class="sw"><input type="checkbox" id="prEnabled"> Show paid-report box</label>
+      <div class="grid">
+        <label>Title<input type="text" id="prTitle"></label>
+        <label>Price text<input type="text" id="prPrice" placeholder="₹99"></label>
+        <label>Description<input type="text" id="prText"></label>
+        <label>Button text<input type="text" id="prBtn"></label>
+      </div>
+      <label>Payment link <small>(empty = shows "coming soon")</small><input type="url" id="prLink" placeholder="https://rzp.io/l/…"></label>
+    </section>
+
+    <!-- SITE -->
+    <section class="card">
+      <h2>7. Site</h2>
+      <label class="sw"><input type="checkbox" id="anEnabled"> Show announcement bar at top</label>
+      <label>Announcement text<input type="text" id="anText" placeholder="எ.கா. புதிய வசதி: பிறந்த தேதி மூலம் நட்சத்திரம் கண்டுபிடிக்கலாம்!"></label>
+      <label>Contact email<input type="text" id="email"></label>
+      <div class="row"><button class="sm" id="backup">⬇ Download settings backup (JSON)</button></div>
+    </section>
+  </div>
+</main>
+<div class="savebar" id="savebar" hidden><span class="muted" id="dirty"></span><button class="pri" id="saveBtn">💾 Save &amp; publish</button></div>
+<script src="admin.js"></script>
+</body>
+</html>
