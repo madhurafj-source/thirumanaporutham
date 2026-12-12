@@ -1,0 +1,42 @@
+# Daily SEO plan – madhuraporutham.com (Dec 2026 – Jan 2027)
+
+Rules for every task:
+- Tamil-first content, accurate. Porutham data comes from assets/js/porutham.js, panchangam data from assets/js/panchangam.js.
+  Any other fact (festival dates, muhurtham dates, traditions) must be checked against at least one reliable web source. Never invent.
+- New SEO pages are linked ONLY from the site footer (owner's rule), plus sitemap.xml. Never add to the top menu or homepage body.
+- Generated pages are built by tools/build-star-pages.js (extend it). Run with NODE_PATH pointing at astronomy-engine.
+- Every page: unique <title> + meta description, canonical URL, BreadcrumbList + FAQPage schema, 3–5 FAQs, internal links to related pages, ad slots (data-place="top", "in_guide", "bottom"), CTA to /#check.
+- Test in headless Chrome (no console errors, no broken internal links) before pushing.
+
+| # | Task | Status |
+|---|------|--------|
+| 1 | Rasi hub /rasi/ + 4 rasi porutham pages (மேஷம், ரிஷபம், மிதுனம், கடகம்) | todo |
+| 2 | 4 rasi pages (சிம்மம், கன்னி, துலாம், விருச்சிகம்) | todo |
+| 3 | 4 rasi pages (தனுசு, மகரம், கும்பம், மீனம்) | todo |
+| 4 | /porutham/rajju/ – ரஜ்ஜு பொருத்தம் full guide with star table | todo |
+| 5 | /porutham/vedhai/ + /porutham/ganam/ | todo |
+| 6 | /porutham/yoni/ + /porutham/dinam/ | todo |
+| 7 | /porutham/rasi-porutham/ + /porutham/rasi-athipathi/ | todo |
+| 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | todo |
+| 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | todo |
+| 10 | Monthly muhurtham pages May–Aug 2027 | todo |
+| 11 | Monthly muhurtham pages Sep–Dec 2027 | todo |
+| 12 | /rahu-kalam/ – ராகு காலம் weekly table (Chennai) + explanation | todo |
+| 13 | /emagandam/ + /kuligai/ pages | todo |
+| 14 | /gowri-panchangam/ – full weekly Gowri table + explanation | todo |
+| 15 | /chandrashtamam/ – this month's chandrashtamam dates for all 12 rasis (computed) | todo |
+| 16 | Article: செவ்வாய் தோஷம் என்றால் என்ன (verified sources) | todo |
+| 17 | Article: ராகு கேது தோஷம் (verified sources) | todo |
+| 18 | Article: ஒரே நட்சத்திரம் திருமணம் செய்யலாமா (from engine rules) | todo |
+| 19 | Article: பொருத்தம் எத்தனை இருக்க வேண்டும் | todo |
+| 20 | Article: நட்சத்திரம் கண்டுபிடிப்பது எப்படி (birth details) | todo |
+| 21 | Star-pair pages batch 1: most searched pairs (e.g. rohini-uthiram) – 20 pages, unique computed content | todo |
+| 22 | Star-pair pages batch 2 – 20 pages | todo |
+| 23 | Star-pair pages batch 3 – 20 pages | todo |
+| 24 | Technical: per-page OG images (share card style), image alt text, lazy fonts, Lighthouse fixes | todo |
+| 25 | Technical: internal linking pass (related pages blocks), breadcrumbs everywhere, 404 links | todo |
+| 26 | Article: திருமணத்திற்கு முன் ஜாதகத்தில் பார்க்க வேண்டியவை | todo |
+| 27 | Article: தமிழ் மாதங்களும் திருமணமும் (ஆடி, மார்கழி ஏன் இல்லை) | todo |
+| 28 | 2027 Tamil festival dates page (verified against 2 sources) | todo |
+| 29 | Content refresh: improve the 5 weakest pages, add FAQs | todo |
+| 30 | Monthly report summary in tools/seo-log.md + next-month plan | todo |
