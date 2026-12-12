@@ -131,7 +131,7 @@
       '<div class="must"><div class="' + (res.rajjuOk ? 'y' : 'n') + '">' + (res.rajjuOk ? '✓' : '✗') + ' ரஜ்ஜு</div><div class="' + (res.vedhaiOk ? 'y' : 'n') + '">' + (res.vedhaiOk ? '✓' : '✗') + ' வேதை</div></div>' +
       '<ol class="p-list">' + res.items.map(function (it) {
         return '<li class="p-item ' + it.status + '"><div class="p-head"><span class="p-name">' + it.info.ta + (it.info.mandatory ? '<span class="mand">கட்டாயம்</span>' : '') +
-          '<small>' + it.info.en + '</small></span><span class="tag ' + it.status + '">' + ICON[it.status] + ' ' + it.label.ta + '</span></div>' +
+          '<small>' + it.info.en + '</small></span><span class="tag ' + it.status + '">' + ICON[it.status] + ' ' + (it.status === 'none' ? 'இல்லை' : it.label.ta) + '</span></div>' +
           '<p class="p-why">' + it.ta + '</p><p class="p-about">' + it.info.about + '</p></li>';
       }).join('') + '</ol>' +
       '<div class="actions">' +
@@ -164,6 +164,7 @@
     var pb = $('#premiumBtn'); if (pb) pb.addEventListener('click', function () { track('premium_click'); });
 
     history.replaceState(null, '', url.replace(location.origin, '') );
+    setupStickyShare();
     if (window.SiteConfig && window.SiteConfig.ready) window.SiteConfig.ready.then(function () { window.SiteConfig.fillDeferred('after_result'); });
   }
 
@@ -185,6 +186,37 @@
       '⭐ மதிப்பெண்: *' + res.score + '/100* · பொருத்தங்கள் ' + res.matched + '/10\n' +
       '📌 ' + res.verdict.ta + '\n\n' + lines.join('\n') +
       '\n\nமுழு விளக்கம் 👇\n' + url;
+  }
+
+  // ---------- mobile sticky share bar (only while the result is on screen) ----------
+  var stickyIO = null;
+  function setupStickyShare() {
+    var bar = $('#stickyShare');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'stickyShare'; bar.className = 'sticky-share';
+      bar.innerHTML = '<button type="button" data-act="wa">📲 WhatsApp</button><button type="button" data-act="img">🖼 படமாகப் பகிர்</button>';
+      document.body.appendChild(bar);
+      bar.addEventListener('click', function (e) {
+        var act = e.target.closest('button') && e.target.closest('button').dataset.act;
+        if (act === 'wa') { var w = $('#waShare'); if (w) { window.open(w.href, '_blank'); track('share_whatsapp', { from: 'sticky' }); } }
+        if (act === 'img') { var im = $('#imgShare'); if (im) im.click(); }
+      });
+    }
+    if (stickyIO || !('IntersectionObserver' in window)) return;
+    stickyIO = new IntersectionObserver(function (en) {
+      var actions = $('.actions');
+      var resVisible = en.some(function (x) { return x.target.id === 'result' && x.isIntersecting; });
+      var actVisible = actions && actions.getBoundingClientRect().top < window.innerHeight && actions.getBoundingClientRect().bottom > 0;
+      bar.classList.toggle('show', resVisible && !actVisible);
+    }, { threshold: [0, 0.05] });
+    stickyIO.observe($('#result'));
+    window.addEventListener('scroll', function () {
+      var r = $('#result').getBoundingClientRect(), actions = $('.actions');
+      if (!actions) return;
+      var ar = actions.getBoundingClientRect();
+      var show = r.top < window.innerHeight * 0.6 && r.bottom > 80 && !(ar.top < window.innerHeight && ar.bottom > 0);
+      bar.classList.toggle('show', show);
+    }, { passive: true });
   }
 
   // ---------- result as image ----------
@@ -279,8 +311,12 @@
   $('#guideGrid').innerHTML = P.ORDER.map(function (k, i) {
     var inf = P.INFO[k];
     return '<article class="g-card"><span class="g-num">' + (i + 1) + '</span><h3>' + inf.ta + (inf.mandatory ? ' <span class="mand">கட்டாயம்</span>' : '') +
-      '<small>' + inf.en + ' – ' + inf.aboutEn + '</small></h3><p>' + GUIDE[k][0] + '</p><div class="how">📐 ' + GUIDE[k][1] + '</div></article>';
+      '<small>' + inf.en + ' – ' + inf.aboutEn + '</small></h3><p>' + GUIDE[k][0] + '</p><button type="button" class="g-more">மேலும் படிக்க ▾</button><div class="how">📐 ' + GUIDE[k][1] + '</div></article>';
   }).join('');
+
+  $$('.g-more').forEach(function (b) {
+    b.addEventListener('click', function () { var c = b.closest('.g-card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'சுருக்கு ▴' : 'மேலும் படிக்க ▾'; });
+  });
 
   // ---------- star table ----------
   var ttWho = $('#ttWho'), ttStar = $('#ttStar'), ttRasi = $('#ttRasi'), ttTable = $('#ttTable');

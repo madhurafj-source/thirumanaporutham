@@ -151,6 +151,26 @@
     if (bar && a && a.enabled && a.text) { bar.textContent = a.text; bar.hidden = false; }
   }
 
+
+  // Mobile menu: adds a ☰ button that opens the existing top menu on small screens
+  function setupMenu() {
+    var nav = document.querySelector('.site-head .nav'), row = document.querySelector('.site-head .head-row');
+    if (!nav || !row || row.querySelector('.menu-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-label', 'மெனு'); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    row.appendChild(btn);
+    var close = function () { nav.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open); btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMenu); else setupMenu();
+
   // Cache-bust every 5 minutes so admin changes appear quickly
   var v = Math.floor(Date.now() / 300000);
   window.SiteConfig.ready = fetch(BASE + 'config/site-config.json?v=' + v)
