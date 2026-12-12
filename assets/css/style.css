@@ -280,3 +280,19 @@ section[id],#result{scroll-margin-top:80px}
 .pc-note{font-size:13px;color:var(--muted);margin:8px 0 0}
 .home-pc{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#fff;border:1.5px solid var(--gold);color:var(--maroon);font-weight:800;text-decoration:none;border-radius:999px;padding:8px 16px}
 @media (max-width:640px){.pc-nalla-list{display:grid;grid-template-columns:1fr 1fr}.pc-nalla-list div{padding:6px 9px}.pc-nalla-list b{font-size:13.5px}.pc-date{font-size:19px}}
+
+/* ===== muhurtham ===== */
+.mu-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mu-jump a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:700;font-size:14.5px}
+.mu-jump a b{background:var(--maroon);color:#fff;border-radius:999px;padding:0 7px;font-size:12.5px;margin-left:3px}
+.mu-month{scroll-margin-top:80px}
+.mu-month h2{font-family:var(--f-head);color:var(--maroon);font-size:22px;margin:26px 0 8px;border-bottom:2px solid var(--gold-soft);padding-bottom:4px}
+.mu-month h2 small{font-family:var(--f-body);color:var(--muted);font-size:14px;font-weight:600}
+.mu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mu-day{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);transition:box-shadow .15s}
+.mu-day:hover{box-shadow:var(--shadow)}
+.mu-num{flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--maroon),#4f0a15);color:var(--gold-soft);font-family:var(--f-head);font-size:24px;font-weight:800;display:grid;place-items:center}
+.mu-info b{display:block;font-size:15.5px}
+.mu-info span{display:block;font-size:14px;color:#1d5a20;font-weight:700}
+.mu-info small{display:block;font-size:13px;color:var(--muted)}
+.mu-none{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);margin:0}

@@ -83,7 +83,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="kolam" aria-hidden="true"></div><div class="wrap">
   <p class="foot-brand">${BRAND} · <span>மங்களம் உண்டாகட்டும்</span></p>
-  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
+  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
   <p class="disclaimer">இந்தப் பொருத்தங்கள் பாரம்பரிய ஜோதிட விதிகளின் அடிப்படையில் தகவலுக்காக மட்டுமே. திருமண முடிவுக்கு முன் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டவும்.</p>
   <p class="copy">© Madhura Thirumana Porutham</p>
 </div></footer>
@@ -218,16 +218,79 @@ function hubPage() {
     canonical: url, body, schema });
 }
 
+
+// ---------- 2027 muhurtham dates page ----------
+// Valarpirai subha muhurtham dates as published in Tamil calendars (Tamil date as printed there).
+const MUHURTHAM_2027 = `2027-01-20 தை 6|2027-02-08 தை 25|2027-02-10 தை 27|2027-02-11 தை 28|2027-02-18 மாசி 6|2027-03-10 மாசி 26|2027-03-11 மாசி 27|2027-03-17 பங்குனி 3|2027-03-18 பங்குனி 4|2027-04-11 பங்குனி 28|2027-04-12 பங்குனி 29|2027-04-18 சித்திரை 5|2027-05-09 சித்திரை 26|2027-05-12 சித்திரை 29|2027-05-16 வைகாசி 2|2027-05-17 வைகாசி 3|2027-05-19 வைகாசி 5|2027-06-07 வைகாசி 24|2027-06-10 வைகாசி 27|2027-06-13 வைகாசி 30|2027-06-17 ஆனி 2|2027-07-05 ஆனி 20|2027-07-09 ஆனி 24|2027-07-14 ஆனி 29|2027-09-03 ஆவணி 17|2027-09-05 ஆவணி 19|2027-09-12 ஆவணி 26|2027-09-13 ஆவணி 27|2027-11-01 ஐப்பசி 15|2027-11-05 ஐப்பசி 19|2027-11-10 ஐப்பசி 24|2027-11-11 ஐப்பசி 25|2027-12-02 கார்த்திகை 16|2027-12-08 கார்த்திகை 22|2027-12-09 கார்த்திகை 23`.split('|');
+const MONTHS_TA = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
+
+function muhurthamPage() {
+  require(path.join(ROOT, 'assets/js/panchangam.js'));
+  const prefix = '../../', url = SITE + '/muhurtham/2027/';
+  const CHENNAI = { lat: 13.0827, lon: 80.2707, tz: 5.5 };
+  const rows = MUHURTHAM_2027.map(l => {
+    const [d, tm, td] = l.split(' ');
+    const r = globalThis.Panchangam.compute(d, CHENNAI);
+    return { d, tm, td, m: +d.slice(5, 7) - 1, day: +d.slice(8), wd: r.weekdayTa, tithi: r.tithi.name, nak: r.nakshatram.name };
+  });
+  const byMonth = {};
+  rows.forEach(r => (byMonth[r.m] = byMonth[r.m] || []).push(r));
+  const noDates = { 7: 'ஆடி மாதம் – திருமணங்கள் நடத்துவது வழக்கமில்லை', 9: 'புரட்டாசி மாதம் – திருமணங்கள் நடத்துவது வழக்கமில்லை' };
+  const months = MONTHS_TA.map((mn, i) => {
+    const list = byMonth[i];
+    return `<section class="mu-month"><h2>${mn} 2027 <small>${list ? list.length + ' நாட்கள்' : '–'}</small></h2>` +
+      (list ? '<div class="mu-grid">' + list.map(r =>
+        `<a class="mu-day" href="${prefix}panchangam/?date=${r.d}&city=chennai"><span class="mu-num">${r.day}</span><span class="mu-info"><b>${mn} ${r.day}, ${r.wd}</b><span>${r.tm} ${r.td} · வளர்பிறை</span><small>${r.tithi} · ${r.nak}</small></span></a>`).join('') + '</div>'
+        : `<p class="mu-none">${noDates[i] || 'இம்மாதம் வளர்பிறை முகூர்த்த நாட்கள் இல்லை'}</p>`) + '</section>';
+  }).join('');
+
+  const counts = MONTHS_TA.map((mn, i) => byMonth[i] ? mn + ' ' + byMonth[i].map(r => r.day).join(', ') : null).filter(Boolean);
+  const share = '💍 *2027 திருமண முகூர்த்த நாட்கள் (வளர்பிறை)*\n\n' + counts.join('\n') + '\n\nமுழு விவரம் 👇\n' + url;
+
+  const faq = [
+    ['2027-இல் எத்தனை வளர்பிறை முகூர்த்த நாட்கள் உள்ளன?', `2027-இல் மொத்தம் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் உள்ளன. மே, ஜூன் மாதங்களில் அதிக நாட்கள் உள்ளன.`],
+    ['எந்த மாதங்களில் திருமணம் நடத்துவதில்லை?', 'தமிழ் மரபில் ஆடி, புரட்டாசி, மார்கழி மாதங்களில் பொதுவாகத் திருமணங்கள் நடத்தப்படுவதில்லை. அதனால் 2027 ஆகஸ்ட், அக்டோபர் மாதங்களில் முகூர்த்த நாட்கள் இல்லை.'],
+    ['வளர்பிறை முகூர்த்தம் ஏன் சிறந்தது?', 'சந்திரன் வளரும் வளர்பிறை காலம் புதிய தொடக்கங்களுக்கு உகந்தது என்று கருதப்படுவதால், திருமணத்திற்கு வளர்பிறை முகூர்த்தமே முதல் தேர்வாக உள்ளது.'],
+    ['முகூர்த்த நேரம் (லக்னம்) எப்படித் தெரிந்துகொள்வது?', 'நாள் முடிவான பின், மணமக்களின் ஜாதகத்தைக் கொண்டு குடும்ப ஜோதிடர் சரியான லக்ன நேரத்தைக் குறித்துக் கொடுப்பார். ராகு காலம், எமகண்டம் தவிர்க்கப்பட வேண்டும்.']
+  ];
+  const schema = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: BRAND, item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: '2027 திருமண முகூர்த்த நாட்கள்', item: url }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+  ];
+  const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › 2027 முகூர்த்த நாட்கள்</nav>
+<article class="star-page">
+  <h1 class="sp-title">2027 திருமண முகூர்த்த நாட்கள்<small>Tamil Marriage Muhurtham Dates 2027 · Valarpirai</small></h1>
+  <p class="sp-lead">2027-ஆம் ஆண்டின் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் – தமிழ்த் தேதி, கிழமை, திதி, நட்சத்திரத்துடன். ஒரு நாளைத் தொட்டால் அன்றைய முழு பஞ்சாங்கமும் (ராகு காலம், நல்ல நேரம்) கிடைக்கும்.</p>
+  <div class="mu-jump">${MONTHS_TA.map((mn, i) => byMonth[i] ? `<a href="#m${i + 1}">${mn} <b>${byMonth[i].length}</b></a>` : '').join('')}</div>
+  <div class="pc-share"><a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share)}">📲 2027 முகூர்த்த நாட்களை WhatsApp-இல் பகிர்</a></div>
+  <div class="ad-slot" data-place="top"></div>
+  ${months.replace(/<section class="mu-month"><h2>(\S+) 2027/g, (m0, mn) => m0.replace('<section class="mu-month">', `<section class="mu-month" id="m${MONTHS_TA.indexOf(mn) + 1}">`))}
+  <div class="ad-slot" data-place="in_guide"></div>
+  <div class="sp-cta"><div><b>நாள் குறிக்கும் முன் பொருத்தம் பார்த்தீர்களா?</b><br><span>மணமக்களின் நட்சத்திரம் கொடுத்து 10 பொருத்தமும் மதிப்பெண்ணுடன் இலவசமாகப் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+  <h2 class="sp-h">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
+  <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  <p class="pc-note">தேதிகள் தமிழ்ப் பஞ்சாங்கக் காலண்டர்களில் வெளியிடப்பட்டவை; திதி, நட்சத்திரம் சென்னை சூரிய உதயத்தின்படி. ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப மாறுபடலாம் – இறுதி முடிவுக்கு ஜோதிடரை அணுகவும். தேய்பிறை முகூர்த்த நாட்கள் விரைவில் சேர்க்கப்படும்.</p>
+</article>`;
+  return layout({ prefix, title: '2027 திருமண முகூர்த்த நாட்கள் | Tamil Marriage Muhurtham Dates 2027 – ' + BRAND,
+    desc: `2027 வளர்பிறை சுப முகூர்த்த நாட்கள் – ${rows.length} திருமண நாட்கள், தமிழ்த் தேதி, கிழமை, திதி, நட்சத்திரத்துடன். Tamil marriage muhurtham dates 2027 list.`,
+    canonical: url, body, schema });
+}
+
 // ---- write ----
 const outDir = path.join(ROOT, 'natchathiram');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'index.html'), hubPage());
+fs.mkdirSync(path.join(ROOT, 'muhurtham/2027'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'muhurtham/2027/index.html'), muhurthamPage());
 P.STARS.forEach(s => {
   const d = path.join(outDir, SLUGS[s.id - 1]);
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'index.html'), starPage(s.id));
 });
-const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/natchathiram/', '0.9', 'monthly']]
+const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly']]
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
   .concat([['/about.html', '0.3', 'yearly'], ['/privacy.html', '0.2', 'yearly'], ['/terms.html', '0.2', 'yearly']]);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
