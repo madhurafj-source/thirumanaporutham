@@ -177,7 +177,7 @@
   function shareText(res, names, url) {
     var b = res.bride, g = res.groom;
     var lines = res.items.map(function (it) { return (it.status === 'uthamam' ? '✅' : it.status === 'madhyamam' ? '🟡' : '❌') + ' ' + it.info.ta; });
-    return '💍 *திருமணப் பொருத்தம்*\n\n' +
+    return '💍 *மதுரா திருமணப் பொருத்தம்*\n\n' +
       '🤵 ' + (names.g || 'மணமகன்') + ' – ' + P.STARS[g.star - 1].ta + ', ' + P.RASIS[g.rasi - 1].ta + '\n' +
       '👰 ' + (names.b || 'மணமகள்') + ' – ' + P.STARS[b.star - 1].ta + ', ' + P.RASIS[b.rasi - 1].ta + '\n\n' +
       '⭐ மதிப்பெண்: *' + res.score + '/100* · பொருத்தங்கள் ' + res.matched + '/10\n' +
