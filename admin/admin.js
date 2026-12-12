@@ -54,8 +54,19 @@
     sessionStorage.setItem('pa_tok', t);
     if ($('remember').checked) localStorage.setItem('pa_tok', t); else localStorage.removeItem('pa_tok');
     status('Loading…');
-    Promise.all([gh(CFG_PATH), gh(ADS_PATH)]).then(function (res) {
-      if (!res[0]) throw new Error(CFG_PATH + ' not found in this repo/branch.');
+    var owner = $('owner').value.trim(), repo = $('repo').value.trim(), branch = $('branch').value.trim();
+    var hdr = { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' };
+    // Check the token and repo access first, so the error message is clear
+    fetch('https://api.github.com/repos/' + owner + '/' + repo, { headers: hdr, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('The token is invalid or expired. Create a new token and paste it again.');
+      if (r.status === 404) throw new Error('Repository "' + owner + '/' + repo + '" not found for this token. Check the spelling, and make sure the token\'s "Repository access" includes this repository.');
+      if (!r.ok) throw new Error('GitHub error ' + r.status);
+      return r.json();
+    }).then(function (info) {
+      if (info.permissions && !info.permissions.push) throw new Error('The token can read but not save. Set "Contents" to "Read and write" in the token\'s permissions.');
+      return Promise.all([gh(CFG_PATH), gh(ADS_PATH)]);
+    }).then(function (res) {
+      if (!res[0]) throw new Error(CFG_PATH + ' not found on branch "' + branch + '". Check the branch name (usually main).');
       state.cfgSha = res[0].sha; state.cfg = JSON.parse(b64dec(res[0].content));
       state.adsSha = res[1] ? res[1].sha : null; state.ads = res[1] ? b64dec(res[1].content) : '';
       fill();
