@@ -41,8 +41,10 @@
       btn.addEventListener('click', function () {
         $$('.mode button', fs).forEach(function (b) { b.classList.toggle('on', b === btn); });
         var birth = btn.dataset.mode === 'birth';
+        fs.dataset.mode = birth ? 'birth' : 'star';
         $('.mode-birth', fs).hidden = !birth;
-        if (birth) loadAstro();
+        $('.mode-star', fs).hidden = birth;   // birth mode: no need to pick star/rasi
+        if (birth) { loadAstro(); calcFor(fs.dataset.who, true); }
       });
     });
   });
@@ -74,24 +76,32 @@
     var edge = Math.min(within, span - within) < 0.25; // ~ within 30 min of a star change
     return { star: star, pada: pada, rasi: Math.floor(sid / 30) + 1, edge: edge };
   }
-  $$('.calc').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var w = btn.dataset.who, out = btn.nextElementSibling;
-      var d = form[w + 'date'].value, tm = form[w + 'time'].value, tz = parseFloat(form[w + 'tz'].value);
-      if (!d) { out.className = 'calc-out warn'; out.textContent = 'பிறந்த தேதியைக் கொடுக்கவும்.'; return; }
-      out.className = 'calc-out'; out.textContent = 'கணக்கிடுகிறது…';
-      loadAstro().then(function () {
-        var r = moonStar(d, tm, tz);
-        form[w + 'star'].value = r.star;
-        rasiOptions(form[w + 'rasi'], r.star);
-        form[w + 'rasi'].value = r.rasi;
-        out.className = 'calc-out' + (r.edge || !tm ? ' warn' : '');
-        out.innerHTML = '✓ ' + P.STARS[r.star - 1].ta + ' – ' + r.pada + 'ஆம் பாதம், ' + P.RASIS[r.rasi - 1].ta + ' ராசி' +
-          (!tm ? '<br>⚠ நேரம் கொடுக்கவில்லை – நண்பகல் 12 மணி என எடுக்கப்பட்டது.' : '') +
-          (r.edge ? '<br>⚠ நட்சத்திரம் மாறும் நேரத்திற்கு அருகில் – ஜாதகத்துடன் சரிபார்க்கவும்.' : '');
-        $('.mode button[data-mode="star"]', btn.closest('.person')).click();
-        track('star_from_birth');
-      }).catch(function () { out.className = 'calc-out warn'; out.textContent = 'கணக்கீடு ஏற்றப்படவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.'; });
+  // Auto-calculate the star whenever birth date / time / zone changes
+  function calcFor(w, quiet) {
+    var fs = $('.person[data-who="' + w + '"]'), out = $('.calc-out', fs);
+    var d = form[w + 'date'].value, tm = form[w + 'time'].value, tz = parseFloat(form[w + 'tz'].value);
+    if (!d) {
+      out.className = 'calc-out' + (quiet ? '' : ' warn');
+      out.textContent = quiet ? 'பிறந்த தேதி, நேரம் கொடுத்தால் நட்சத்திரம் தானாக வரும்.' : 'பிறந்த தேதியைக் கொடுக்கவும்.';
+      return Promise.resolve(false);
+    }
+    out.className = 'calc-out'; out.textContent = 'கணக்கிடுகிறது…';
+    return loadAstro().then(function () {
+      var r = moonStar(d, tm, tz);
+      form[w + 'star'].value = r.star;
+      rasiOptions(form[w + 'rasi'], r.star);
+      form[w + 'rasi'].value = r.rasi;
+      out.className = 'calc-out found' + (r.edge || !tm ? ' warn' : '');
+      out.innerHTML = '<span class="found-star">⭐ ' + P.STARS[r.star - 1].ta + ' நட்சத்திரம் · ' + r.pada + 'ஆம் பாதம் · ' + P.RASIS[r.rasi - 1].ta + ' ராசி</span>' +
+        (!tm ? '<br>⚠ நேரம் கொடுக்கவில்லை – நண்பகல் 12 மணி என எடுக்கப்பட்டது.' : '') +
+        (r.edge ? '<br>⚠ நட்சத்திரம் மாறும் நேரத்திற்கு அருகில் – ஜாதகத்துடன் சரிபார்க்கவும்.' : '');
+      track('star_from_birth');
+      return true;
+    }).catch(function () { out.className = 'calc-out warn'; out.textContent = 'கணக்கீடு ஏற்றப்படவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.'; return false; });
+  }
+  ['b', 'g'].forEach(function (w) {
+    ['date', 'time', 'tz'].forEach(function (f) {
+      form[w + f].addEventListener('change', function () { calcFor(w, true); });
     });
   });
 
@@ -183,6 +193,19 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('#formErr'); err.textContent = '';
+    var pending = ['b', 'g'].filter(function (w) { return $('.person[data-who="' + w + '"]').dataset.mode === 'birth'; });
+    if (pending.length) {
+      Promise.all(pending.map(function (w) { return calcFor(w, false); })).then(function (oks) {
+        if (oks.every(Boolean)) doMatch();
+        else err.textContent = 'பிறந்த தேதியைக் கொடுக்கவும்.';
+      });
+      return;
+    }
+    doMatch();
+  });
+
+  function doMatch() {
+    var err = $('#formErr');
     var bs = form.bstar.value, br = form.brasi.value, gs = form.gstar.value, gr = form.grasi.value;
     if (!bs || !br) { err.textContent = 'மணமகளின் நட்சத்திரம் மற்றும் ராசியைத் தேர்ந்தெடுக்கவும்.'; return; }
     if (!gs || !gr) { err.textContent = 'மணமகனின் நட்சத்திரம் மற்றும் ராசியைத் தேர்ந்தெடுக்கவும்.'; return; }
@@ -191,7 +214,7 @@
     track('porutham_check', { score: res.score, matched: res.matched, verdict: res.verdict.level });
     $('#result').scrollIntoView({ behavior: 'smooth' });
     $('#result').focus({ preventScroll: true });
-  });
+  }
 
   // load shared link
   (function fromUrl() {
