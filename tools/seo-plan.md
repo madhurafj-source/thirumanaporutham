@@ -10,9 +10,9 @@ Rules for every task:
 
 | # | Task | Status |
 |---|------|--------|
-| 1 | Rasi hub /rasi/ + 4 rasi porutham pages (மேஷம், ரிஷபம், மிதுனம், கடகம்) | todo |
-| 2 | 4 rasi pages (சிம்மம், கன்னி, துலாம், விருச்சிகம்) | todo |
-| 3 | 4 rasi pages (தனுசு, மகரம், கும்பம், மீனம்) | todo |
+| 1 | Rasi hub /rasi/ + 4 rasi porutham pages (மேஷம், ரிஷபம், மிதுனம், கடகம்) | done 2026-12-13 |
+| 2 | 4 rasi pages (சிம்மம், கன்னி, துலாம், விருச்சிகம்) | done 2026-12-13 |
+| 3 | 4 rasi pages (தனுசு, மகரம், கும்பம், மீனம்) – set RASI_BUILT = 12 in tools/build-star-pages.js and rebuild | todo |
 | 4 | /porutham/rajju/ – ரஜ்ஜு பொருத்தம் full guide with star table | todo |
 | 5 | /porutham/vedhai/ + /porutham/ganam/ | todo |
 | 6 | /porutham/yoni/ + /porutham/dinam/ | todo |
