@@ -126,8 +126,8 @@
 
   function collect() {
     var c = JSON.parse(JSON.stringify(state.cfg));
-    c.analytics = { ga4Id: $('ga4Id').value.trim(), metaPixelId: $('metaPixelId').value.trim() };
-    c.adsense = { publisherId: $('pubId').value.trim(), autoScript: $('autoScript').checked };
+    c.analytics = Object.assign({}, c.analytics || {}, { ga4Id: $('ga4Id').value.trim(), metaPixelId: $('metaPixelId').value.trim() });
+    c.adsense = Object.assign({}, c.adsense || {}, { publisherId: $('pubId').value.trim(), autoScript: $('autoScript').checked });
     c.ads = c.ads || {};
     c.ads.enabled = $('adsEnabled').checked;
     c.ads.lazyLoad = $('lazyLoad').checked;
@@ -139,7 +139,7 @@
     c.headScripts = Array.prototype.map.call(document.querySelectorAll('.hs'), function (el) {
       return { name: el.querySelector('.h-name').value.trim(), enabled: el.querySelector('.h-en').checked, code: el.querySelector('.h-code').value.trim() };
     }).filter(function (h) { return h.code; });
-    c.premium = { enabled: $('prEnabled').checked, title: $('prTitle').value, text: $('prText').value, price: $('prPrice').value, buttonText: $('prBtn').value, link: $('prLink').value.trim() };
+    c.premium = Object.assign({}, c.premium || {}, { enabled: $('prEnabled').checked, title: $('prTitle').value, text: $('prText').value, price: $('prPrice').value, buttonText: $('prBtn').value, link: $('prLink').value.trim() });
     c.site = c.site || {};
     c.site.announcement = { enabled: $('anEnabled').checked, text: $('anText').value };
     c.site.contactEmail = $('email').value.trim();
