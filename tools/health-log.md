@@ -1,0 +1,5 @@
+# Weekly health check log
+
+| Date | Checks run | Problems found | Fixes made |
+|------|-----------|----------------|------------|
+| 2026-12-13 | Rebuild (clean, 45 URLs); live: 45/45 sitemap URLs 200, robots/ads/manifest/sw/favicon OK, all 44 same-site links on tested pages 200; browser (1200 + 390px) on 14 pages: no JS errors/failed requests, Tamil renders, porutham form gives result, panchangam shows times; SEO on all 45 pages (title/desc/canonical/JSON-LD/dupes/orphans/menu rule); content check on /kovil/thirumanancheri/ (sources listed, no image, spot-check found no copied text) | 1) /kovil/thirumanancheri/ scrolled sideways on mobile (fact boxes 439px wide on 390px screen). 2) about/privacy/terms had no canonical tag. 3) http:// does NOT redirect to https:// (Enforce HTTPS off). 4) https://www.madhuraporutham.com shows a certificate error (cert is *.github.io, not www) | 1) CSS: .sp-facts mobile grid uses minmax(0,1fr) + overflow-wrap (all 45 pages re-tested at 390px). 2) Added canonical to about.html, privacy.html, terms.html. 3+4) need owner (GitHub Pages settings) |
