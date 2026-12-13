@@ -191,7 +191,7 @@ function starPage(star) {
 
   <h2 class="sp-h">${s.ta} நட்சத்திரத்திற்குப் பொருந்தாத நட்சத்திரங்கள்</h2>
   <div class="avoid">
-    <div><h3>ஒரே ரஜ்ஜு – ${P.RAJJU_NAME[rajju].ta}</h3><p>${sameRajju.map(x => `<a href="${prefix}natchathiram/${SLUGS[x.id - 1]}/">${x.ta}</a>`).join(', ')}</p><small>ஒரே ரஜ்ஜுவில் உள்ள நட்சத்திரங்களுக்கு ரஜ்ஜு பொருத்தம் இல்லை; ${P.RAJJU_NAME[rajju].eff}.</small></div>
+    <div><h3>ஒரே ரஜ்ஜு – ${P.RAJJU_NAME[rajju].ta}</h3><p>${sameRajju.map(x => `<a href="${prefix}natchathiram/${SLUGS[x.id - 1]}/">${x.ta}</a>`).join(', ')}</p><small>ஒரே ரஜ்ஜுவில் உள்ள நட்சத்திரங்களுக்கு ரஜ்ஜு பொருத்தம் இல்லை; ${P.RAJJU_NAME[rajju].eff}. <a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம் முழு விளக்கம் →</a></small></div>
     <div><h3>வேதை நட்சத்திரம்</h3><p>${vedhai.map(x => `<a href="${prefix}natchathiram/${SLUGS[x.id - 1]}/">${x.ta}</a>`).join(', ') || '–'}</p><small>வேதை நட்சத்திரங்கள் ஒன்றையொன்று பாதிப்பதாகக் கருதப்படுகிறது.</small></div>
   </div>
 
@@ -218,6 +218,7 @@ function hubPage() {
   <h1 class="sp-title">27 நட்சத்திரப் பொருத்தம் பட்டியல்<small>Natchathira Porutham List for Marriage</small></h1>
   <p class="sp-lead">உங்கள் நட்சத்திரத்தைத் தேர்ந்தெடுத்தால், அதற்குப் பொருந்தும் நட்சத்திரங்கள், தவிர்க்க வேண்டிய நட்சத்திரங்கள், ராசி, கணம், யோனி, ரஜ்ஜு விவரங்கள் அனைத்தும் கிடைக்கும். எல்லாம் தமிழ் மரபின் 10 பொருத்த விதிகளின்படி கணக்கிடப்பட்டவை.</p>
   <div class="hub-grid">${cards}</div>
+  <p class="star-link"><a href="${prefix}porutham/rajju/">ஒவ்வொரு நட்சத்திரத்தின் ரஜ்ஜு – ரஜ்ஜு பொருத்தம் அட்டவணை →</a></p>
   <div class="sp-cta"><div><b>இருவரின் நட்சத்திரமும் தெரியுமா?</b><br><span>நேரடியாக 10 பொருத்தமும் மதிப்பெண்ணுடன் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
 </article>`;
   const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '27 நட்சத்திரப் பொருத்தம் பட்டியல்', url,
@@ -290,7 +291,7 @@ function muhurthamPage() {
 
 // ---------- Rasi porutham pages (/rasi/ hub + /rasi/<slug>/) ----------
 // Pages are published in batches (seo-plan tasks 1–3): raise RASI_BUILT to 12 for the last batch.
-const RASI_BUILT = 8;
+const RASI_BUILT = 12;
 const RASI_SLUGS = P.RASIS.map(r => r.en.toLowerCase());
 const rasiBuilt = id => id <= RASI_BUILT;
 const ST_HTML = {
@@ -453,7 +454,7 @@ function rasiPage(rasi) {
   <h2 class="sp-h">${r.ta} ராசிப் பெண்ணுக்கு ராசிப் பொருத்தம் இல்லாதவை</h2>
   <div class="avoid">
     <div><h3>ராசிப் பொருத்தம் இல்லை</h3><p>${noneB.join(', ') || '–'}</p><small>பெண் ராசியிலிருந்து 2 முதல் 6 வரையிலான ராசிகள், அதிபதி வேறான 8ஆம் ராசி ஆகியவை ராசிப் பொருத்தம் இல்லாதவையாகக் கொள்ளப்படுகின்றன.</small></div>
-    <div><h3>நினைவில் கொள்ள</h3><p>ராசி பொருந்தினாலும் ரஜ்ஜு இல்லையெனில் விலக்கு</p><small>ரஜ்ஜு, வேதை இரண்டும் நட்சத்திரத்தைப் பொறுத்தவை – அவை இல்லாத ஜோடி பொதுவாகப் பரிந்துரைக்கப்படுவதில்லை.</small></div>
+    <div><h3>நினைவில் கொள்ள</h3><p>ராசி பொருந்தினாலும் ரஜ்ஜு இல்லையெனில் விலக்கு</p><small>ரஜ்ஜு, வேதை இரண்டும் நட்சத்திரத்தைப் பொறுத்தவை – அவை இல்லாத ஜோடி பொதுவாகப் பரிந்துரைக்கப்படுவதில்லை. <a href="${prefix}porutham/rajju/">ரஜ்ஜு அட்டவணை →</a></small></div>
   </div>
 
   ${faqHtml(faq)}
@@ -511,6 +512,84 @@ function rasiHubPage() {
     canonical: url, body, schema });
 }
 
+// ---------- Porutham guide: /porutham/rajju/ (all facts from porutham.js) ----------
+const RAJJU_ORDER = ['siras', 'kanda', 'nabhi', 'kati', 'pada'];
+const RAJJU_PART = { siras: 'தலை', kanda: 'கழுத்து', nabhi: 'வயிறு (நாபி)', kati: 'தொடை (இடுப்பு)', pada: 'பாதம்' };
+function rajjuPage() {
+  const prefix = '../../', url = SITE + '/porutham/rajju/';
+  const groups = {};
+  P.STARS.forEach(s => (groups[P.rajjuOf(s.id)] = groups[P.rajjuOf(s.id)] || []).push(s));
+  const starLink = s => `<a href="${prefix}natchathiram/${SLUGS[s.id - 1]}/">${s.ta}</a>`;
+  const names = k => groups[k].map(s => s.ta).join(', ');
+  // share of all ordered star pairs (27 × 27) that fall in the same rajju – computed with the engine
+  let same = 0;
+  P.STARS.forEach(a => P.STARS.forEach(b => { if (P.match({ star: a.id, rasi: P.rasisForStar(a.id)[0] }, { star: b.id, rasi: P.rasisForStar(b.id)[0] }).items[8].status === 'none') same++; }));
+  const pct = Math.round(same / 729 * 100);
+  const info = P.INFO.rajju;
+  // example pairs straight from the engine
+  const ex = (b, g) => { const r = P.match({ star: b, rasi: P.rasisForStar(b)[0] }, { star: g, rasi: P.rasisForStar(g)[0] }); return { r, q: `b=${b}.${P.rasisForStar(b)[0]}&g=${g}.${P.rasisForStar(g)[0]}` }; };
+  const examples = [[4, 13], [4, 12], [5, 23], [1, 2]].map(([b, g]) => ({ b, g, ...ex(b, g) }));
+
+  const cards = RAJJU_ORDER.map(k => `<div><h3>${P.RAJJU_NAME[k].ta} <small>${P.RAJJU_NAME[k].en}</small></h3><p>${groups[k].map(starLink).join(', ')}</p><small>உடல் பகுதி: ${RAJJU_PART[k]} · ஒரே ரஜ்ஜு என்றால்: ${P.RAJJU_NAME[k].eff}.</small></div>`).join('');
+  const table = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th><th>நட்சத்திரம்</th><th>ரஜ்ஜு</th><th>ஒரே ரஜ்ஜு (தவிர்க்க வேண்டியவை)</th></tr></thead><tbody>` +
+    P.STARS.map(s => { const k = P.rajjuOf(s.id); return `<tr><td>${s.id}</td><td>${starLink(s)} <small>${s.en}</small></td><td>${P.RAJJU_NAME[k].ta}</td><td>${groups[k].filter(o => o.id !== s.id).map(o => o.ta).join(', ')}</td></tr>`; }).join('') +
+    '</tbody></table></div>';
+  const seq = P.STARS.slice(0, 9).map(s => P.RAJJU_NAME[P.rajjuOf(s.id)].ta.split(' ')[0]).join(' → ');
+  const exTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண்</th><th>ஆண்</th><th>ரஜ்ஜு</th><th>மதிப்பெண்</th><th></th></tr></thead><tbody>` +
+    examples.map(e => `<tr><td>${S(e.b).ta}</td><td>${S(e.g).ta}</td><td>${e.r.rajjuOk ? '<span class="yes">✔ வெவ்வேறு ரஜ்ஜு</span>' : '<span class="no">✘ ஒரே ரஜ்ஜு</span>'}<br><small>${P.RAJJU_NAME[e.r.items[8].rajjuB].ta} / ${P.RAJJU_NAME[e.r.items[8].rajjuG].ta}</small></td><td class="sc"><b>${e.r.score}</b></td><td><a class="mini-btn" href="${prefix}?${e.q}#result">விவரம் →</a></td></tr>`).join('') +
+    '</tbody></table></div>';
+
+  const faq = [
+    ['ரஜ்ஜு பொருத்தம் என்றால் என்ன?', `27 நட்சத்திரங்களும் தலை, கழுத்து, வயிறு, தொடை, பாதம் என ஐந்து ரஜ்ஜுகளாகப் பிரிக்கப்பட்டுள்ளன. மணமகன், மணமகள் இருவரின் நட்சத்திரமும் வெவ்வேறு ரஜ்ஜுவில் இருந்தால் ரஜ்ஜு பொருத்தம் உண்டு; ஒரே ரஜ்ஜு என்றால் பொருத்தம் இல்லை. இது ${info.about.replace(' – மிக முக்கியமானது', '')} பற்றியது என்பதால் 10 பொருத்தங்களில் மிக முக்கியமானதாகக் கருதப்படுகிறது.`],
+    ['ரஜ்ஜு பொருத்தம் இல்லாமல் திருமணம் செய்யலாமா?', 'பாரம்பரியமாக ரஜ்ஜு பொருத்தம் இல்லாதபோது மற்ற பொருத்தங்கள் இருந்தாலும் திருமணம் செய்வது வழக்கமில்லை. சில ஜோதிடர்கள் சில விதிவிலக்குகளைக் கூறுவதுண்டு – அதனால் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டி முடிவு செய்யவும்.'],
+    ['சிரசு ரஜ்ஜு நட்சத்திரங்கள் எவை?', `${names('siras')} ஆகிய மூன்று நட்சத்திரங்கள் சிரசு (தலை) ரஜ்ஜு. மற்ற நான்கு ரஜ்ஜுகளிலும் தலா ஆறு நட்சத்திரங்கள் உள்ளன.`],
+    ['இருவருக்கும் ஒரே நட்சத்திரம் என்றால் ரஜ்ஜு பொருத்தம் உண்டா?', 'ஒரே நட்சத்திரம் என்றால் இருவரும் தானாகவே ஒரே ரஜ்ஜுவில் வருவார்கள்; ஆகவே ரஜ்ஜு பொருத்தம் இல்லை. ஏக நட்சத்திர விதிகள் தனியாகப் பார்க்கப்படுவதால், ஜோதிடரின் ஆலோசனை அவசியம்.'],
+    ['என் நட்சத்திரம் எந்த ரஜ்ஜு என்று எப்படித் தெரிந்துகொள்வது?', 'மேலுள்ள அட்டவணையில் உங்கள் நட்சத்திரத்தைப் பாருங்கள். நட்சத்திரம் தெரியாவிட்டால், முகப்புப் பக்கத்தில் பிறந்த தேதி, நேரம், ஊர் கொடுத்தால் நட்சத்திரமும் ரஜ்ஜுவும் தானாகக் கணக்கிடப்படும்.']
+  ];
+  const schema = [crumbSchema([[BRAND, SITE + '/'], ['ரஜ்ஜு பொருத்தம்', url]]), faqSchema(faq)];
+  const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › ரஜ்ஜு பொருத்தம்</nav>
+<article class="star-page">
+  <h1 class="sp-title">ரஜ்ஜு பொருத்தம் – 27 நட்சத்திரங்களின் ரஜ்ஜு அட்டவணை<small>Rajju Porutham Chart in Tamil</small></h1>
+  <p class="sp-lead">திருமணப் பொருத்தத்தில் பார்க்கப்படும் 10 பொருத்தங்களில் <b>ரஜ்ஜு பொருத்தம்</b> மிக முக்கியமானது; இது ${info.about.split(' – ')[0]} பற்றியது. இருவரின் நட்சத்திரமும் ஒரே ரஜ்ஜுவில் இருக்கக் கூடாது என்பதே அடிப்படை விதி. உங்கள் நட்சத்திரம் எந்த ரஜ்ஜு, எந்த நட்சத்திரங்களைத் தவிர்க்க வேண்டும் என்பதைக் கீழே பார்க்கலாம்.</p>
+
+  <div class="sp-facts">
+    <div><span>ரஜ்ஜு வகைகள்</span><b>5 (சிரசு, கண்டம், நாபி, தொடை, பாதம்)</b></div>
+    <div><span>பொருத்தம் உண்டு</span><b>இருவரும் வெவ்வேறு ரஜ்ஜு</b></div>
+    <div><span>பொருத்தம் இல்லை</span><b>இருவரும் ஒரே ரஜ்ஜு</b></div>
+    <div><span>எங்கள் மதிப்பெண்ணில் எடை</span><b>${WEIGHTS_RAJJU} / 100 (அதிகபட்சம்)</b></div>
+    <div><span>ஒரே ரஜ்ஜு வாய்ப்பு</span><b>சுமார் ${pct}% நட்சத்திர ஜோடிகள்</b></div>
+  </div>
+
+  <div class="sp-cta"><div><b>உங்கள் ஜோடிக்கு ரஜ்ஜு உள்ளதா?</b><br><span>இருவரின் நட்சத்திரம் கொடுத்து ரஜ்ஜு, வேதை உட்பட 10 பொருத்தமும் மதிப்பெண்ணுடன் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+
+  <h2 class="sp-h">ஐந்து ரஜ்ஜுகளும் அவற்றின் நட்சத்திரங்களும்</h2>
+  <p class="muted-note">நட்சத்திரத்தைத் தொட்டால் அதன் முழுப் பொருத்தப் பட்டியல் கிடைக்கும்.</p>
+  <div class="avoid">${cards}</div>
+
+  <h2 class="sp-h">ரஜ்ஜு எப்படி அமைகிறது?</h2>
+  <p>அசுவினி முதல் ஆயில்யம் வரையிலான முதல் ஒன்பது நட்சத்திரங்கள் இந்த வரிசையில் வருகின்றன: <b>${seq}</b>. அதாவது பாதத்திலிருந்து தலை வரை ஏறி, மீண்டும் பாதம் வரை இறங்குகிறது. இதே ஒன்பது வரிசை மகம் முதல் கேட்டை வரையிலும், மூலம் முதல் ரேவதி வரையிலும் மீண்டும் வருகிறது. இதனால் சிரசு ரஜ்ஜுவில் மூன்று நட்சத்திரங்களும் மற்ற நான்கு ரஜ்ஜுகளில் தலா ஆறு நட்சத்திரங்களும் உள்ளன.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">27 நட்சத்திரங்களின் ரஜ்ஜு அட்டவணை</h2>
+  <p class="muted-note">நான்காவது நெடுவரிசையில் உள்ள நட்சத்திரங்களுடன் ரஜ்ஜு பொருத்தம் இல்லை.</p>
+  ${table}
+
+  <h2 class="sp-h">உதாரண ஜோடிகள்</h2>
+  <p class="muted-note">எங்கள் பொருத்தக் கணிப்பான் தந்த முடிவுகள்; "விவரம்" அழுத்தினால் 10 பொருத்தமும் தெரியும்.</p>
+  ${exTable}
+  <p>ரஜ்ஜு இல்லாத ஜோடிக்கு மற்ற பொருத்தங்கள் அதிகம் இருந்தாலும், எங்கள் கணிப்பான் "ரஜ்ஜு பொருத்தம் இல்லை – பொதுவாகப் பரிந்துரைக்கப்படுவதில்லை" என்றே முடிவு கூறும். இது தமிழ்நாட்டில் பரவலாகப் பின்பற்றப்படும் வழக்கத்தைப் பின்பற்றியது; ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப ஜோதிடர்கள் மாறுபடலாம்.</p>
+
+  ${faqHtml(faq)}
+  <p class="star-link"><a href="${prefix}natchathiram/">27 நட்சத்திரப் பொருத்தம் பட்டியல் →</a> · <a href="${prefix}rasi/">12 ராசிப் பொருத்தம் →</a></p>
+</article>`;
+  return layout({ prefix, title: 'ரஜ்ஜு பொருத்தம் என்றால் என்ன? 27 நட்சத்திர ரஜ்ஜு அட்டவணை | Rajju Porutham Chart',
+    desc: '✓ சிரசு, கண்ட, நாபி, தொடை, பாத ரஜ்ஜு – எந்த நட்சத்திரம் எந்த ரஜ்ஜு ✓ உங்கள் நட்சத்திரத்துடன் ஒரே ரஜ்ஜு வரும் நட்சத்திரங்கள் ✓ முழு விளக்கம் தமிழில், இலவசம். Rajju porutham chart in Tamil.',
+    canonical: url, body, schema });
+}
+const WEIGHTS_RAJJU = (() => { const it = P.match({ star: 1, rasi: 1 }, { star: 3, rasi: 1 }).items[8]; return it.weight; })();
+
 // ---- write ----
 fs.mkdirSync(path.join(ROOT, 'rasi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'rasi/index.html'), rasiHubPage());
@@ -529,8 +608,10 @@ P.STARS.forEach(s => {
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'index.html'), starPage(s.id));
 });
+fs.mkdirSync(path.join(ROOT, 'porutham/rajju'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'porutham/rajju/index.html'), rajjuPage());
 const kovilUrls = require('./kovil.js')({ ROOT, SITE, BRAND, layout });
-const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly']]
+const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly']]
   .concat(RASI_SLUGS.filter((sl, i) => rasiBuilt(i + 1)).map(sl => ['/rasi/' + sl + '/', '0.8', 'monthly']))
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
   .concat(kovilUrls)
