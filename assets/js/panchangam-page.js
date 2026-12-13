@@ -81,7 +81,7 @@
         cell('பிரம்ம முகூர்த்தம்', range(r.brahma, tz, ds), 'அதிகாலை வழிபாட்டுக்கு உகந்தது') +
       '</div>' +
 
-      '<div class="pc-share"><a class="btn-wa" id="pcWa" target="_blank" rel="noopener" href="#">📲 இன்றைய பஞ்சாங்கம் WhatsApp-இல் பகிர்</a></div>' +
+      '<div class="pc-share"><a class="btn-wa" id="pcWa" target="_blank" rel="noopener" href="#">📲 இன்றைய பஞ்சாங்கம் WhatsApp-இல் பகிர்</a><button type="button" class="btn-img" id="pcImg">🖼 படமாகப் பகிர் (Status-க்கு)</button></div>' +
 
       '<h2 class="sp-h">கௌரி பஞ்சாங்கம்</h2><div class="pc-gowri"><div><h3>☀ பகல்</h3><ul>' + r.gowriDay.map(gRow).join('') + '</ul></div>' +
       '<div><h3>🌙 இரவு</h3><ul>' + r.gowriNight.map(gRow).join('') + '</ul></div></div>' +
@@ -99,11 +99,38 @@
       'தினமும் பஞ்சாங்கம் பார்க்க 👇\n' + url;
     $('#pcWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     $('#pcWa').addEventListener('click', function () { if (window.SiteConfig) window.SiteConfig.track('share_panchangam'); });
+    window.__pc = { r: r, city: c };
+    $('#pcImg').addEventListener('click', function () { openCard(r, c, dateLabel); });
 
     $('#pTitleDate').textContent = isToday ? 'இன்று' : dateLabel;
     history.replaceState(null, '', '?date=' + ds + '&city=' + c.id);
     if (window.SiteConfig) window.SiteConfig.track('panchangam_view', { city: c.id, day: isToday ? 'today' : 'other' });
     document.title = (isToday ? 'இன்றைய' : dateLabel) + ' பஞ்சாங்கம் – நல்ல நேரம், ராகு காலம் | மதுரா';
+  }
+
+  function openCard(r, c, dateLabel) {
+    if (!window.PanchangamCard) return;
+    var btn = $('#pcImg'), label = btn.innerHTML; btn.innerHTML = '⏳ படம் தயாராகிறது…'; btn.disabled = true;
+    window.PanchangamCard.make(r, c.ta).then(function (out) {
+      btn.innerHTML = label; btn.disabled = false;
+      var fname = 'panchangam-' + r.date + '-' + c.id + '.png', file = null;
+      try { file = new File([out.blob], fname, { type: 'image/png' }); } catch (e) {}
+      var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+      var m = document.createElement('div'); m.className = 'img-modal';
+      m.innerHTML = '<div class="img-box" role="dialog" aria-label="பஞ்சாங்கப் படம்"><button class="img-x" aria-label="மூடு">✕</button><img src="' + out.url + '" alt="இன்றைய பஞ்சாங்கம் படம்"><div class="img-acts">' +
+        (canShare ? '<button class="btn-wa" id="pcNative">📲 WhatsApp / Status-இல் பகிர்</button>' : '') +
+        '<a class="btn-sec" id="pcDl" href="' + out.url + '" download="' + fname + '">⬇ படத்தைச் சேமி</a></div>' +
+        (canShare ? '' : '<p class="img-tip">படத்தைச் சேமித்து WhatsApp Status-இல் வைக்கலாம்.</p>') + '</div>';
+      document.body.appendChild(m);
+      var close = function () { m.remove(); };
+      m.addEventListener('click', function (e) { if (e.target === m) close(); });
+      m.querySelector('.img-x').addEventListener('click', close);
+      m.querySelector('#pcDl').addEventListener('click', function () { if (window.SiteConfig) window.SiteConfig.track('share_panchangam_image', { method: 'download' }); });
+      var nb = m.querySelector('#pcNative');
+      if (nb) nb.addEventListener('click', function () {
+        navigator.share({ files: [file], text: 'இன்றைய பஞ்சாங்கம் – ' + location.origin + '/panchangam/' }).then(function () { if (window.SiteConfig) window.SiteConfig.track('share_panchangam_image', { method: 'share' }); }).catch(function () {});
+      });
+    }).catch(function () { btn.innerHTML = label; btn.disabled = false; });
   }
 
   function go() {
