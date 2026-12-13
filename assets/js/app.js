@@ -26,7 +26,7 @@
     var st = form[w + 'star'], ra = form[w + 'rasi'];
     starOptions(st, true);
     rasiOptions(ra, '');
-    st.addEventListener('change', function () { rasiOptions(ra, st.value); });
+    st.addEventListener('change', function () { rasiOptions(ra, st.value); if (!window.__starPicked) { window.__starPicked = 1; track('star_selected', { who: w }); } });
   });
 
   // time zones
@@ -281,6 +281,17 @@
     $('#result').scrollIntoView({ behavior: 'smooth' });
     $('#result').focus({ preventScroll: true });
   }
+
+  // visitors from ads: jump straight to the form (unless they opened a shared result)
+  (function adLanding() {
+    var q = new URLSearchParams(location.search);
+    var fromAd = q.get('utm_medium') === 'paid_social' || q.has('fbclid') || /facebook|instagram|ig/i.test(q.get('utm_source') || '');
+    if (!fromAd || q.get('b') || location.hash) return;
+    document.documentElement.classList.add('from-ad');
+    var go = function () { var f = $('#check'); if (f) f.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    track('ad_landing');
+  })();
 
   // load shared link
   (function fromUrl() {

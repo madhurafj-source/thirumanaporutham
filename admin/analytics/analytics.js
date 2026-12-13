@@ -187,7 +187,7 @@
     var k = [['Visitors', 'activeUsers', num], ['New visitors', 'newUsers', num], ['Visits', 'sessions', num], ['Page views', 'screenPageViews', num],
       ['Engaged visits', 'engagementRate', pct], ['Avg. visit time', 'averageSessionDuration', dur]];
     D.kpiHtml = k.map(function (x) { return '<div class="kpi"><span>' + x[0] + '</span><b>' + x[2](cur[x[1]]) + '</b>' + delta(cur[x[1]] || 0, prev[x[1]] || 0) + '</div>'; }).join('');
-    paintKpis();
+    paintKpis(); paintFunnel();
   }
   function paintKpis() {
     var extra = '';
@@ -208,13 +208,17 @@
     paintKpis();
     var labels = { porutham_check: 'பொருத்தம் பார்த்தவை', share_whatsapp: 'WhatsApp share', share_image: 'Image card share', share_copy: 'Link copied', share_panchangam: 'Panchangam share',
       shared_link_open: 'Opened a shared link', star_from_birth: 'Star from birth details', print: 'Print / PDF', panchangam_view: 'Panchangam views', app_installed: 'App installed', app_open: 'Opened as app',
-      install_offer_shown: 'Install offer shown', premium_click: 'Paid report click', page_view: 'Page views', session_start: 'Visits', first_visit: 'First visits', user_engagement: 'Engagement pings', scroll: 'Scrolled 90%', click: 'Outbound clicks', form_start: 'Form started' };
+      install_offer_shown: 'Install offer shown', premium_click: 'Paid report click', star_selected: 'Started choosing a star', ad_landing: 'Ad visitor taken to form', page_view: 'Page views', session_start: 'Visits', first_visit: 'First visits', user_engagement: 'Engagement pings', scroll: 'Scrolled 90%', click: 'Outbound clicks', form_start: 'Form started' };
     var list = Object.keys(cur).map(function (k) { return { name: labels[k] ? labels[k] + ' <small class="muted">' + k + '</small>' : k, c: cur[k], u: users[k], p: prev[k] || 0 }; })
       .sort(function (a, b) { return b.c - a.c; });
     table('events', [['Action', 'name'], ['Count', function (r) { return num(r.c); }], ['Users', function (r) { return num(r.u); }], ['vs prev', function (r) { return delta(r.c, r.p); }]], list, { limit: 30, barCol: 'c' });
-    // funnel
+    D.funnelUsers = users;
+    paintFunnel();
+  }
+  function paintFunnel() {
+    var users = D.funnelUsers; if (!users) return;
     var base = D.users || users.session_start || 0;
-    var steps = [['Visitors', base], ['Checked a porutham', users.porutham_check || 0], ['Shared (WhatsApp / image)', (users.share_whatsapp || 0) + (users.share_image || 0)],
+    var steps = [['Visitors', base], ['Started choosing a star', users.star_selected || 0], ['Checked a porutham', users.porutham_check || 0], ['Shared (WhatsApp / image)', (users.share_whatsapp || 0) + (users.share_image || 0)],
       ['Opened a shared link', users.shared_link_open || 0], ['Installed the app', users.app_installed || 0]];
     $('funnel').innerHTML = steps.map(function (s) {
       var p = base ? s[1] / base : 0;
