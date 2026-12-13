@@ -6,6 +6,7 @@ Rules for every task:
 - New SEO pages are linked ONLY from the site footer (owner's rule), plus sitemap.xml. Never add to the top menu or homepage body.
 - Generated pages are built by tools/build-star-pages.js (extend it). Run with NODE_PATH pointing at astronomy-engine.
 - Every page: unique <title> + meta description, canonical URL, BreadcrumbList + FAQPage schema, 3–5 FAQs, internal links to related pages, ad slots (data-place="top", "in_guide", "bottom"), CTA to /#check.
+- Titles & meta descriptions are written for CLICKS (owner's request): title = main Tamil keyword first + benefit (e.g. "– பொருந்தும் நட்சத்திரங்கள் பட்டியல்"), short English keyword at the end. Description = 2–3 "✓" benefit points in Tamil (முற்றிலும் இலவசம், முழு விவரம் தமிழில், மதிப்பெண்ணுடன், WhatsApp-இல் பகிரலாம் ONLY if the page really has a WhatsApp share button) + a short English keyword phrase; keep it under ~160 characters' worth of text, and every claim must be true for that page. Live/daily values (times) must be inside an element with data-nosnippet.
 - Test in headless Chrome (no console errors, no broken internal links) before pushing.
 
 | # | Task | Status |

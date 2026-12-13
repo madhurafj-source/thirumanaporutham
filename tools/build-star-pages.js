@@ -140,8 +140,8 @@ function starPage(star) {
     return (groups.length > 1 ? `<h3 class="sub-h">${s.ta} ${padaLabel(g)} (${R(g.rasi).ta} ராசி)</h3>` : '') + matchTable(rows, prefix, star, g.rasi, asBride, 12);
   }).join('');
 
-  const title = `${s.ta} நட்சத்திரம் திருமணப் பொருத்தம் | ${s.en} Natchathiram Porutham`;
-  const desc = `${s.ta} நட்சத்திரத்திற்குப் பொருந்தும் நட்சத்திரங்கள், தவிர்க்க வேண்டியவை, ராசி, கணம், யோனி, ரஜ்ஜு விவரம். ${s.en} natchathiram marriage matching list – free.`;
+  const title = `${s.ta} நட்சத்திரம் பொருத்தம் – பொருந்தும் நட்சத்திரங்கள் பட்டியல் | ${s.en} Porutham`;
+  const desc = `✓ ${s.ta} நட்சத்திரத்திற்குப் பொருந்தும் & பொருந்தாத நட்சத்திரங்கள் – ஆண், பெண் இருவருக்கும் மதிப்பெண்ணுடன் ✓ ரஜ்ஜு, கணம், யோனி முழு விவரம் தமிழில் ✓ முற்றிலும் இலவசம். ${s.en} natchathiram porutham.`;
 
   const faq = [
     [`${s.ta} நட்சத்திரப் பெண்ணுக்கு எந்த நட்சத்திரம் பொருந்தும்?`, `நட்சத்திரப் பொருத்தப்படி ${uniq(femaleTop).join(', ')} போன்ற நட்சத்திர ஆண்கள் அதிக மதிப்பெண் பெறுகின்றனர் (ரஜ்ஜு, வேதை இரண்டும் சரி).`],
@@ -222,8 +222,8 @@ function hubPage() {
 </article>`;
   const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '27 நட்சத்திரப் பொருத்தம் பட்டியல்', url,
     hasPart: P.STARS.map(s => ({ '@type': 'WebPage', name: s.ta + ' நட்சத்திரம் பொருத்தம்', url: `${SITE}/natchathiram/${SLUGS[s.id - 1]}/` })) };
-  return layout({ prefix, title: '27 நட்சத்திரப் பொருத்தம் பட்டியல் | Natchathira Porutham List – ' + BRAND,
-    desc: 'அசுவினி முதல் ரேவதி வரை 27 நட்சத்திரங்களுக்கும் திருமணப் பொருத்தம் – பொருந்தும், பொருந்தாத நட்சத்திரங்கள், ரஜ்ஜு, கணம், யோனி விவரம். Natchathira porutham list in Tamil.',
+  return layout({ prefix, title: '27 நட்சத்திரப் பொருத்தம் பட்டியல் – உங்கள் நட்சத்திரத்திற்கு எது பொருந்தும்? | Natchathira Porutham',
+    desc: '✓ அசுவினி முதல் ரேவதி வரை 27 நட்சத்திரங்களுக்கும் பொருந்தும், பொருந்தாத நட்சத்திரங்கள் ✓ ரஜ்ஜு, கணம், யோனி முழு விவரம் தமிழில் ✓ முற்றிலும் இலவசம். Natchathira porutham list.',
     canonical: url, body, schema });
 }
 
@@ -283,8 +283,8 @@ function muhurthamPage() {
   <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   <p class="pc-note">தேதிகள் தமிழ்ப் பஞ்சாங்கக் காலண்டர்களில் வெளியிடப்பட்டவை; திதி, நட்சத்திரம் சென்னை சூரிய உதயத்தின்படி. ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப மாறுபடலாம் – இறுதி முடிவுக்கு ஜோதிடரை அணுகவும். தேய்பிறை முகூர்த்த நாட்கள் விரைவில் சேர்க்கப்படும்.</p>
 </article>`;
-  return layout({ prefix, title: '2027 திருமண முகூர்த்த நாட்கள் | Tamil Marriage Muhurtham Dates 2027 – ' + BRAND,
-    desc: `2027 வளர்பிறை சுப முகூர்த்த நாட்கள் – ${rows.length} திருமண நாட்கள், தமிழ்த் தேதி, கிழமை, திதி, நட்சத்திரத்துடன். Tamil marriage muhurtham dates 2027 list.`,
+  return layout({ prefix, title: '2027 திருமண முகூர்த்த நாட்கள் – மாதவாரியாக முழு பட்டியல் | Muhurtham Dates 2027',
+    desc: `✓ 2027-இன் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் ✓ தமிழ்த் தேதி, கிழமை, திதி, நட்சத்திரத்துடன் ✓ ஒரே கிளிக்கில் WhatsApp-இல் குடும்பத்துடன் பகிரலாம். இலவசம். Tamil marriage muhurtham dates 2027.`,
     canonical: url, body, schema });
 }
 
@@ -394,8 +394,8 @@ function rasiPage(rasi) {
   // same-star case inside this rasi: rasi porutham becomes madhyamam per engine
   const sameStarRasi = P.match({ star: stars[0].s.id, rasi }, { star: stars[0].s.id, rasi }).items[5].status;
 
-  const title = `${r.ta} ராசி திருமணப் பொருத்தம் | ${r.en} Rasi Porutham for Marriage`;
-  const desc = `${r.ta} ராசிக்குப் பொருந்தும் ராசிகள், பொருந்தாத ராசிகள், அதிபதி ${lord.ta}, ${r.ta} ராசி நட்சத்திரங்கள், சிறந்த நட்சத்திர ஜோடிகள். ${r.en} rasi marriage matching in Tamil.`;
+  const title = `${r.ta} ராசி திருமணப் பொருத்தம் – பொருந்தும் ராசிகள் | ${r.en} Rasi Porutham`;
+  const desc = `✓ ${r.ta} ராசிக்குப் பொருந்தும் & பொருந்தாத ராசிகள் ✓ அதிபதி ${lord.ta}, சிறந்த நட்சத்திர ஜோடிகள் – முழு விவரம் தமிழில் ✓ இலவசமாக 10 பொருத்தமும் பாருங்கள். ${r.en} rasi porutham.`;
 
   const faq = [
     [`${r.ta} ராசிப் பெண்ணுக்கு எந்த ராசி ஆண் பொருந்தும்?`, `ராசிப் பொருத்தம் உத்தமமாகவும் அதிபதிப் பொருத்தம் சரியாகவும் உள்ள ஆண் ராசிகள்: ${goodB.join(', ') || '–'}. ஆனால் இறுதி முடிவுக்கு இருவரின் நட்சத்திரத்தையும் கொண்டு ரஜ்ஜு, வேதை உட்பட 10 பொருத்தங்களையும் பார்க்க வேண்டும்.`],
@@ -506,8 +506,8 @@ function rasiHubPage() {
   ${faqHtml(faq)}
   <p class="star-link"><a href="${prefix}natchathiram/">27 நட்சத்திரப் பொருத்தம் பட்டியல் →</a></p>
 </article>`;
-  return layout({ prefix, title: '12 ராசிப் பொருத்தம் அட்டவணை | Rasi Porutham Chart for Marriage – ' + BRAND,
-    desc: 'மேஷம் முதல் மீனம் வரை 12 ராசிகளுக்கும் திருமண ராசிப் பொருத்தம் – பொருந்தும் ராசிகள், அதிபதி, வசியம், 12×12 அட்டவணை. Rasi porutham chart in Tamil.',
+  return layout({ prefix, title: '12 ராசிப் பொருத்தம் அட்டவணை – உங்கள் ராசிக்கு எந்த ராசி பொருந்தும்? | Rasi Porutham Chart',
+    desc: '✓ மேஷம் முதல் மீனம் வரை 12 ராசிகளுக்கும் திருமணப் பொருத்தம் ✓ 12×12 அட்டவணை, அதிபதி, வசியம் முழு விவரம் தமிழில் ✓ முற்றிலும் இலவசம். Rasi porutham chart in Tamil.',
     canonical: url, body, schema });
 }
 
