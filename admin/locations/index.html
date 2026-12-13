@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor locations – Madhura Porutham (private)</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../analytics/analytics.css?v=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  #map{height:440px;border-radius:12px;margin-top:8px}
+  .lc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+  .lc-kpis div{background:#fff;border:1px solid #e6e0d6;border-radius:12px;padding:12px}
+  .lc-kpis b{display:block;font-size:24px}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px 8px;border-bottom:1px solid #eee;text-align:left}
+  .bar{height:8px;background:#c0392b;border-radius:4px}
+  .lc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  code{background:#f4f1ea;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">📍 <b>Visitor locations</b> <small>private</small></div>
+  <div class="top-r"><a href="../">⚙ Admin</a><a href="../analytics/">📊 Analytics</a><a href="/" target="_blank">Site ↗</a><button id="lock" hidden>Lock</button></div>
+</header>
+<main>
+  <section id="gate" class="card gate">
+    <h1>🔒 Visitor locations</h1>
+    <p>Only visitors who tapped <b>“சரி, பகிர்கிறேன்”</b> and allowed their browser are recorded (about 100 m precision). Rows live in your own Google Sheet; this page reads them with your secret key, which stays only in this browser.</p>
+    <label>Apps Script Web app URL <small>(ends with /exec)</small><input id="ep" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>Secret key <small>(the SECRET_KEY you set in the script)</small><input id="key" type="password"></label>
+    <div class="row"><button id="load" class="pri">Open</button><span id="msg" class="muted"></span></div>
+    <details><summary>One-time setup (5 minutes)</summary>
+      <ol>
+        <li>Open <a href="https://sheets.new" target="_blank">sheets.new</a> with madhura.fj@gmail.com and name it “Madhura locations”.</li>
+        <li>Extensions → Apps Script. Delete what is there and paste <a href="apps-script.gs" target="_blank">this script</a>.</li>
+        <li>Change <code>SECRET_KEY</code> to your own long word. Save.</li>
+        <li>Deploy → New deployment → ⚙ type <b>Web app</b> → Execute as <b>Me</b> → Who has access <b>Anyone</b> → Deploy → allow access.</li>
+        <li>Copy the Web app URL. Paste it here with your key, and send the URL (not the key) to Claude to switch the site prompt on.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="lc-tools">
+      <label>Period <select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select></label>
+      <button id="refresh">↻ Refresh</button><button id="csv">⬇ CSV</button><span id="upd" class="muted"></span>
+    </div>
+    <div class="lc-kpis" id="kpis"></div>
+    <section class="card"><h2>Map</h2><div id="map"></div></section>
+    <div class="grid2">
+      <section class="card"><h2>Nearest town</h2><table id="towns"></table></section>
+      <section class="card"><h2>Districts / regions</h2><table id="regions"></table></section>
+    </div>
+    <div class="grid2">
+      <section class="card"><h2>Source</h2><table id="srcs"></table></section>
+      <section class="card"><h2>Page</h2><table id="pages"></table></section>
+    </div>
+    <section class="card"><h2>Latest 50</h2><table id="latest"></table></section>
+  </section>
+</main>
+<script src="locations.js?v=1"></script>
+</body>
+</html>

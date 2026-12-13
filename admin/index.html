@@ -44,7 +44,7 @@ ol li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><b>⚙ Porutham Admin</b><span><a href="analytics/">📊 Analytics</a> · <a href="../" target="_blank">View site ↗</a> · <a href="../?adslots=1" target="_blank">Preview ad positions ↗</a></span></header>
+<header><b>⚙ Porutham Admin</b><span><a href="analytics/">📊 Analytics</a> · <a href="locations/">📍 Locations</a> · <a href="../" target="_blank">View site ↗</a> · <a href="../?adslots=1" target="_blank">Preview ad positions ↗</a></span></header>
 <main>
   <div id="status" class="status info">Connect to your GitHub repository to load the settings.</div>
 
@@ -125,9 +125,17 @@ ol li{margin:4px 0}
       <label>Payment link <small>(empty = shows "coming soon")</small><input type="url" id="prLink" placeholder="https://rzp.io/l/…"></label>
     </section>
 
+    <!-- LOCATION -->
+    <section class="card">
+      <h2>7. Visitor location (opt-in)</h2>
+      <p class="d">Shows a small card after a result and on the panchangam page asking visitors if they want to share their location. Nothing is sent unless they tap “சரி” <b>and</b> allow the browser. Each visitor is asked at most once in 60 days. Data goes to your Google Sheet; view it on <a href="locations/">📍 Locations</a> (setup steps are there).</p>
+      <label class="sw"><input type="checkbox" id="locEnabled"> Ask visitors to share location</label>
+      <label>Apps Script Web app URL <small>(ends with /exec – never put the secret key here)</small><input type="url" id="locEndpoint" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    </section>
+
     <!-- SITE -->
     <section class="card">
-      <h2>7. Site</h2>
+      <h2>8. Site</h2>
       <label class="sw"><input type="checkbox" id="anEnabled"> Show announcement bar at top</label>
       <label>Announcement text<input type="text" id="anText" placeholder="எ.கா. புதிய வசதி: பிறந்த தேதி மூலம் நட்சத்திரம் கண்டுபிடிக்கலாம்!"></label>
       <label>Contact email<input type="text" id="email"></label>
@@ -136,6 +144,6 @@ ol li{margin:4px 0}
   </div>
 </main>
 <div class="savebar" id="savebar" hidden><span class="muted" id="dirty"></span><button class="pri" id="saveBtn">💾 Save &amp; publish</button></div>
-<script src="admin.js?v=20261213b"></script>
+<script src="admin.js?v=20261213c"></script>
 </body>
 </html>

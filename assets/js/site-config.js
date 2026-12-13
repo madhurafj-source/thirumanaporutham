@@ -204,6 +204,57 @@
     track('install_offer_shown', { ios: isIOS });
   };
 
+
+  // where this visit came from (read at page load, before any script tidies the URL); kept for the tab session
+  var LANDING_SRC = (function () {
+    var v = '';
+    try { v = sessionStorage.getItem('mp_src') || ''; } catch (e) {}
+    if (!v) {
+      var q = new URLSearchParams(location.search), ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      if (ref === location.hostname) ref = '';
+      v = q.get('utm_source') || (q.get('fbclid') ? 'facebook' : '') || ref || 'direct';
+      try { sessionStorage.setItem('mp_src', v); } catch (e) {}
+    }
+    return v;
+  })();
+
+  // ---------- Optional visitor location (only with the visitor's consent) ----------
+  // Shown as a card; nothing is sent unless the visitor taps "share" AND allows the browser prompt.
+  window.SiteConfig.offerLocation = function (slot, opts) {
+    opts = opts || {};
+    var cfg = window.SiteConfig.config || {}, L = cfg.location || {};
+    if (!slot || !L.enabled || !L.endpoint || !('geolocation' in navigator)) return;
+    if (!(location.protocol === 'https:' || location.hostname === 'localhost')) return;
+    var last = 0; try { last = +localStorage.getItem('loc_asked') || 0; } catch (e) {}
+    if (Date.now() - last < 60 * 86400000) return;
+    slot.innerHTML = '<div class="loc-offer"><p>📍 <b>உங்கள் இருப்பிடத்தைப் பகிர விருப்பமா?</b> ' + (opts.benefit ? opts.benefit + ' ' : '') +
+      'எந்தெந்தப் பகுதிகளிலிருந்து மக்கள் எங்கள் தளத்தைப் பயன்படுத்துகிறார்கள் என்று அறிய மட்டுமே (சுமார் 100 மீ அளவு). பெயர், நட்சத்திரம் போன்ற எதுவும் சேமிக்கப்படாது. ' +
+      '<a href="/privacy.html#location" target="_blank">விவரம்</a></p><div class="loc-btns"><button type="button" class="loc-yes">சரி, பகிர்கிறேன்</button><button type="button" class="loc-no">வேண்டாம்</button></div></div>';
+    var remember = function () { try { localStorage.setItem('loc_asked', String(Date.now())); } catch (e) {} };
+    track('location_offer_shown');
+    slot.querySelector('.loc-no').addEventListener('click', function () { remember(); slot.innerHTML = ''; track('location_declined'); });
+    slot.querySelector('.loc-yes').addEventListener('click', function () {
+      remember();
+      slot.querySelector('.loc-btns').innerHTML = '<span>⏳ …</span>';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var c = pos.coords, vid = '';
+        try { vid = localStorage.getItem('mp_vid') || ''; if (!vid) { vid = Math.random().toString(36).slice(2, 12); localStorage.setItem('mp_vid', vid); } } catch (e) {}
+        var src = LANDING_SRC;
+        var body = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, page: location.pathname, src: src,
+          device: window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop', vid: vid };
+        fetch(L.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).catch(function () {});
+        track('location_shared');
+        slot.innerHTML = '<div class="loc-offer loc-done">🙏 நன்றி! ' + (opts.thanks || '') + '</div>';
+        if (opts.onCoords) opts.onCoords(c.latitude, c.longitude);
+        setTimeout(function () { slot.innerHTML = ''; }, 6000);
+      }, function () {
+        track('location_declined', { by: 'browser' });
+        slot.innerHTML = '';
+      }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    });
+  };
+
   // Cache-bust every 5 minutes so admin changes appear quickly
   var v = Math.floor(Date.now() / 300000);
   window.SiteConfig.ready = fetch(BASE + 'config/site-config.json?v=' + v)

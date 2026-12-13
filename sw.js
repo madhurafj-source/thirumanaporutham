@@ -1,7 +1,7 @@
 /* Service worker: makes the site installable and usable offline.
    Pages: network first (always fresh), falls back to the saved copy when offline.
    Versioned CSS/JS/images and Google Fonts: served from cache, refreshed in the background. */
-var CACHE = 'madhura-v1';
+var CACHE = 'madhura-v2';
 var CORE = ['/', '/panchangam/', '/manifest.webmanifest', '/assets/img/favicon.svg', '/assets/img/app/icon-192.png'];
 
 self.addEventListener('install', function (e) {

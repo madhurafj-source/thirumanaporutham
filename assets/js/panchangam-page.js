@@ -145,4 +145,19 @@
   $('#pNext').addEventListener('click', function () { inDate.value = addDays(inDate.value, 1); go(); });
   $('#pToday').addEventListener('click', function () { inDate.value = todayIn(city().tz); go(); });
   go();
+
+  // Optional: visitor can share location → we pick the nearest city for them (and log the area, with consent)
+  function nearestCity(lat, lon) {
+    var best = null, bd = 1e9;
+    CITIES.forEach(function (c) { var d = Math.pow(c.lat - lat, 2) + Math.pow((c.lon - lon) * Math.cos(lat * Math.PI / 180), 2); if (d < bd) { bd = d; best = c; } });
+    return best;
+  }
+  var slot = $('#locSlotPc');
+  if (slot && window.SiteConfig && window.SiteConfig.ready) window.SiteConfig.ready.then(function () {
+    window.SiteConfig.offerLocation(slot, {
+      benefit: 'உங்கள் அருகிலுள்ள ஊருக்கான நேரங்கள் தானாகக் காட்டப்படும்.',
+      thanks: 'அருகிலுள்ள ஊருக்கான பஞ்சாங்கம் காட்டப்படுகிறது.',
+      onCoords: function (lat, lon) { var c = nearestCity(lat, lon); if (c && c.id !== selCity.value) { selCity.value = c.id; go(); } }
+    });
+  });
 })();

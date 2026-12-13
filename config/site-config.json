@@ -66,5 +66,9 @@
     "price": "₹99",
     "buttonText": "அறிக்கை பெற",
     "link": ""
+  },
+  "location": {
+    "enabled": false,
+    "endpoint": ""
   }
 }

@@ -103,6 +103,7 @@
     $('prTitle').value = d(c, 'premium.title', ''); $('prPrice').value = d(c, 'premium.price', '');
     $('prText').value = d(c, 'premium.text', ''); $('prBtn').value = d(c, 'premium.buttonText', '');
     $('prLink').value = d(c, 'premium.link', '');
+    $('locEnabled').checked = !!d(c, 'location.enabled', false); $('locEndpoint').value = d(c, 'location.endpoint', '');
     $('anEnabled').checked = !!d(c, 'site.announcement.enabled', false);
     $('anText').value = d(c, 'site.announcement.text', '');
     $('email').value = d(c, 'site.contactEmail', '');
@@ -140,6 +141,7 @@
       return { name: el.querySelector('.h-name').value.trim(), enabled: el.querySelector('.h-en').checked, code: el.querySelector('.h-code').value.trim() };
     }).filter(function (h) { return h.code; });
     c.premium = Object.assign({}, c.premium || {}, { enabled: $('prEnabled').checked, title: $('prTitle').value, text: $('prText').value, price: $('prPrice').value, buttonText: $('prBtn').value, link: $('prLink').value.trim() });
+    c.location = Object.assign({}, c.location || {}, { enabled: $('locEnabled').checked, endpoint: $('locEndpoint').value.trim() });
     c.site = c.site || {};
     c.site.announcement = { enabled: $('anEnabled').checked, text: $('anText').value };
     c.site.contactEmail = $('email').value.trim();
