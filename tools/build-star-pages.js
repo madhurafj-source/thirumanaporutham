@@ -57,11 +57,14 @@ function layout({ prefix, title, desc, canonical, body, schema }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="மதுரா திருமணப் பொருத்தம்">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/assets/img/og-image.png">
 <meta name="theme-color" content="#7a1020">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/app/icon-96.png">
 <link rel="icon" href="${prefix}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/img/app/apple-touch-icon.png">
