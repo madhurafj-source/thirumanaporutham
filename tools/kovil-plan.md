@@ -1,0 +1,52 @@
+# Daily temple blog (கோயில்கள்) – madhuraporutham.com
+
+One post per day in content/kovil/<slug>.json (format: see tools/kovil.js header and content/kovil/thirumanancheri.json).
+Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /kovil/ hub, posts and sitemap).
+
+## Rules
+- Tamil-first, ORIGINAL wording (never copy sentences from other sites). 600–1000 words. Warm, respectful tone.
+- Every fact must be confirmed by at least two independent sources (Wikipedia, Dinamalar temples, TN HR&CE tnhrce.gov.in, temple's official site, shivatemples.com, tntemplesproject.in…). If sources disagree (timings, distances), give a range or leave it out. List the sources in "sources".
+- Beliefs (marriage boons, parihara) are written as beliefs: "என்று நம்பப்படுகிறது / ஐதீகம்". No guarantees, no medical/financial claims, no fees unless from the official site.
+- Images: ONLY free-licensed photos with verified author + licence (e.g. Wikimedia Commons file page checked), credited in image.credit with a link to the file page and licence. If that can't be verified, use NO image – the generator draws an original cover. Never use images from news sites, blogs, Google Images or temple sites without permission. No photos of identifiable people.
+- Links: only via the footer link "கோயில்கள்" (already present) + sitemap. Never add to the top menu or homepage body.
+- desc: "✓" benefit style, all claims true for the page. Add 4–5 real FAQs. Fill "related" with slugs of existing posts that are nearby or similar.
+- Test the post + /kovil/ in headless Chrome (desktop + 390px), no errors, no broken internal links, then commit and push (fetch + rebase first; never force-push).
+
+## Order (marriage-related temples first, then famous temples)
+| # | Temple | slug | Status |
+|---|--------|------|--------|
+| 1 | திருமணஞ்சேரி உத்வாகநாதர் | thirumanancheri | done 2026-12-13 |
+| 2 | திருவிடந்தை நித்யகல்யாண பெருமாள் | thiruvidanthai | todo |
+| 3 | திருவேள்விக்குடி கல்யாணசுந்தரேஸ்வரர் | thiruvelvikudi | todo |
+| 4 | மதுரை மீனாட்சி அம்மன் (மீனாட்சி திருக்கல்யாணம்) | madurai-meenakshi | todo |
+| 5 | திருப்பரங்குன்றம் முருகன் (தெய்வானை திருமணம்) | thiruparankundram | todo |
+| 6 | திருக்கடையூர் அமிர்தகடேஸ்வரர் – அபிராமி | thirukadaiyur | todo |
+| 7 | வைத்தீஸ்வரன் கோயில் (செவ்வாய் தலம்) | vaitheeswaran-koil | todo |
+| 8 | திருநாகேஸ்வரம் (ராகு தலம்) | thirunageswaram | todo |
+| 9 | கீழப்பெரும்பள்ளம் (கேது தலம்) | keezhaperumpallam | todo |
+| 10 | திருச்செந்தூர் முருகன் | thiruchendur | todo |
+| 11 | பழனி தண்டாயுதபாணி | palani | todo |
+| 12 | சுவாமிமலை | swamimalai | todo |
+| 13 | ஸ்ரீரங்கம் ரங்கநாதர் | srirangam | todo |
+| 14 | தஞ்சை பெரிய கோயில் | thanjavur-brihadeeswarar | todo |
+| 15 | திருவண்ணாமலை அருணாசலேஸ்வரர் | thiruvannamalai | todo |
+| 16 | ராமேஸ்வரம் ராமநாதசுவாமி | rameswaram | todo |
+| 17 | காஞ்சி காமாட்சி அம்மன் | kanchi-kamakshi | todo |
+| 18 | காஞ்சி ஏகாம்பரேஸ்வரர் | kanchi-ekambareswarar | todo |
+| 19 | சிதம்பரம் நடராஜர் | chidambaram | todo |
+| 20 | மயிலாப்பூர் கபாலீஸ்வரர் | mylapore-kapaleeshwarar | todo |
+| 21 | திருவாரூர் தியாகராஜர் | thiruvarur | todo |
+| 22 | கும்பகோணம் சாரங்கபாணி | kumbakonam-sarangapani | todo |
+| 23 | சமயபுரம் மாரியம்மன் | samayapuram | todo |
+| 24 | திருவள்ளூர் வீரராகவப் பெருமாள் | thiruvallur-veeraraghava | todo |
+| 25 | திருத்தணி முருகன் | thiruthani | todo |
+| 26 | பழமுதிர்சோலை | pazhamudircholai | todo |
+| 27 | சூரியனார் கோயில் (நவக்கிரகம்) | suriyanar-koil | todo |
+| 28 | திங்களூர் (சந்திரன்) | thingalur | todo |
+| 29 | ஆலங்குடி (குரு) | alangudi | todo |
+| 30 | கஞ்சனூர் (சுக்கிரன்) | kanjanur | todo |
+| 31 | திருநள்ளாறு (சனி) | thirunallar | todo |
+| 32 | திருவெண்காடு (புதன்) | thiruvenkadu | todo |
+| 33 | ஒப்பிலியப்பன் கோயில் | oppiliappan | todo |
+| 34 | மதுரை கூடலழகர் | koodal-azhagar | todo |
+| 35 | ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் | srivilliputhur-andal | todo |
