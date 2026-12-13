@@ -27,6 +27,7 @@
     if (!/^\d+$/.test(pid)) { $('gateMsg').textContent = 'Enter the numeric GA4 Property ID.'; return; }
     if (!/\.apps\.googleusercontent\.com$/.test(cid)) { $('gateMsg').textContent = 'Enter the OAuth Client ID (ends with .apps.googleusercontent.com).'; return; }
     store.set('prop', pid); store.set('client', cid); store.set('sc', $('scSite').value.trim());
+    if (S.token) { start(); return; }
     if (!window.google || !google.accounts || !google.accounts.oauth2) { $('gateMsg').textContent = 'Google sign-in is still loading – try again in a second.'; return; }
     S.tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: cid, scope: SCOPES,
@@ -39,6 +40,12 @@
     });
     S.tokenClient.requestAccessToken({ prompt: '' });
   };
+  $('settingsBtn').onclick = function () {
+    $('gate').hidden = false; $('dash').hidden = true;
+    $('signIn').textContent = 'Save & reload data';
+    $('gateMsg').textContent = 'Change the Property ID, then click the button.';
+    window.scrollTo(0, 0);
+  };
   $('signOut').onclick = function () {
     try { sessionStorage.removeItem('an_tok'); } catch (e) {}
     if (S.token && window.google) google.accounts.oauth2.revoke(S.token, function () {});
@@ -50,7 +57,7 @@
   } catch (e) {}
 
   function start() {
-    $('gate').hidden = true; $('dash').hidden = false; $('signOut').hidden = false;
+    $('gate').hidden = true; $('dash').hidden = false; $('signOut').hidden = false; $('settingsBtn').hidden = false;
     loadAll(); realtime();
     clearInterval(S.rtTimer); S.rtTimer = setInterval(realtime, 60000);
   }
