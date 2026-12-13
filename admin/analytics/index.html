@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analytics – Madhura Porutham (private)</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="analytics.css?v=1">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">📊 <b>Madhura Analytics</b> <small>private</small></div>
+  <div class="top-r"><a href="../">⚙ Admin</a><a href="/" target="_blank">Site ↗</a><button id="signOut" hidden>Sign out</button></div>
+</header>
+
+<main>
+  <!-- sign in / settings -->
+  <section id="gate" class="card gate">
+    <h1>🔒 Private dashboard</h1>
+    <p>Sign in with the Google account that owns your Google Analytics and Search Console. Data is read directly from Google into this browser – nothing is stored on the website.</p>
+    <div class="grid2">
+      <label>GA4 Property ID <small>(digits – GA → Admin → Property details)</small><input id="propId" inputmode="numeric" placeholder="e.g. 341023338"></label>
+      <label>Google OAuth Client ID <small>(from Google Cloud – see setup guide)</small><input id="clientId" placeholder="xxxx.apps.googleusercontent.com"></label>
+    </div>
+    <label>Search Console property <input id="scSite" value="sc-domain:madhuraporutham.com"></label>
+    <div class="row"><button id="signIn" class="pri">Sign in with Google</button><span id="gateMsg" class="muted"></span></div>
+    <details><summary>One-time setup guide (10 minutes)</summary>
+      <ol>
+        <li>Open <b>console.cloud.google.com</b> → create a project, e.g. <i>madhura-analytics</i>.</li>
+        <li>APIs &amp; Services → <b>Library</b> → enable <b>Google Analytics Data API</b> and <b>Google Search Console API</b>.</li>
+        <li>APIs &amp; Services → <b>OAuth consent screen</b> → External → app name <i>Madhura Analytics</i>, your email → Save. Under <b>Test users / Audience</b>, add your own Gmail.</li>
+        <li>APIs &amp; Services → <b>Credentials</b> → Create credentials → <b>OAuth client ID</b> → type <b>Web application</b> → Authorised JavaScript origins: <code>https://madhuraporutham.com</code> → Create → copy the <b>Client ID</b>.</li>
+        <li>GA → Admin → <b>Property details</b> → copy the <b>Property ID</b> (numbers only).</li>
+        <li>Paste both above and click <b>Sign in with Google</b>. If Google warns "app not verified", click <i>Continue</i> – it is your own app.</li>
+        <li>For star / verdict / city reports: GA → Admin → <b>Custom definitions</b> → Create custom dimension (Event scope) for each parameter: <code>verdict</code>, <code>b_star</code>, <code>g_star</code>, <code>method</code>, <code>city</code>. Data appears from that day on.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- dashboard -->
+  <div id="dash" hidden>
+    <div class="toolbar card">
+      <div class="ranges" id="ranges">
+        <button data-d="1">Today</button><button data-d="7" class="on">7 days</button><button data-d="14">14 days</button><button data-d="28">28 days</button><button data-d="90">90 days</button>
+      </div>
+      <div class="custom"><input type="date" id="dFrom"> – <input type="date" id="dTo"><button id="applyCustom">Apply</button></div>
+      <div class="rt" id="realtime"><span class="dot"></span> <b id="rtUsers">–</b> users right now</div>
+    </div>
+    <p id="status" class="status"></p>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card"><h2>💡 Insights</h2><ul id="insights" class="insights"></ul></section>
+
+    <div class="grid2">
+      <section class="card"><h2>Funnel <small>visitors → check → share</small></h2><div id="funnel"></div></section>
+      <section class="card"><h2>Daily trend</h2><div class="chart"><canvas id="trend"></canvas></div></section>
+    </div>
+
+    <section class="card"><h2>Traffic sources <small>where visitors come from &amp; how well they convert</small></h2><div class="tbl" id="sources"></div></section>
+
+    <div class="grid2">
+      <section class="card"><h2>Meta ads <small>by ad (utm_content)</small></h2><div class="tbl" id="ads"></div></section>
+      <section class="card"><h2>All tracked actions</h2><div class="tbl" id="events"></div></section>
+    </div>
+
+    <div class="grid2">
+      <section class="card"><h2>Top pages</h2><div class="tbl" id="pages"></div></section>
+      <section class="card"><h2>Landing pages <small>first page of a visit</small></h2><div class="tbl" id="landing"></div></section>
+    </div>
+
+    <section class="card"><h2>🔎 Google search <small>Search Console – last available days</small></h2>
+      <div class="sc-kpis" id="scKpis"></div>
+      <div class="grid2"><div><h3>Top searches</h3><div class="tbl" id="scQueries"></div></div><div><h3>Pages in Google</h3><div class="tbl" id="scPages"></div></div></div>
+      <h3>⭐ Quick wins <small>many impressions, few clicks, position 4–20 → improve title/description or content</small></h3><div class="tbl" id="scWins"></div>
+    </section>
+
+    <div class="grid3">
+      <section class="card"><h2>Cities</h2><div class="tbl" id="cities"></div></section>
+      <section class="card"><h2>Devices</h2><div class="chart small"><canvas id="devices"></canvas></div><div class="tbl" id="os"></div></section>
+      <section class="card"><h2>Porutham results <small>verdicts</small></h2><div class="tbl" id="verdicts"></div></section>
+    </div>
+
+    <section class="card"><h2>When do people visit? <small>sessions by day &amp; hour (IST)</small></h2><div id="heat" class="heat"></div></section>
+
+    <div class="grid3">
+      <section class="card"><h2>Most checked bride stars</h2><div class="tbl" id="bstars"></div></section>
+      <section class="card"><h2>Most checked groom stars</h2><div class="tbl" id="gstars"></div></section>
+      <section class="card"><h2>Panchangam cities</h2><div class="tbl" id="pcities"></div></section>
+    </div>
+    <p class="muted foot">Google Analytics data can take 24–48 h to be complete. Search Console data lags ~2–3 days. Star / verdict / city tables need the custom dimensions from setup step 7.</p>
+  </div>
+</main>
+<script src="analytics.js?v=1"></script>
+</body>
+</html>

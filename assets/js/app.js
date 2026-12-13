@@ -277,7 +277,7 @@
     if (!gs || !gr) { err.textContent = 'மணமகனின் நட்சத்திரம் மற்றும் ராசியைத் தேர்ந்தெடுக்கவும்.'; return; }
     var res = P.match({ star: bs, rasi: br }, { star: gs, rasi: gr });
     render(res, { b: form.bn.value.trim(), g: form.gn.value.trim() });
-    track('porutham_check', { score: res.score, matched: res.matched, verdict: res.verdict.level });
+    track('porutham_check', { score: res.score, matched: res.matched, verdict: res.verdict.level, b_star: P.STARS[res.bride.star - 1].en, g_star: P.STARS[res.groom.star - 1].en, rajju: res.rajjuOk ? 'yes' : 'no', method: ($('.person[data-who="b"]').dataset.mode === 'birth' || $('.person[data-who="g"]').dataset.mode === 'birth') ? 'birth' : 'star' });
     $('#result').scrollIntoView({ behavior: 'smooth' });
     $('#result').focus({ preventScroll: true });
   }

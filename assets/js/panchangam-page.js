@@ -102,6 +102,7 @@
 
     $('#pTitleDate').textContent = isToday ? 'இன்று' : dateLabel;
     history.replaceState(null, '', '?date=' + ds + '&city=' + c.id);
+    if (window.SiteConfig) window.SiteConfig.track('panchangam_view', { city: c.id, day: isToday ? 'today' : 'other' });
     document.title = (isToday ? 'இன்றைய' : dateLabel) + ' பஞ்சாங்கம் – நல்ல நேரம், ராகு காலம் | மதுரா';
   }
 
