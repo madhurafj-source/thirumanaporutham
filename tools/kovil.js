@@ -70,7 +70,7 @@ ${small ? '' : `<text x="300" y="52" text-anchor="middle" fill="#fff" font-famil
     const schema = [
       { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date, inLanguage: 'ta',
         author: { '@type': 'Organization', name: BRAND }, publisher: { '@type': 'Organization', name: BRAND, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/app/icon-512.png' } },
-        mainEntityOfPage: url, image: p.image ? p.image.src : SITE + '/assets/img/og-image.png',
+        mainEntityOfPage: url, image: p.image ? (p.image.src.startsWith('/') ? SITE + p.image.src : p.image.src) : SITE + '/assets/img/og-image.png',
         about: { '@type': 'HinduTemple', name: p.templeEn, alternateName: p.temple, address: { '@type': 'PostalAddress', addressLocality: p.placeEn || p.place, addressRegion: 'Tamil Nadu', addressCountry: 'IN' } } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: BRAND, item: SITE + '/' },
