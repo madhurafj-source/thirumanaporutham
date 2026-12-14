@@ -18,7 +18,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 1 | திருமணஞ்சேரி உத்வாகநாதர் | thirumanancheri | done 2026-12-13 |
 | 2 | திருவிடந்தை நித்யகல்யாண பெருமாள் | thiruvidanthai | done 2026-12-13 |
 | 3 | திருவேள்விக்குடி கல்யாணசுந்தரேஸ்வரர் | thiruvelvikudi | done 2026-12-14 |
-| 4 | மதுரை மீனாட்சி அம்மன் (மீனாட்சி திருக்கல்யாணம்) | madurai-meenakshi | todo |
+| 4 | மதுரை மீனாட்சி அம்மன் (மீனாட்சி திருக்கல்யாணம்) | madurai-meenakshi | done 2026-12-14 |
 | 5 | திருப்பரங்குன்றம் முருகன் (தெய்வானை திருமணம்) | thiruparankundram | todo |
 | 6 | திருக்கடையூர் அமிர்தகடேஸ்வரர் – அபிராமி | thirukadaiyur | todo |
 | 7 | வைத்தீஸ்வரன் கோயில் (செவ்வாய் தலம்) | vaitheeswaran-koil | todo |
