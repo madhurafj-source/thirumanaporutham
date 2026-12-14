@@ -15,7 +15,7 @@ Rules for every task:
 | 2 | 4 rasi pages (சிம்மம், கன்னி, துலாம், விருச்சிகம்) | done 2026-12-13 |
 | 3 | 4 rasi pages (தனுசு, மகரம், கும்பம், மீனம்) – set RASI_BUILT = 12 in tools/build-star-pages.js and rebuild | done 2026-12-14 |
 | 4 | /porutham/rajju/ – ரஜ்ஜு பொருத்தம் full guide with star table | done 2026-12-14 |
-| 5 | /porutham/vedhai/ + /porutham/ganam/ | todo |
+| 5 | /porutham/vedhai/ + /porutham/ganam/ | done 2026-12-15 |
 | 6 | /porutham/yoni/ + /porutham/dinam/ | todo |
 | 7 | /porutham/rasi-porutham/ + /porutham/rasi-athipathi/ | todo |
 | 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | todo |
