@@ -22,7 +22,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 4 | மதுரை மீனாட்சி அம்மன் (மீனாட்சி திருக்கல்யாணம்) | madurai-meenakshi | done 2026-12-14 |
 | 5 | திருப்பரங்குன்றம் முருகன் (தெய்வானை திருமணம்) | thiruparankundram | done 2026-12-15 |
 | 6 | திருக்கடையூர் அமிர்தகடேஸ்வரர் – அபிராமி | thirukadaiyur | done 2026-12-15 |
-| 7 | வைத்தீஸ்வரன் கோயில் (செவ்வாய் தலம்) | vaitheeswaran-koil | todo |
+| 7 | வைத்தீஸ்வரன் கோயில் (செவ்வாய் தலம்) | vaitheeswaran-koil | done 2026-12-16 |
 | 8 | திருநாகேஸ்வரம் (ராகு தலம்) | thirunageswaram | todo |
 | 9 | கீழப்பெரும்பள்ளம் (கேது தலம்) | keezhaperumpallam | todo |
 | 10 | திருச்செந்தூர் முருகன் | thiruchendur | todo |
