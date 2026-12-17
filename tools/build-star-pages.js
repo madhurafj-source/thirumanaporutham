@@ -92,7 +92,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="kolam" aria-hidden="true"></div><div class="wrap">
   <p class="foot-brand">${BRAND} · <span>மங்களம் உண்டாகட்டும்</span></p>
-  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
+  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள் விளக்கம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
   <p class="disclaimer">இந்தப் பொருத்தங்கள் பாரம்பரிய ஜோதிட விதிகளின் அடிப்படையில் தகவலுக்காக மட்டுமே. திருமண முடிவுக்கு முன் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டவும்.</p>
   <p class="copy">© Madhura Thirumana Porutham</p>
 </div></footer>
@@ -218,7 +218,7 @@ function hubPage() {
   <h1 class="sp-title">27 நட்சத்திரப் பொருத்தம் பட்டியல்<small>Natchathira Porutham List for Marriage</small></h1>
   <p class="sp-lead">உங்கள் நட்சத்திரத்தைத் தேர்ந்தெடுத்தால், அதற்குப் பொருந்தும் நட்சத்திரங்கள், தவிர்க்க வேண்டிய நட்சத்திரங்கள், ராசி, கணம், யோனி, ரஜ்ஜு விவரங்கள் அனைத்தும் கிடைக்கும். எல்லாம் தமிழ் மரபின் 10 பொருத்த விதிகளின்படி கணக்கிடப்பட்டவை.</p>
   <div class="hub-grid">${cards}</div>
-  <p class="star-link"><a href="${prefix}porutham/rajju/">ஒவ்வொரு நட்சத்திரத்தின் ரஜ்ஜு – ரஜ்ஜு பொருத்தம் அட்டவணை →</a> · <a href="${prefix}porutham/vedhai/">வேதை நட்சத்திரங்கள் →</a> · <a href="${prefix}porutham/ganam/">கணப் பொருத்தம் →</a> · <a href="${prefix}porutham/yoni/">யோனிப் பொருத்தம் →</a> · <a href="${prefix}porutham/dinam/">தினப் பொருத்தம் →</a> · <a href="${prefix}porutham/rasi-porutham/">ராசிப் பொருத்தம் விதிகள் →</a> · <a href="${prefix}porutham/rasi-athipathi/">ராசி அதிபதிப் பொருத்தம் →</a></p>
+  <p class="star-link"><a href="${prefix}porutham/rajju/">ஒவ்வொரு நட்சத்திரத்தின் ரஜ்ஜு – ரஜ்ஜு பொருத்தம் அட்டவணை →</a> · <a href="${prefix}porutham/vedhai/">வேதை நட்சத்திரங்கள் →</a> · <a href="${prefix}porutham/ganam/">கணப் பொருத்தம் →</a> · <a href="${prefix}porutham/yoni/">யோனிப் பொருத்தம் →</a> · <a href="${prefix}porutham/dinam/">தினப் பொருத்தம் →</a> · <a href="${prefix}porutham/rasi-porutham/">ராசிப் பொருத்தம் விதிகள் →</a> · <a href="${prefix}porutham/rasi-athipathi/">ராசி அதிபதிப் பொருத்தம் →</a> · <a href="${prefix}porutham/mahendram/">மகேந்திரம் →</a> · <a href="${prefix}porutham/stree-deergham/">ஸ்திரீ தீர்க்கம் →</a> · <a href="${prefix}porutham/vasiyam/">வசியம் →</a> · <a href="${prefix}porutham/">10 பொருத்தங்கள் – அனைத்தும் →</a></p>
   <div class="sp-cta"><div><b>இருவரின் நட்சத்திரமும் தெரியுமா?</b><br><span>நேரடியாக 10 பொருத்தமும் மதிப்பெண்ணுடன் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
 </article>`;
   const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '27 நட்சத்திரப் பொருத்தம் பட்டியல்', url,
@@ -503,7 +503,7 @@ function rasiHubPage() {
   ${matrix}
   <div class="ad-slot" data-place="in_guide"></div>
   <h2 class="sp-h">ராசி சார்ந்த மூன்று பொருத்தங்கள்</h2>
-  <div class="sp-facts">${['rasi', 'adhipathi', 'vasiyam'].map(k => { const sl = { rasi: 'rasi-porutham', adhipathi: 'rasi-athipathi' }[k]; return `<div><span>${sl ? `<a href="${prefix}porutham/${sl}/">${P.INFO[k].ta} – விளக்கம் →</a>` : P.INFO[k].ta}</span><b>${P.INFO[k].about}</b></div>`; }).join('')}</div>
+  <div class="sp-facts">${['rasi', 'adhipathi', 'vasiyam'].map(k => { const sl = { rasi: 'rasi-porutham', adhipathi: 'rasi-athipathi', vasiyam: 'vasiyam' }[k]; return `<div><span>${sl ? `<a href="${prefix}porutham/${sl}/">${P.INFO[k].ta} – விளக்கம் →</a>` : P.INFO[k].ta}</span><b>${P.INFO[k].about}</b></div>`; }).join('')}</div>
   ${faqHtml(faq)}
   <p class="star-link"><a href="${prefix}natchathiram/">27 நட்சத்திரப் பொருத்தம் பட்டியல் →</a></p>
 </article>`;
@@ -546,9 +546,9 @@ function rajjuPage() {
     ['இருவருக்கும் ஒரே நட்சத்திரம் என்றால் ரஜ்ஜு பொருத்தம் உண்டா?', 'ஒரே நட்சத்திரம் என்றால் இருவரும் தானாகவே ஒரே ரஜ்ஜுவில் வருவார்கள்; ஆகவே ரஜ்ஜு பொருத்தம் இல்லை. ஏக நட்சத்திர விதிகள் தனியாகப் பார்க்கப்படுவதால், ஜோதிடரின் ஆலோசனை அவசியம்.'],
     ['என் நட்சத்திரம் எந்த ரஜ்ஜு என்று எப்படித் தெரிந்துகொள்வது?', 'மேலுள்ள அட்டவணையில் உங்கள் நட்சத்திரத்தைப் பாருங்கள். நட்சத்திரம் தெரியாவிட்டால், முகப்புப் பக்கத்தில் பிறந்த தேதி, நேரம், ஊர் கொடுத்தால் நட்சத்திரமும் ரஜ்ஜுவும் தானாகக் கணக்கிடப்படும்.']
   ];
-  const schema = [crumbSchema([[BRAND, SITE + '/'], ['ரஜ்ஜு பொருத்தம்', url]]), faqSchema(faq)];
+  const schema = [hubCrumbSchema('ரஜ்ஜு பொருத்தம்', url), faqSchema(faq)];
   const body = `
-<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › ரஜ்ஜு பொருத்தம்</nav>
+${hubCrumb(prefix, 'ரஜ்ஜு பொருத்தம்')}
 <article class="star-page">
   <h1 class="sp-title">ரஜ்ஜு பொருத்தம் – 27 நட்சத்திரங்களின் ரஜ்ஜு அட்டவணை<small>Rajju Porutham Chart in Tamil</small></h1>
   <p class="sp-lead">திருமணப் பொருத்தத்தில் பார்க்கப்படும் 10 பொருத்தங்களில் <b>ரஜ்ஜு பொருத்தம்</b> மிக முக்கியமானது; இது ${info.about.split(' – ')[0]} பற்றியது. இருவரின் நட்சத்திரமும் ஒரே ரஜ்ஜுவில் இருக்கக் கூடாது என்பதே அடிப்படை விதி. உங்கள் நட்சத்திரம் எந்த ரஜ்ஜு, எந்த நட்சத்திரங்களைத் தவிர்க்க வேண்டும் என்பதைக் கீழே பார்க்கலாம்.</p>
@@ -591,11 +591,11 @@ function rajjuPage() {
 const WEIGHTS_RAJJU = (() => { const it = P.match({ star: 1, rasi: 1 }, { star: 3, rasi: 1 }).items[8]; return it.weight; })();
 
 // ---------- Porutham guides: /porutham/vedhai/ + /porutham/ganam/ (all facts from porutham.js) ----------
-const GUIDES = [['dinam', 'தினப் பொருத்தம்'], ['ganam', 'கணப் பொருத்தம்'], ['yoni', 'யோனிப் பொருத்தம்'], ['rasi-porutham', 'ராசிப் பொருத்தம்'], ['rasi-athipathi', 'ராசி அதிபதிப் பொருத்தம்'], ['rajju', 'ரஜ்ஜு பொருத்தம்'], ['vedhai', 'வேதைப் பொருத்தம்']];
+const GUIDES = [['dinam', 'தினப் பொருத்தம்'], ['ganam', 'கணப் பொருத்தம்'], ['mahendram', 'மகேந்திரப் பொருத்தம்'], ['stree-deergham', 'ஸ்திரீ தீர்க்கம்'], ['yoni', 'யோனிப் பொருத்தம்'], ['rasi-porutham', 'ராசிப் பொருத்தம்'], ['rasi-athipathi', 'ராசி அதிபதிப் பொருத்தம்'], ['vasiyam', 'வசியப் பொருத்தம்'], ['rajju', 'ரஜ்ஜு பொருத்தம்'], ['vedhai', 'வேதைப் பொருத்தம்']];
 function guideLinks(prefix, current) {
   return '<h2 class="sp-h">மற்ற பொருத்த விளக்கங்கள்</h2><div class="star-chips">' + GUIDES.map(([k, t]) =>
     `<a href="${prefix}porutham/${k}/"${k === current ? ' aria-current="page"' : ''}>${t}</a>`).join('') +
-    `<a href="${prefix}natchathiram/">27 நட்சத்திரப் பட்டியல்</a><a href="${prefix}rasi/">12 ராசிப் பொருத்தம்</a></div>`;
+    `<a href="${prefix}porutham/">10 பொருத்தங்கள் – அனைத்தும்</a><a href="${prefix}natchathiram/">27 நட்சத்திரப் பட்டியல்</a><a href="${prefix}rasi/">12 ராசிப் பொருத்தம்</a></div>`;
 }
 const r1 = id => P.rasisForStar(id)[0];
 const pairRes = (b, g) => P.match({ star: b, rasi: r1(b) }, { star: g, rasi: r1(g) });
@@ -638,9 +638,9 @@ function vedhaiPage() {
     ['மிருகசீரிடம் நட்சத்திரத்திற்கு வேதை நட்சத்திரங்கள் எவை?', `மிருகசீரிடத்திற்கு ${vOf(5).map(o => S(o).ta).join(', ')} ஆகிய இரண்டும் வேதை நட்சத்திரங்கள். அதேபோல சித்திரைக்கு ${vOf(14).map(o => S(o).ta).join(', ')}, அவிட்டத்திற்கு ${vOf(23).map(o => S(o).ta).join(', ')}.`],
     ['ஒரே நட்சத்திரம் என்றால் வேதை உண்டா?', 'இல்லை. வேதை இரண்டு வெவ்வேறு நட்சத்திரங்களுக்கு இடையேதான் பார்க்கப்படுகிறது; ஒரு நட்சத்திரம் தனக்குத்தானே வேதை ஆகாது. ஆனால் ஒரே நட்சத்திரம் என்றால் ரஜ்ஜு பொருத்தம் இருக்காது – அதற்கு ஏக நட்சத்திர விதிகளை ஜோதிடரிடம் கேட்கவும்.']
   ];
-  const schema = [crumbSchema([[BRAND, SITE + '/'], ['வேதைப் பொருத்தம்', url]]), faqSchema(faq)];
+  const schema = [hubCrumbSchema('வேதைப் பொருத்தம்', url), faqSchema(faq)];
   const body = `
-<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › வேதைப் பொருத்தம்</nav>
+${hubCrumb(prefix, 'வேதைப் பொருத்தம்')}
 <article class="star-page">
   <h1 class="sp-title">வேதைப் பொருத்தம் – 27 நட்சத்திரங்களின் வேதை அட்டவணை<small>Vedhai Porutham Chart in Tamil</small></h1>
   <p class="sp-lead">10 பொருத்தங்களில் ரஜ்ஜுவுக்கு அடுத்து கட்டாயமாகப் பார்க்கப்படுவது <b>வேதைப் பொருத்தம்</b>. சில நட்சத்திரங்கள் ஒன்றையொன்று பாதிப்பதாகக் கருதப்படுகின்றன; அவற்றை "வேதை நட்சத்திரங்கள்" என்பர். மணமக்கள் இருவரின் நட்சத்திரமும் அப்படி ஒரு ஜோடியாக இருக்கக் கூடாது. உங்கள் நட்சத்திரத்திற்கு எந்த நட்சத்திரம் வேதை என்பதை இங்கே பார்க்கலாம்.</p>
@@ -720,9 +720,9 @@ function ganamPage() {
     ['ராட்சச கணத்திற்கு தோஷ நிவர்த்தி உண்டா?', `உண்டு. பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் வரை எண்ணும்போது 14-க்கு மேல் வந்தால், கணம் பொருந்தாவிட்டாலும் எங்கள் கணிப்பான் மத்திமமாகக் கொள்கிறது. சில ஜோதிடர்கள் இதே 14 விதியை ஆண் நட்சத்திரத்திலிருந்து எண்ணிப் பார்ப்பர்; ராசி அதிபதிகள் நட்பாக இருப்பதையும் சிலர் நிவர்த்தியாகக் கொள்வர். உதாரணம்: ${S(1).ta} பெண் – ${S(19).ta} ஆண் (எண்ணிக்கை ${exs[1].c}) மத்திமம்.`],
     ['கணப் பொருத்தம் இல்லாவிட்டால் திருமணம் செய்யலாமா?', `கணம் ரஜ்ஜு, வேதை போலக் கட்டாயப் பொருத்தம் அல்ல; எங்கள் மதிப்பெண்ணில் இதன் எடை ${W}/100. ரஜ்ஜு, வேதை சரியாக இருந்து மற்ற பொருத்தங்கள் போதுமான அளவு இருந்தால் கணம் இல்லாததை மட்டும் வைத்து முடிவு எடுப்பதில்லை. இறுதி முடிவுக்கு முழு ஜாதகத்தை ஜோதிடரிடம் காட்டவும்.`]
   ];
-  const schema = [crumbSchema([[BRAND, SITE + '/'], ['கணப் பொருத்தம்', url]]), faqSchema(faq)];
+  const schema = [hubCrumbSchema('கணப் பொருத்தம்', url), faqSchema(faq)];
   const body = `
-<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › கணப் பொருத்தம்</nav>
+${hubCrumb(prefix, 'கணப் பொருத்தம்')}
 <article class="star-page">
   <h1 class="sp-title">கணப் பொருத்தம் – தேவ, மனித, ராட்சச கண நட்சத்திரங்கள்<small>Gana Porutham Chart in Tamil</small></h1>
   <p class="sp-lead"><b>கணப் பொருத்தம்</b> மணமக்களின் குணமும் மனப்பான்மையும் ஒத்துப்போகுமா என்று பார்க்கும் பொருத்தம். 27 நட்சத்திரங்களும் தேவ, மனித, ராட்சச என்ற மூன்று கணங்களில் அடங்கும். உங்கள் நட்சத்திரம் எந்த கணம், எந்த கணத்துடன் பொருந்தும் என்பதைக் கீழே பார்க்கலாம்.</p>
@@ -816,9 +816,9 @@ function yoniPage() {
     ['உத்திராடம் நட்சத்திரத்தின் யோனி என்ன?', `${lone.map(a => starsOf(a)[0].ta + ' நட்சத்திரத்தின் யோனி ' + yName(a) + ' (' + sexTa(P.YONI[starsOf(a)[0].id - 1][1]) + ')').join('; ')}. 27 நட்சத்திரங்களில் இந்த விலங்கு ஒரே ஒரு நட்சத்திரத்திற்கு மட்டுமே உண்டு. இதன் பகை விலங்கு ${yName(enemyOf(lone[0]))} – அதனால் ${starsOf(enemyOf(lone[0])).map(s => s.ta).join(', ')} நட்சத்திரங்களுடன் யோனிப் பொருத்தம் இல்லை.`],
     ['யோனிப் பொருத்தம் இல்லாவிட்டால் திருமணம் செய்யலாமா?', `யோனி ரஜ்ஜு, வேதை போலக் கட்டாயப் பொருத்தம் அல்ல; எங்கள் மதிப்பெண்ணில் இதன் எடை ${W}/100. எல்லா நட்சத்திர ஜோடிகளிலும் சுமார் ${pct}% மட்டுமே பகை யோனி. ரஜ்ஜு, வேதை சரியாக இருந்து மற்ற பொருத்தங்கள் போதுமான அளவு இருந்தால் யோனி இல்லாததை மட்டும் வைத்து முடிவு எடுப்பதில்லை; முழு ஜாதகத்தை ஜோதிடரிடம் காட்டவும்.`]
   ];
-  const schema = [crumbSchema([[BRAND, SITE + '/'], ['யோனிப் பொருத்தம்', url]]), faqSchema(faq)];
+  const schema = [hubCrumbSchema('யோனிப் பொருத்தம்', url), faqSchema(faq)];
   const body = `
-<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › யோனிப் பொருத்தம்</nav>
+${hubCrumb(prefix, 'யோனிப் பொருத்தம்')}
 <article class="star-page">
   <h1 class="sp-title">யோனிப் பொருத்தம் – 27 நட்சத்திரங்களின் யோனி விலங்கு அட்டவணை<small>Yoni Porutham Chart in Tamil</small></h1>
   <p class="sp-lead"><b>யோனிப் பொருத்தம்</b> கணவன் மனைவிக்கு இடையிலான ${info.about} பற்றிய பொருத்தம். 27 நட்சத்திரங்களும் ${animals.length} விலங்குகளாக (யோனிகளாக) பிரிக்கப்பட்டுள்ளன; ஒவ்வொன்றும் ஆண் அல்லது பெண் யோனி. இருவரின் யோனி விலங்குகளும் பகையாக இருக்கக் கூடாது என்பதே அடிப்படை விதி. உங்கள் நட்சத்திரத்தின் யோனி, தவிர்க்க வேண்டிய பகை யோனி நட்சத்திரங்கள் கீழே.</p>
@@ -899,9 +899,9 @@ function dinamPage() {
     ['பெண்ணிலிருந்து எண்ண வேண்டுமா, ஆணிலிருந்தா?', `தமிழ் மரபில் பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் வரை எண்ணுவது வழக்கம். திசை மாறினால் முடிவும் மாறலாம்: ${S(1).ta} பெண் – ${S(3).ta} ஆண் என்றால் எண்ணிக்கை ${ex[2].it.count} (பொருத்தம் ${ex[2].it.status === 'none' ? 'இல்லை' : 'உண்டு'}); ${S(3).ta} பெண் – ${S(1).ta} ஆண் என்றால் எண்ணிக்கை ${ex[3].it.count} (பொருத்தம் ${ex[3].it.status === 'none' ? 'இல்லை' : 'உண்டு'}).`],
     ['இருவருக்கும் ஒரே நட்சத்திரம் என்றால் தினப் பொருத்தம் உண்டா?', `ஒரே நட்சத்திரத்திற்கு ஏக நட்சத்திர விதி தனியாகப் பார்க்கப்படுகிறது. எங்கள் கணிப்பானில் ${same.uthamam.map(s => s.ta).join(', ')} – உத்தமம்; ${same.none.map(s => s.ta).join(', ')} – பொருத்தம் இல்லை; மற்றவை மத்திமம். ஒரே நட்சத்திரம் என்றால் ரஜ்ஜுவும் ஒன்றாகும் என்பதால் ஜோதிடரின் ஆலோசனை அவசியம்.`]
   ];
-  const schema = [crumbSchema([[BRAND, SITE + '/'], ['தினப் பொருத்தம்', url]]), faqSchema(faq)];
+  const schema = [hubCrumbSchema('தினப் பொருத்தம்', url), faqSchema(faq)];
   const body = `
-<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › தினப் பொருத்தம்</nav>
+${hubCrumb(prefix, 'தினப் பொருத்தம்')}
 <article class="star-page">
   <h1 class="sp-title">தினப் பொருத்தம் – கணக்கிடும் முறை, 27 நட்சத்திர அட்டவணை<small>Dina Porutham Chart in Tamil</small></h1>
   <p class="sp-lead">திருமணப் பொருத்தத்தில் முதலில் பார்க்கப்படுவது <b>தினப் பொருத்தம்</b>. இது ${info.about} பற்றியது. பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் எத்தனையாவது என்று எண்ணி, அந்த எண்ணை வைத்து முடிவு செய்யப்படுகிறது. கணக்கிடும் முறை, எந்த எண் சுபம், உங்கள் நட்சத்திரத்திற்குத் தினம் பொருந்தும் நட்சத்திரங்கள் – அனைத்தும் கீழே.</p>
@@ -1165,6 +1165,311 @@ function rasiAthipathiPage() {
     canonical: url, body, schema });
 }
 
+// ---------- Porutham guides: /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub (all facts from porutham.js) ----------
+const fromStar = (b, c) => ((b - 1 + c - 1) % 27) + 1; // c-th star counting from b (b itself = 1)
+// status of a porutham for a given count (bride star → groom star), checked to be the same for every bride star
+function countStatus(key, c) {
+  const k = ORDER_IDX(key);
+  const set = new Set(P.STARS.map(s => pairRes(s.id, fromStar(s.id, c)).items[k].status));
+  if (set.size !== 1) throw new Error(key + ' status depends on star for count ' + c);
+  return [...set][0];
+}
+const COUNTS = Array.from({ length: 27 }, (_, i) => i + 1);
+const rangeText = arr => { // [14,15,…,27] -> "14–27"
+  const out = []; let s = null, p = null;
+  arr.forEach(n => { if (s === null) { s = p = n; } else if (n === p + 1) p = n; else { out.push(s === p ? s : s + '–' + p); s = p = n; } });
+  if (s !== null) out.push(s === p ? s : s + '–' + p);
+  return out.join(', ');
+};
+function hubCrumb(prefix, name) {
+  return `<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › <a href="${prefix}porutham/">10 பொருத்தங்கள்</a> › ${name}</nav>`;
+}
+const hubCrumbSchema = (name, url) => crumbSchema([[BRAND, SITE + '/'], ['10 திருமணப் பொருத்தங்கள்', SITE + '/porutham/'], [name, url]]);
+
+function mahendramPage() {
+  const prefix = '../../', url = SITE + '/porutham/mahendram/', info = P.INFO.mahendram, mi = ORDER_IDX('mahendram'), ri = ORDER_IDX('rajju');
+  const W = pairRes(1, 2).items[mi].weight;
+  const good = COUNTS.filter(c => countStatus('mahendram', c) === 'uthamam');
+  if (COUNTS.some(c => countStatus('mahendram', c) === 'madhyamam')) throw new Error('mahendram has madhyamam');
+  // counts where rajju always fails (same rajju) – from the engine
+  const rajjuBad = good.filter(c => P.STARS.every(s => pairRes(s.id, fromStar(s.id, c)).items[ri].status === 'none'));
+  const rajjuOkCounts = good.filter(c => !rajjuBad.includes(c));
+  const countTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>எண்ணிக்கை</th><th>மகேந்திரம்</th><th>எண்ணிக்கை</th><th>மகேந்திரம்</th><th>எண்ணிக்கை</th><th>மகேந்திரம்</th></tr></thead><tbody>` +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => '<tr>' + [i + 1, i + 10, i + 19].map(c => `<td><b>${c}</b>${c === 1 ? ' <small>(ஒரே நட்சத்திரம்)</small>' : ''}</td><td>${ST_CELL(countStatus('mahendram', c))}${rajjuBad.includes(c) ? ' <small>– ஆனால் ஒரே ரஜ்ஜு</small>' : ''}</td>`).join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+  const starTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண் நட்சத்திரம்</th><th>மகேந்திரம் உள்ள ஆண் நட்சத்திரங்கள்</th><th>இவற்றில் ரஜ்ஜுவும் சரியானவை</th></tr></thead><tbody>` +
+    P.STARS.map(s => {
+      const gs = good.map(c => fromStar(s.id, c));
+      const ok = gs.filter(g => pairRes(s.id, g).rajjuOk);
+      return `<tr><td>${starA(prefix, s)} <small>${s.en}</small></td><td style="white-space:normal;min-width:220px">${gs.map(g => S(g).ta).join(', ')}</td><td style="white-space:normal;min-width:180px">${ok.map(g => S(g).ta).join(', ')}</td></tr>`;
+    }).join('') + '</tbody></table></div>';
+  // examples: Rohini bride
+  const b0 = 4, exCounts = [good[0], rajjuBad[0], 5];
+  const exTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண்</th><th>ஆண்</th><th>எண்ணிக்கை</th><th>மகேந்திரம்</th><th>ரஜ்ஜு</th><th>முடிவு</th><th></th></tr></thead><tbody>` +
+    exCounts.map(c => { const g = fromStar(b0, c), r = pairRes(b0, g); return `<tr><td>${S(b0).ta}</td><td>${S(g).ta}</td><td>${c}</td><td>${ST_CELL(r.items[mi].status)}</td><td>${ST_CELL(r.items[ri].status)}</td><td>${r.verdict.ta.split(' – ')[0]}</td><td><a class="mini-btn" href="${prefix}?${pairQ(b0, g)}#result">விவரம் →</a></td></tr>`; }).join('') +
+    '</tbody></table></div>';
+  const pctPairs = Math.round(good.length / 27 * 1000) / 10;
+  const faq = [
+    ['மகேந்திரப் பொருத்தம் என்றால் என்ன?', `பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் எத்தனையாவது என்று எண்ணிப் பார்க்கும் பொருத்தம் இது. ${info.about} பற்றியதாகக் கருதப்படுகிறது. எண்ணிக்கை ${good.join(', ')} ஆக வந்தால் மகேந்திரப் பொருத்தம் உண்டு.`],
+    ['மகேந்திரப் பொருத்தம் எப்படிக் கணக்கிடுவது?', `பெண்ணின் நட்சத்திரத்தை 1 என்று வைத்து, அசுவினி … ரேவதி வரிசையில் ஆணின் நட்சத்திரம் வரை எண்ணுங்கள் (ரேவதிக்குப் பிறகு மீண்டும் அசுவினி). உதாரணம்: ${S(b0).ta} பெண், ${S(fromStar(b0, good[0])).ta} ஆண் – எண்ணிக்கை ${good[0]}, எனவே மகேந்திரம் உண்டு.`],
+    ['மகேந்திரம் இல்லையென்றால் திருமணம் செய்யலாமா?', `மகேந்திரம் கட்டாயப் பொருத்தம் அல்ல. 27-இல் ${good.length} எண்ணிக்கைகளுக்கு மட்டுமே இது வருவதால் பெரும்பாலான ஜோடிகளுக்கு (சுமார் ${Math.round(100 - pctPairs)}%) மகேந்திரம் இருக்காது. எங்கள் மதிப்பெண்ணில் இதன் எடை ${W}/100. ரஜ்ஜு, வேதை சரியாக இருந்து மற்ற பொருத்தங்கள் போதுமானதாக இருந்தால் தொடரலாம்.`],
+    [`எண்ணிக்கை ${rajjuBad.join(', ')} வந்தால் ஏன் கவனம் தேவை?`, `இந்த எண்ணிக்கைகளில் மகேந்திரம் இருந்தாலும், ஆண் நட்சத்திரம் பெண் நட்சத்திரத்தின் அதே ரஜ்ஜுவில் விழுகிறது (ஒன்பது நட்சத்திரத்திற்கு ஒருமுறை ரஜ்ஜு வரிசை திரும்ப வருவதால்). ரஜ்ஜு இல்லாத ஜோடிக்கு எங்கள் கணிப்பான் "${pairRes(b0, fromStar(b0, rajjuBad[0])).verdict.ta}" என்றே கூறும்.`],
+    ['ஆண், பெண் இடம் மாறினால் மகேந்திரம் மாறுமா?', `ஆம். எண்ணிக்கை எப்போதும் பெண் நட்சத்திரத்திலிருந்து தொடங்குவதால் திசை முக்கியம். உதாரணம்: ${S(b0).ta} பெண் – ${S(fromStar(b0, good[0])).ta} ஆண் என்றால் மகேந்திரம் ${STATUS_TA(pairRes(b0, fromStar(b0, good[0])).items[mi].status)}; ${S(fromStar(b0, good[0])).ta} பெண் – ${S(b0).ta} ஆண் என்றால் ${STATUS_TA(pairRes(fromStar(b0, good[0]), b0).items[mi].status)}.`]
+  ];
+  const schema = [hubCrumbSchema('மகேந்திரப் பொருத்தம்', url), faqSchema(faq)];
+  const body = `
+${hubCrumb(prefix, 'மகேந்திரப் பொருத்தம்')}
+<article class="star-page">
+  <h1 class="sp-title">மகேந்திரப் பொருத்தம் – 27 நட்சத்திர அட்டவணை<small>Mahendra Porutham in Tamil</small></h1>
+  <p class="sp-lead"><b>மகேந்திரப் பொருத்தம்</b> ${info.about} பற்றிய பொருத்தமாகக் கருதப்படுகிறது. பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் <b>${good.join(', ')}</b> ஆவதாக வந்தால் இந்தப் பொருத்தம் உண்டு. உங்கள் நட்சத்திரத்திற்கு எந்த நட்சத்திரங்களுடன் மகேந்திரம் உண்டு என்பதைக் கீழே பாருங்கள்.</p>
+
+  <div class="sp-facts">
+    <div><span>பொருத்தம் உண்டு</span><b>எண்ணிக்கை ${good.join(', ')}</b></div>
+    <div><span>எண்ணும் முறை</span><b>பெண் நட்சத்திரம் → ஆண் நட்சத்திரம்</b></div>
+    <div><span>ஒவ்வொரு பெண் நட்சத்திரத்திற்கும்</span><b>${good.length} ஆண் நட்சத்திரங்கள்</b></div>
+    <div><span>எங்கள் மதிப்பெண்ணில் எடை</span><b>${W} / 100</b></div>
+    <div><span>மகேந்திரம் உள்ள நட்சத்திர ஜோடிகள்</span><b>சுமார் ${pctPairs}%</b></div>
+  </div>
+
+  <div class="sp-cta"><div><b>உங்கள் ஜோடிக்கு மகேந்திரம் உண்டா?</b><br><span>இருவரின் நட்சத்திரம் கொடுத்து மகேந்திரம் உட்பட 10 பொருத்தமும் மதிப்பெண்ணுடன் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+
+  <h2 class="sp-h">மகேந்திரப் பொருத்தம் கணக்கிடும் முறை</h2>
+  <ol>
+    <li>பெண்ணின் ஜென்ம நட்சத்திரத்தை <b>1</b> என்று எடுத்துக்கொள்ளுங்கள்.</li>
+    <li>அசுவினி, பரணி … ரேவதி என்ற வரிசையில் ஆணின் நட்சத்திரம் வரை எண்ணுங்கள்; ரேவதிக்குப் பிறகு மீண்டும் அசுவினியிலிருந்து தொடருங்கள்.</li>
+    <li>வரும் எண் <b>${good.join(', ')}</b> – இவற்றில் ஒன்றாக இருந்தால் மகேந்திரப் பொருத்தம் உண்டு (4-இல் தொடங்கி 3, 3 ஆகக் கூடும் வரிசை). மற்ற எண்களுக்கு இல்லை.</li>
+  </ol>
+  ${countTable}
+  <p>முக்கியக் குறிப்பு: எண்ணிக்கை <b>${rajjuBad.join(', ')}</b> ஆக வந்தால் மகேந்திரம் இருந்தாலும் இருவரும் ஒரே <a href="${prefix}porutham/rajju/">ரஜ்ஜு</a>வில் இருப்பார்கள். ஆகவே உண்மையில் பயன் தரும் மகேந்திர எண்ணிக்கைகள் ${rajjuOkCounts.join(', ')}. பெரும்பாலான தமிழ் ஜோதிடக் குறிப்புகள் இதே ${good.length} எண்ணிக்கைகளைத் தருகின்றன.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">27 நட்சத்திரங்களுக்கும் மகேந்திரப் பொருத்தம்</h2>
+  <p class="muted-note">இடது பக்கம் பெண்ணின் நட்சத்திரம். மூன்றாவது நெடுவரிசையில் ரஜ்ஜுவும் சரியாக உள்ளவை மட்டும்.</p>
+  ${starTable}
+
+  <h2 class="sp-h">எங்கள் கணிப்பானின் உண்மையான முடிவுகள்</h2>
+  <p class="muted-note">${S(b0).ta} நட்சத்திரப் பெண்ணுக்கு மூன்று உதாரணங்கள்; "விவரம்" அழுத்தினால் 10 பொருத்தமும் தெரியும்.</p>
+  ${exTable}
+
+  ${faqHtml(faq)}
+  ${guideLinks(prefix, 'mahendram')}
+</article>`;
+  return layout({ prefix, title: 'மகேந்திரப் பொருத்தம் – 27 நட்சத்திரங்களுக்கும் பொருந்தும் நட்சத்திரங்கள் | Mahendra Porutham',
+    desc: '✓ மகேந்திரப் பொருத்தம் கணக்கிடும் எளிய முறை (4, 7, 10, 13…) ✓ 27 நட்சத்திரங்களுக்கும் பொருந்தும் நட்சத்திர அட்டவணை ✓ முழு விளக்கம் தமிழில், இலவசம். Mahendra porutham.',
+    canonical: url, body, schema });
+}
+
+function streePage() {
+  const prefix = '../../', url = SITE + '/porutham/stree-deergham/', info = P.INFO.stree, si = ORDER_IDX('stree'), di = ORDER_IDX('dinam'), mi = ORDER_IDX('mahendram');
+  const W = pairRes(1, 2).items[si].weight;
+  const byS = st => COUNTS.filter(c => countStatus('stree', c) === st);
+  const U = byS('uthamam'), M = byS('madhyamam'), N = byS('none');
+  // two-way: counts that give uthamam in both directions (reverse count of c is 29 - c for different stars)
+  const both = U.filter(c => c > 1 && pairRes(1, fromStar(1, c)).items[si].status === 'uthamam' && pairRes(fromStar(1, c), 1).items[si].status === 'uthamam');
+  const countTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>எண்ணிக்கை</th><th>ஸ்திரீ தீர்க்கம்</th><th>மகேந்திரம்</th><th>தினம்</th></tr></thead><tbody>` +
+    COUNTS.map(c => `<tr><td><b>${c}</b>${c === 1 ? ' <small>(ஒரே நட்சத்திரம்)</small>' : ''}</td><td>${ST_CELL(countStatus('stree', c))}</td><td>${ST_CELL(countStatus('mahendram', c))}</td><td>${c === 1 ? '<small>ஏக நட்சத்திர விதி</small>' : ST_CELL(countStatus('dinam', c))}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  const starTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண் நட்சத்திரம்</th><th>உத்தமம் (ஆண் நட்சத்திரம்)</th><th>மத்திமம்</th><th>பொருத்தம் இல்லை</th></tr></thead><tbody>` +
+    P.STARS.map(s => {
+      const span = arr => { const a = S(fromStar(s.id, arr[0])).ta, z = S(fromStar(s.id, arr[arr.length - 1])).ta; return a === z ? a : a + ' முதல் ' + z + ' வரை'; };
+      return `<tr><td>${starA(prefix, s)} <small>${s.en}</small></td><td>${span(U)}</td><td>${span(M)}</td><td>${span(N)}</td></tr>`;
+    }).join('') + '</tbody></table></div>';
+  const b0 = 12; // Uthiram bride
+  const exC = [U[0] + 2, M[0], N[2]];
+  const exTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண்</th><th>ஆண்</th><th>எண்ணிக்கை</th><th>ஸ்திரீ தீர்க்கம்</th><th>மொத்தப் பொருத்தம்</th><th></th></tr></thead><tbody>` +
+    exC.map(c => { const g = fromStar(b0, c), r = pairRes(b0, g); return `<tr><td>${S(b0).ta}</td><td>${S(g).ta}</td><td>${c}</td><td>${ST_CELL(r.items[si].status)}</td><td>${r.matched}/10 · ${r.verdict.ta.split(' – ')[0]}</td><td><a class="mini-btn" href="${prefix}?${pairQ(b0, g)}#result">விவரம் →</a></td></tr>`; }).join('') +
+    '</tbody></table></div>';
+  const faq = [
+    ['ஸ்திரீ தீர்க்கப் பொருத்தம் என்றால் என்ன?', `"ஸ்திரீ" என்றால் பெண், "தீர்க்கம்" என்றால் நீண்டது. மணமகளின் நலமும் குடும்பச் செழிப்பும் (${info.about}) பற்றிய பொருத்தம் இது. பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் போதுமான தூரத்தில் இருக்க வேண்டும் என்பதே இதன் விதி.`],
+    ['ஸ்திரீ தீர்க்கம் எத்தனை நட்சத்திரம் இருக்க வேண்டும்?', `பெண் நட்சத்திரத்தை 1 என்று எண்ணி, ஆண் நட்சத்திரம் ${rangeText(U)} ஆவதாக இருந்தால் உத்தமம்; ${rangeText(M)} என்றால் மத்திமம்; ${rangeText(N)} என்றால் பொருத்தம் இல்லை – இது எங்கள் கணிப்பான் பின்பற்றும் விதி.`],
+    ['ஒரே நட்சத்திரம் என்றால் ஸ்திரீ தீர்க்கம் உண்டா?', `ஒரே நட்சத்திரம் என்றால் எண்ணிக்கை 1; எனவே ஸ்திரீ தீர்க்கம் ${STATUS_TA(countStatus('stree', 1))}. ஒரே நட்சத்திரத் திருமணத்திற்கான தனி விதிகளை <a href="${prefix}porutham/dinam/#same-star">தினப் பொருத்தம்</a> பக்கத்தில் பார்க்கலாம்.`],
+    ['இருவருக்கும் ஒரே நேரத்தில் ஸ்திரீ தீர்க்கம் உத்தமமாக இருக்குமா?', `ஸ்திரீ தீர்க்கம் பெண்ணிடமிருந்து மட்டுமே எண்ணப்படுகிறது. இருவரும் இடம் மாறினால் எண்ணிக்கை மாறும் (முன்னோக்கி ${both[0]} என்றால் பின்னோக்கி ${29 - both[0]}). எண்ணிக்கை ${both.join(', ')} ஆக இருந்தால் மட்டுமே இரண்டு திசையிலும் உத்தமம் வரும்.`],
+    ['ஸ்திரீ தீர்க்கம் இல்லாவிட்டால் திருமணம் செய்யக் கூடாதா?', `இது கட்டாயப் பொருத்தம் அல்ல; எங்கள் மதிப்பெண்ணில் இதன் எடை ${W}/100. சில ஜோதிடர்கள் 7க்கு மேல் இருந்தாலே ஏற்றுக்கொள்கின்றனர்; வேறு சிலர் 13க்கு மேல் மட்டுமே ஏற்கின்றனர். ரஜ்ஜு, வேதை சரியாக இருந்தால், முழு ஜாதகத்தைப் பார்த்து முடிவு செய்யலாம்.`]
+  ];
+  const schema = [hubCrumbSchema('ஸ்திரீ தீர்க்கப் பொருத்தம்', url), faqSchema(faq)];
+  const body = `
+${hubCrumb(prefix, 'ஸ்திரீ தீர்க்கப் பொருத்தம்')}
+<article class="star-page">
+  <h1 class="sp-title">ஸ்திரீ தீர்க்கப் பொருத்தம் – எத்தனை நட்சத்திரம் இருக்க வேண்டும்?<small>Stree Deergha Porutham in Tamil</small></h1>
+  <p class="sp-lead"><b>ஸ்திரீ தீர்க்கப் பொருத்தம்</b> மணமகளின் நலம், குடும்பச் செழிப்பு பற்றியதாகக் கருதப்படுகிறது. பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் எவ்வளவு தூரத்தில் உள்ளது என்பதை வைத்தே இது முடிவாகிறது – தூரம் அதிகமானால் சிறப்பு. 27 நட்சத்திரங்களுக்கும் எளிய அட்டவணை கீழே.</p>
+
+  <div class="sp-facts">
+    <div><span>உத்தமம்</span><b>எண்ணிக்கை ${rangeText(U)} (13க்கு மேல்)</b></div>
+    <div><span>மத்திமம்</span><b>எண்ணிக்கை ${rangeText(M)}</b></div>
+    <div><span>பொருத்தம் இல்லை</span><b>எண்ணிக்கை ${rangeText(N)}</b></div>
+    <div><span>எண்ணும் முறை</span><b>பெண் நட்சத்திரம் → ஆண் நட்சத்திரம்</b></div>
+    <div><span>எங்கள் மதிப்பெண்ணில் எடை</span><b>${W} / 100</b></div>
+  </div>
+
+  <div class="sp-cta"><div><b>உங்கள் ஜோடிக்கு ஸ்திரீ தீர்க்கம் உண்டா?</b><br><span>இருவரின் நட்சத்திரம் கொடுத்து 10 பொருத்தமும் மதிப்பெண்ணுடன் உடனே பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+
+  <h2 class="sp-h">ஸ்திரீ தீர்க்கம் கணக்கிடும் முறை</h2>
+  <ol>
+    <li>பெண்ணின் நட்சத்திரத்தை <b>1</b> என்று வைத்து ஆணின் நட்சத்திரம் வரை எண்ணுங்கள் (ரேவதிக்குப் பிறகு அசுவினி).</li>
+    <li>எண்ணிக்கை <b>13க்கு மேல்</b> (${rangeText(U)}) – உத்தமம்.</li>
+    <li>எண்ணிக்கை <b>7க்கு மேல் 13 வரை</b> (${rangeText(M)}) – மத்திமம்.</li>
+    <li>எண்ணிக்கை <b>7 அல்லது குறைவு</b> (${rangeText(N)}) – பொருத்தம் இல்லை.</li>
+  </ol>
+  <p class="muted-note">அதே எண்ணிக்கையை வைத்துதான் <a href="${prefix}porutham/mahendram/">மகேந்திரம்</a>, <a href="${prefix}porutham/dinam/">தினம்</a> ஆகியவையும் பார்க்கப்படுகின்றன – ஒரே அட்டவணையில்:</p>
+  ${countTable}
+  <p>13க்கு மேல் உத்தமம் என்பதில் பெரும்பாலான தமிழ் ஜோதிடக் குறிப்புகள் ஒத்துப்போகின்றன; மத்திமத்தின் எல்லை (7 அல்லது 9) ஜோதிடருக்கு ஜோதிடர் சற்று மாறுபடுகிறது.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">27 நட்சத்திரங்களுக்கும் ஸ்திரீ தீர்க்க அட்டவணை</h2>
+  <p class="muted-note">இடது பக்கம் பெண்ணின் நட்சத்திரம்; மற்ற நெடுவரிசைகளில் ஆணின் நட்சத்திரம் (நட்சத்திர வரிசைப்படி).</p>
+  ${starTable}
+
+  <h2 class="sp-h">உதாரணங்கள் – எங்கள் கணிப்பான் முடிவு</h2>
+  ${exTable}
+  <p>ஸ்திரீ தீர்க்கம் ஒரு பொருத்தம் மட்டுமே; இறுதி முடிவு ரஜ்ஜு, வேதை உட்பட 10 பொருத்தங்களையும் சேர்த்தே எடுக்கப்படுகிறது.</p>
+
+  ${faqHtml(faq)}
+  ${guideLinks(prefix, 'stree-deergham')}
+</article>`;
+  return layout({ prefix, title: 'ஸ்திரீ தீர்க்கப் பொருத்தம் – 27 நட்சத்திர அட்டவணை, கணக்கிடும் முறை | Stree Deergham Porutham',
+    desc: '✓ ஸ்திரீ தீர்க்கம் எத்தனை நட்சத்திரம் இருக்க வேண்டும் – எளிய விதி ✓ 27 நட்சத்திரங்களுக்கும் உத்தமம், மத்திமம் அட்டவணை ✓ முழு விளக்கம் தமிழில், இலவசம். Stree deergham porutham.',
+    canonical: url, body, schema });
+}
+
+function vasiyamPage() {
+  const prefix = '../../', url = SITE + '/porutham/vasiyam/', info = P.INFO.vasiyam;
+  const W = pairRes(1, 2).items[ORDER_IDX('vasiyam')].weight;
+  const st = (b, g) => rasiPair(b, g).vas;
+  const list = (b, s) => P.RASIS.filter(g => st(b, g.id) === s).map(g => g.id);
+  // vasya rasis of each rasi (uthamam = groom rasi is vasya to bride rasi)
+  const vas = {}; P.RASIS.forEach(r => { vas[r.id] = list(r.id, 'uthamam'); });
+  // consistency checks against the engine's rule
+  P.RASIS.forEach(b => P.RASIS.forEach(g => {
+    const exp = vas[b.id].includes(g.id) ? 'uthamam' : (vas[g.id].includes(b.id) || b.id === g.id) ? 'madhyamam' : 'none';
+    if (st(b.id, g.id) !== exp) throw new Error('vasiyam rule mismatch ' + b.id + '-' + g.id);
+  }));
+  const mutual = []; P.RASIS.forEach(a => vas[a.id].forEach(b => { if (a.id < b && vas[b].includes(a.id)) mutual.push([a.id, b]); }));
+  let cnt = { uthamam: 0, madhyamam: 0, none: 0 };
+  P.RASIS.forEach(a => P.RASIS.forEach(b => cnt[st(a.id, b.id)]++));
+  const pct = Math.round(cnt.none / 144 * 100);
+  const vasTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண் ராசி</th><th>வசிய ராசி (ஆண்) – உத்தமம்</th><th>மத்திமம்</th></tr></thead><tbody>` +
+    P.RASIS.map(b => `<tr><td>${rasiA(prefix, b.id)} <small>${b.en}</small></td><td><b>${vas[b.id].map(g => R(g).ta).join(', ')}</b></td><td style="white-space:normal;min-width:160px">${list(b.id, 'madhyamam').map(g => R(g).ta).join(', ')}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  const matrix = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பெண் ↓ / ஆண் →</th>${P.RASIS.map(g => `<th>${g.ta}</th>`).join('')}</tr></thead><tbody>` +
+    P.RASIS.map(b => `<tr><td><b>${b.ta}</b></td>` + P.RASIS.map(g => { const s = st(b.id, g.id); return `<td>${s === 'uthamam' ? '<span class="yes">✔</span>' : s === 'madhyamam' ? '◐' : '<span class="no">–</span>'}</td>`; }).join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+  const ex = rasiStars(1, vas[1][0]), exRev = rasiStars(vas[1][0], 1);
+  const faq = [
+    ['வசியப் பொருத்தம் என்றால் என்ன?', `கணவன் மனைவிக்கு இடையிலான அன்பும் ஈர்ப்பும் (${info.about}) பற்றிய பொருத்தம். ஒவ்வொரு ராசிக்கும் சில "வசிய ராசிகள்" உண்டு; மணமகனின் ராசி மணமகளின் ராசிக்கு வசியமாக இருந்தால் இப்பொருத்தம் உண்டு.`],
+    ['வசியப் பொருத்தம் எப்படிப் பார்ப்பது?', `நட்சத்திரம் அல்ல, ராசியை வைத்துப் பார்க்கப்படுகிறது. எங்கள் கணிப்பானில்: ஆண் ராசி பெண் ராசிக்கு வசியம் – உத்தமம்; பெண் ராசி ஆண் ராசிக்கு வசியம் (எதிர்த் திசை) அல்லது இருவரும் ஒரே ராசி – மத்திமம்; இரண்டும் இல்லையெனில் பொருத்தம் இல்லை.`],
+    ['மேஷ ராசிப் பெண்ணுக்கு வசிய ராசிகள் எவை?', `மேஷத்திற்கு ${vas[1].map(g => R(g).ta).join(', ')} வசிய ராசிகள். ஆகவே மேஷப் பெண் – ${R(vas[1][0]).ta} ஆண் என்றால் வசியம் ${STATUS_TA(st(1, vas[1][0]))}; ${R(vas[1][0]).ta} பெண் – மேஷ ஆண் என்றால் ${STATUS_TA(st(vas[1][0], 1))}.`],
+    ['இரண்டு பக்கமும் வசியமான ராசி ஜோடிகள் உண்டா?', mutual.length ? `ஆம் – ${mutual.map(p => R(p[0]).ta + ' – ' + R(p[1]).ta).join(', ')}. இந்த ஜோடிகளில் யார் பெண், யார் ஆண் என்றாலும் வசியம் உத்தமம்.` : 'எங்கள் அட்டவணைப்படி இரண்டு பக்கமும் உத்தமமான ஜோடி இல்லை.'],
+    ['வசியம் இல்லையென்றால் என்ன?', `144 ராசி ஜோடிகளில் சுமார் ${pct}% ஜோடிகளுக்கு வசியம் இல்லை; எனவே இது மிகச் சாதாரணம். எங்கள் மதிப்பெண்ணில் இதன் எடை ${W}/100 மட்டுமே. ரஜ்ஜு, வேதை சரியாக இருந்தால் வசியம் இல்லை என்பதற்காக மட்டும் நிராகரிப்பதில்லை.`]
+  ];
+  const schema = [hubCrumbSchema('வசியப் பொருத்தம்', url), faqSchema(faq)];
+  const body = `
+${hubCrumb(prefix, 'வசியப் பொருத்தம்')}
+<article class="star-page">
+  <h1 class="sp-title">வசியப் பொருத்தம் – 12 ராசிகளின் வசிய ராசி அட்டவணை<small>Vasiya Porutham in Tamil</small></h1>
+  <p class="sp-lead"><b>வசியப் பொருத்தம்</b> கணவன் மனைவிக்கு இடையிலான அன்பும் ஈர்ப்பும் பற்றியது. இது நட்சத்திரத்தை அல்ல, இருவரின் <b>ராசியை</b> வைத்துப் பார்க்கப்படுகிறது. உங்கள் ராசிக்கு எந்த ராசிகள் வசியம் என்பதைக் கீழே உள்ள அட்டவணையில் பாருங்கள்.</p>
+
+  <div class="sp-facts">
+    <div><span>பார்க்கப்படுவது</span><b>பெண் ராசி → ஆண் ராசி</b></div>
+    <div><span>உத்தமம்</span><b>ஆண் ராசி பெண் ராசிக்கு வசியம்</b></div>
+    <div><span>மத்திமம்</span><b>எதிர்த் திசையில் வசியம் / ஒரே ராசி</b></div>
+    <div><span>எங்கள் மதிப்பெண்ணில் எடை</span><b>${W} / 100</b></div>
+    <div><span>வசியம் இல்லாத ராசி ஜோடிகள்</span><b>சுமார் ${pct}%</b></div>
+  </div>
+
+  <div class="sp-cta"><div><b>உங்கள் ஜோடிக்கு வசியம் உண்டா?</b><br><span>இருவரின் நட்சத்திரம், ராசி கொடுத்து வசியம் உட்பட 10 பொருத்தமும் மதிப்பெண்ணுடன் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+
+  <h2 class="sp-h">12 ராசிகளின் வசிய ராசிகள்</h2>
+  <p class="muted-note">இடது பக்கம் பெண்ணின் ராசி. "மத்திமம்" நெடுவரிசையில் – பெண் ராசியை வசியமாகக் கொண்ட ஆண் ராசிகளும், அதே ராசியும்.</p>
+  ${vasTable}
+  <p>வசிய ராசி அட்டவணை எல்லா நூல்களிலும் ஒன்றாக இல்லை. உதாரணமாக, சில தமிழ் ஜோதிடக் குறிப்புகள் சிம்மத்திற்கு மகரத்தையும், விருச்சிகத்திற்குக் கடகத்துடன் கன்னியையும் வசிய ராசிகளாகத் தருகின்றன. உங்கள் குடும்ப ஜோதிடர் வேறு அட்டவணையைப் பின்பற்றினால் அவரது முடிவையே கருத்தில் கொள்ளுங்கள்.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">12 × 12 வசியப் பொருத்த அட்டவணை</h2>
+  <p class="muted-note">✔ = உத்தமம், ◐ = மத்திமம், – = பொருத்தம் இல்லை. வரிசை = பெண் ராசி, நெடுவரிசை = ஆண் ராசி.</p>
+  ${matrix}
+
+  <h2 class="sp-h">திசை ஏன் முக்கியம்?</h2>
+  <p>மேஷப் பெண் – ${R(vas[1][0]).ta} ஆண்: வசியம் <b>${STATUS_TA(st(1, vas[1][0]))}</b> (<a href="${prefix}?${ex.q}#result">கணிப்பானில் பார்</a>). அதே ராசிகள் இடம் மாறினால் – ${R(vas[1][0]).ta} பெண், மேஷ ஆண்: <b>${STATUS_TA(st(vas[1][0], 1))}</b> (<a href="${prefix}?${exRev.q}#result">கணிப்பானில் பார்</a>). ${mutual.length ? `இரண்டு திசையிலும் உத்தமமான ஜோடிகள்: ${mutual.map(p => R(p[0]).ta + ' – ' + R(p[1]).ta).join(', ')}.` : ''}</p>
+  <p>வசியம், <a href="${prefix}porutham/rasi-porutham/">ராசிப் பொருத்தம்</a>, <a href="${prefix}porutham/rasi-athipathi/">ராசி அதிபதிப் பொருத்தம்</a> – இந்த மூன்றும் ராசி அளவில் பார்க்கப்படுபவை. ஒவ்வொரு ராசியின் முழு விவரத்திற்கு <a href="${prefix}rasi/">12 ராசிப் பொருத்தம்</a> பக்கத்தைப் பாருங்கள்.</p>
+
+  ${faqHtml(faq)}
+  ${guideLinks(prefix, 'vasiyam')}
+</article>`;
+  return layout({ prefix, title: 'வசியப் பொருத்தம் – 12 ராசிகளுக்கும் வசிய ராசிகள் அட்டவணை | Vasiya Porutham',
+    desc: '✓ உங்கள் ராசிக்கு எந்த ராசிகள் வசியம் – 12 ராசிகளுக்கும் அட்டவணை ✓ 12×12 வசியப் பொருத்த அட்டவணை ✓ முழு விளக்கம் தமிழில், இலவசம். Vasiya porutham in Tamil.',
+    canonical: url, body, schema });
+}
+
+const GUIDE_SLUG = { dinam: 'dinam', ganam: 'ganam', mahendram: 'mahendram', stree: 'stree-deergham', yoni: 'yoni', rasi: 'rasi-porutham', adhipathi: 'rasi-athipathi', vasiyam: 'vasiyam', rajju: 'rajju', vedhai: 'vedhai' };
+function poruthamHubPage() {
+  const prefix = '../', url = SITE + '/porutham/';
+  // every bride (star, rasi) × groom (star, rasi) combination that exists
+  const combos = []; P.STARS.forEach(s => P.rasisForStar(s.id).forEach(r => combos.push({ star: s.id, rasi: r })));
+  const res = []; combos.forEach(b => combos.forEach(g => res.push(P.match(b, g))));
+  const total = res.length;
+  const pc = n => Math.round(n / total * 1000) / 10;
+  const first = res[0];
+  const keyStats = P.ORDER.map((k, i) => ({ k, w: first.items[i].weight, mand: !!P.INFO[k].mandatory, ok: pc(res.filter(r => r.items[i].status !== 'none').length) }));
+  const totalW = keyStats.reduce((a, b) => a + b.w, 0);
+  const cards = keyStats.map((x, i) => `<a class="hub-card" href="${prefix}porutham/${GUIDE_SLUG[x.k]}/"><span class="g-num">${i + 1}</span><b>${P.INFO[x.k].ta}</b><small>${P.INFO[x.k].en}</small><span>${P.INFO[x.k].about}${x.mand ? ' · கட்டாயம்' : ''}</span></a>`).join('');
+  const statTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th><th>பொருத்தம்</th><th>பார்க்கப்படுவது</th><th>எடை</th><th>பொருந்தும் ஜோடிகள்</th></tr></thead><tbody>` +
+    keyStats.map((x, i) => `<tr><td>${i + 1}</td><td><a href="${prefix}porutham/${GUIDE_SLUG[x.k]}/">${P.INFO[x.k].ta}</a>${x.mand ? ' <small class="no">கட்டாயம்</small>' : ''}</td><td>${['rasi', 'adhipathi', 'vasiyam'].includes(x.k) ? 'ராசி' : 'நட்சத்திரம்'}</td><td>${x.w}</td><td>${x.ok}%</td></tr>`).join('') +
+    `</tbody></table></div>`;
+  const bothOk = pc(res.filter(r => r.rajjuOk && r.vedhaiOk).length);
+  const dist = {}; res.forEach(r => { dist[r.matched] = (dist[r.matched] || 0) + 1; });
+  const distRows = Object.keys(dist).map(Number).sort((a, b) => b - a);
+  const distTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>பொருந்தும் பொருத்தங்கள்</th><th>ஜோடிகள்</th><th>சதவீதம்</th></tr></thead><tbody>` +
+    distRows.map(n => `<tr><td>${n} / 10</td><td>${dist[n]}</td><td>${pc(dist[n])}%<span class="bar" style="width:${Math.round(pc(dist[n]) * 3)}px"></span></td></tr>`).join('') + '</tbody></table></div>';
+  const lv = {}; res.forEach(r => { lv[r.verdict.ta] = (lv[r.verdict.ta] || 0) + 1; });
+  const lvOrder = ['great', 'good', 'ok', 'low', 'bad'];
+  const lvRows = []; lvOrder.forEach(l => res.filter(r => r.verdict.level === l).forEach(r => { if (!lvRows.includes(r.verdict.ta)) lvRows.push(r.verdict.ta); }));
+  const verdictTable = `<div class="tt-wrap"><table class="tt"><thead><tr><th>கணிப்பான் முடிவு</th><th>ஜோடிகள்</th></tr></thead><tbody>` +
+    lvRows.map(t => `<tr><td>${t}</td><td>${pc(lv[t])}%</td></tr>`).join('') + '</tbody></table></div>';
+  const great = res.filter(r => r.verdict.level === 'great');
+  const faq = [
+    ['திருமணப் பொருத்தம் எத்தனை?', `தமிழ் மரபில் பொதுவாக 10 பொருத்தங்கள் (தசப் பொருத்தம்) பார்க்கப்படுகின்றன: ${P.ORDER.map(k => P.INFO[k].ta).join(', ')}. சில ஜோதிடர்கள் இன்னும் சில பொருத்தங்களைச் சேர்த்து 12 ஆகவும் பார்ப்பதுண்டு.`],
+    ['10 பொருத்தங்களில் மிக முக்கியமானது எது?', `${keyStats.filter(x => x.mand).map(x => P.INFO[x.k].ta).join(', ')} – இவை இரண்டும் கட்டாயமாகப் பார்க்கப்படுகின்றன. இவற்றில் ஒன்று இல்லையென்றால் மற்ற பொருத்தங்கள் எத்தனை இருந்தாலும் எங்கள் கணிப்பான் பரிந்துரைப்பதில்லை. எங்கள் மதிப்பெண்ணில் ரஜ்ஜுவுக்கு மட்டும் ${keyStats.find(x => x.k === 'rajju').w}/100 எடை.`],
+    ['பொருத்த மதிப்பெண் எப்படிக் கணக்கிடப்படுகிறது?', `ஒவ்வொரு பொருத்தத்திற்கும் ஒரு எடை உண்டு (மொத்தம் ${totalW}). உத்தமம் என்றால் முழு எடை, மத்திமம் என்றால் ${Math.round(P.STATUS.madhyamam.pts * 100)}%, பொருத்தம் இல்லையென்றால் 0. இவற்றின் கூட்டுத்தொகையே 100-க்கு மதிப்பெண்.`],
+    ['எத்தனை பொருத்தம் இருந்தால் திருமணம் செய்யலாம்?', `ரஜ்ஜு, வேதை இரண்டும் இருக்க வேண்டும்; அதன் பிறகு எங்கள் கணிப்பானில் 6 அல்லது அதற்கு மேற்பட்ட பொருத்தங்களும் 60+ மதிப்பெண்ணும் இருந்தால் "நல்ல பொருத்தம்". எல்லா நட்சத்திர–ராசி ஜோடிகளிலும் சுமார் ${pc(great.length)}% மட்டுமே "மிகச் சிறந்த பொருத்தம்" பெறுகின்றன. இறுதி முடிவுக்கு முழு ஜாதகத்தையும் ஜோதிடரிடம் காட்டவும்.`],
+    ['10 பொருத்தமும் இருந்தால்தான் திருமணம் செய்ய வேண்டுமா?', `இல்லை. ${total} நட்சத்திர–ராசி ஜோடிகளில் ${dist[10] ? pc(dist[10]) + '% மட்டுமே' : 'எதற்கும்'} 10க்கு 10 பொருந்துகின்றன. நட்சத்திரப் பொருத்தம் ஒரு தொடக்கம் மட்டுமே; இருவரின் விருப்பம், குடும்பப் புரிதல், முழு ஜாதகம் ஆகியவையும் முக்கியம்.`]
+  ];
+  const schema = [crumbSchema([[BRAND, SITE + '/'], ['10 திருமணப் பொருத்தங்கள்', url]]), faqSchema(faq),
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '10 திருமணப் பொருத்தங்கள் – விளக்கம்', url,
+      hasPart: P.ORDER.map(k => ({ '@type': 'WebPage', name: P.INFO[k].ta, url: `${SITE}/porutham/${GUIDE_SLUG[k]}/` })) }];
+  const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › 10 பொருத்தங்கள்</nav>
+<article class="star-page">
+  <h1 class="sp-title">10 திருமணப் பொருத்தங்கள் – முழு விளக்கம்<small>Thirumana Porutham – 10 Poruthams Explained</small></h1>
+  <p class="sp-lead">தமிழ் மரபில் திருமணத்திற்கு முன் மணமக்களின் நட்சத்திரம், ராசி ஆகியவற்றை வைத்து <b>10 பொருத்தங்கள்</b> பார்க்கப்படுகின்றன. ஒவ்வொரு பொருத்தமும் என்ன, எப்படிக் கணக்கிடுவது, உங்கள் நட்சத்திரத்திற்கு எது பொருந்தும் என்பதை அட்டவணைகளுடன் தனித்தனிப் பக்கங்களில் விளக்கியுள்ளோம். கீழே ஒரு பொருத்தத்தைத் தேர்ந்தெடுங்கள்.</p>
+
+  <div class="hub-grid">${cards}</div>
+
+  <div class="sp-cta"><div><b>இருவரின் நட்சத்திரமும் தெரியுமா?</b><br><span>10 பொருத்தமும் ஒரே நேரத்தில், மதிப்பெண்ணுடன் இலவசமாகப் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
+
+  <h2 class="sp-h">10 பொருத்தங்கள் – ஒரே பார்வையில்</h2>
+  <p class="muted-note">"பொருந்தும் ஜோடிகள்" = எல்லா நட்சத்திர–ராசி ஜோடிகளிலும் (${total}) அந்தப் பொருத்தம் உத்தமம் அல்லது மத்திமமாக வருபவை – எங்கள் கணிப்பான் கணக்கிட்டது.</p>
+  ${statTable}
+  <p>ரஜ்ஜு, வேதை இரண்டும் சரியாக உள்ள ஜோடிகள் சுமார் <b>${bothOk}%</b>. மற்ற எட்டுப் பொருத்தங்கள் இவற்றுக்குப் பிறகுதான் கணக்கில் வருகின்றன. ராசி சார்ந்த மூன்று பொருத்தங்களுக்கு <a href="${prefix}rasi/">12 ராசிப் பொருத்தம்</a>, நட்சத்திர வாரியான பட்டியலுக்கு <a href="${prefix}natchathiram/">27 நட்சத்திரப் பொருத்தம்</a> பக்கங்களைப் பாருங்கள்.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">எத்தனை ஜோடிகளுக்கு எத்தனை பொருத்தம்?</h2>
+  ${distTable}
+
+  <h2 class="sp-h">கணிப்பான் முடிவுகள் – எவ்வளவு ஜோடிகளுக்கு?</h2>
+  ${verdictTable}
+  <p>ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப ஜோதிடர்களின் விதிகள் சற்று மாறுபடலாம்; ஒவ்வொரு பொருத்தப் பக்கத்திலும் அந்த வேறுபாடுகளைக் குறிப்பிட்டுள்ளோம்.</p>
+
+  ${faqHtml(faq)}
+</article>`;
+  return layout({ prefix, title: '10 திருமணப் பொருத்தங்கள் – ஒவ்வொன்றின் முழு விளக்கம், அட்டவணைகள் | 10 Porutham in Tamil',
+    desc: '✓ தினம் முதல் வேதை வரை 10 பொருத்தங்களும் எளிய விளக்கத்துடன் ✓ ஒவ்வொன்றுக்கும் நட்சத்திர / ராசி அட்டவணை, மதிப்பெண் முறை ✓ முற்றிலும் இலவசம். 10 porutham in Tamil.',
+    canonical: url, body, schema });
+}
+
 // ---- write ----
 fs.mkdirSync(path.join(ROOT, 'rasi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'rasi/index.html'), rasiHubPage());
@@ -1192,8 +1497,13 @@ fs.writeFileSync(path.join(ROOT, 'porutham/yoni/index.html'), yoniPage());
 fs.writeFileSync(path.join(ROOT, 'porutham/dinam/index.html'), dinamPage());
 fs.writeFileSync(path.join(ROOT, 'porutham/rasi-porutham/index.html'), rasiPoruthamPage());
 fs.writeFileSync(path.join(ROOT, 'porutham/rasi-athipathi/index.html'), rasiAthipathiPage());
+['mahendram', 'stree-deergham', 'vasiyam'].forEach(k => fs.mkdirSync(path.join(ROOT, 'porutham', k), { recursive: true }));
+fs.writeFileSync(path.join(ROOT, 'porutham/mahendram/index.html'), mahendramPage());
+fs.writeFileSync(path.join(ROOT, 'porutham/stree-deergham/index.html'), streePage());
+fs.writeFileSync(path.join(ROOT, 'porutham/vasiyam/index.html'), vasiyamPage());
+fs.writeFileSync(path.join(ROOT, 'porutham/index.html'), poruthamHubPage());
 const kovilUrls = require('./kovil.js')({ ROOT, SITE, BRAND, layout });
-const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly'], ['/porutham/vedhai/', '0.8', 'monthly'], ['/porutham/ganam/', '0.8', 'monthly'], ['/porutham/yoni/', '0.8', 'monthly'], ['/porutham/dinam/', '0.8', 'monthly'], ['/porutham/rasi-porutham/', '0.8', 'monthly'], ['/porutham/rasi-athipathi/', '0.8', 'monthly']]
+const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly'], ['/porutham/vedhai/', '0.8', 'monthly'], ['/porutham/ganam/', '0.8', 'monthly'], ['/porutham/yoni/', '0.8', 'monthly'], ['/porutham/dinam/', '0.8', 'monthly'], ['/porutham/rasi-porutham/', '0.8', 'monthly'], ['/porutham/rasi-athipathi/', '0.8', 'monthly'], ['/porutham/mahendram/', '0.8', 'monthly'], ['/porutham/stree-deergham/', '0.8', 'monthly'], ['/porutham/vasiyam/', '0.8', 'monthly']]
   .concat(RASI_SLUGS.filter((sl, i) => rasiBuilt(i + 1)).map(sl => ['/rasi/' + sl + '/', '0.8', 'monthly']))
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
   .concat(kovilUrls)

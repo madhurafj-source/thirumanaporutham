@@ -18,7 +18,7 @@ Rules for every task:
 | 5 | /porutham/vedhai/ + /porutham/ganam/ | done 2026-12-15 |
 | 6 | /porutham/yoni/ + /porutham/dinam/ | done 2026-12-16 |
 | 7 | /porutham/rasi-porutham/ + /porutham/rasi-athipathi/ | done 2026-12-17 |
-| 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | todo |
+| 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | done 2026-12-18 |
 | 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | todo |
 | 10 | Monthly muhurtham pages May–Aug 2027 | todo |
 | 11 | Monthly muhurtham pages Sep–Dec 2027 | todo |
