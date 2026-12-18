@@ -92,7 +92,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="kolam" aria-hidden="true"></div><div class="wrap">
   <p class="foot-brand">${BRAND} · <span>மங்களம் உண்டாகட்டும்</span></p>
-  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள் விளக்கம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
+  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள் விளக்கம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}calendar/">மாதக் காலண்டர்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
   <p class="disclaimer">இந்தப் பொருத்தங்கள் பாரம்பரிய ஜோதிட விதிகளின் அடிப்படையில் தகவலுக்காக மட்டுமே. திருமண முடிவுக்கு முன் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டவும்.</p>
   <p class="copy">© Madhura Thirumana Porutham</p>
 </div></footer>
@@ -1503,10 +1503,12 @@ fs.writeFileSync(path.join(ROOT, 'porutham/stree-deergham/index.html'), streePag
 fs.writeFileSync(path.join(ROOT, 'porutham/vasiyam/index.html'), vasiyamPage());
 fs.writeFileSync(path.join(ROOT, 'porutham/index.html'), poruthamHubPage());
 const kovilUrls = require('./kovil.js')({ ROOT, SITE, BRAND, layout });
+const calendarUrls = require('./calendar.js')({ ROOT, SITE, BRAND, layout, muhurtham: MUHURTHAM_2027 });
 const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly'], ['/porutham/vedhai/', '0.8', 'monthly'], ['/porutham/ganam/', '0.8', 'monthly'], ['/porutham/yoni/', '0.8', 'monthly'], ['/porutham/dinam/', '0.8', 'monthly'], ['/porutham/rasi-porutham/', '0.8', 'monthly'], ['/porutham/rasi-athipathi/', '0.8', 'monthly'], ['/porutham/mahendram/', '0.8', 'monthly'], ['/porutham/stree-deergham/', '0.8', 'monthly'], ['/porutham/vasiyam/', '0.8', 'monthly']]
   .concat(RASI_SLUGS.filter((sl, i) => rasiBuilt(i + 1)).map(sl => ['/rasi/' + sl + '/', '0.8', 'monthly']))
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
   .concat(kovilUrls)
+  .concat(calendarUrls)
   .concat([['/about.html', '0.3', 'yearly'], ['/privacy.html', '0.2', 'yearly'], ['/terms.html', '0.2', 'yearly']]);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([u, p, c]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');
