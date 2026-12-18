@@ -19,8 +19,8 @@ Rules for every task:
 | 6 | /porutham/yoni/ + /porutham/dinam/ | done 2026-12-16 |
 | 7 | /porutham/rasi-porutham/ + /porutham/rasi-athipathi/ | done 2026-12-17 |
 | 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | done 2026-12-18 |
-| 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | todo |
-| 10 | Monthly muhurtham pages May–Aug 2027 | todo |
+| 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | done 2026-12-19 |
+| 10 | Monthly muhurtham pages May–Aug 2027 – add entries 5–8 to MONTHS in tools/muhurtham-months.js (verify theipirai dates in 3+ calendars; August has no valarpirai dates – page code must handle an empty list) | todo |
 | 11 | Monthly muhurtham pages Sep–Dec 2027 | todo |
 | 12 | /rahu-kalam/ – ராகு காலம் weekly table (Chennai) + explanation | todo |
 | 13 | /emagandam/ + /kuligai/ pages | todo |

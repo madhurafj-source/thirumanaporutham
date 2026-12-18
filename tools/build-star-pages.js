@@ -234,6 +234,8 @@ function hubPage() {
 const MUHURTHAM_2027 = `2027-01-20 தை 6|2027-02-08 தை 25|2027-02-10 தை 27|2027-02-11 தை 28|2027-02-18 மாசி 6|2027-03-10 மாசி 26|2027-03-11 மாசி 27|2027-03-17 பங்குனி 3|2027-03-18 பங்குனி 4|2027-04-11 பங்குனி 28|2027-04-12 பங்குனி 29|2027-04-18 சித்திரை 5|2027-05-09 சித்திரை 26|2027-05-12 சித்திரை 29|2027-05-16 வைகாசி 2|2027-05-17 வைகாசி 3|2027-05-19 வைகாசி 5|2027-06-07 வைகாசி 24|2027-06-10 வைகாசி 27|2027-06-13 வைகாசி 30|2027-06-17 ஆனி 2|2027-07-05 ஆனி 20|2027-07-09 ஆனி 24|2027-07-14 ஆனி 29|2027-09-03 ஆவணி 17|2027-09-05 ஆவணி 19|2027-09-12 ஆவணி 26|2027-09-13 ஆவணி 27|2027-11-01 ஐப்பசி 15|2027-11-05 ஐப்பசி 19|2027-11-10 ஐப்பசி 24|2027-11-11 ஐப்பசி 25|2027-12-02 கார்த்திகை 16|2027-12-08 கார்த்திகை 22|2027-12-09 கார்த்திகை 23`.split('|');
 const MONTHS_TA = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
 
+const MU_MONTHS = require('./muhurtham-months.js'); // monthly pages /muhurtham/2027/<month>/
+
 function muhurthamPage() {
   require(path.join(ROOT, 'assets/js/panchangam.js'));
   const prefix = '../../', url = SITE + '/muhurtham/2027/';
@@ -251,14 +253,15 @@ function muhurthamPage() {
     return `<section class="mu-month"><h2>${mn} 2027 <small>${list ? list.length + ' நாட்கள்' : '–'}</small></h2>` +
       (list ? '<div class="mu-grid">' + list.map(r =>
         `<a class="mu-day" href="${prefix}panchangam/?date=${r.d}&city=chennai"><span class="mu-num">${r.day}</span><span class="mu-info"><b>${mn} ${r.day}, ${r.wd}</b><span>${r.tm} ${r.td} · வளர்பிறை</span><small>${r.tithi} · ${r.nak}</small></span></a>`).join('') + '</div>'
-        : `<p class="mu-none">${noDates[i] || 'இம்மாதம் வளர்பிறை முகூர்த்த நாட்கள் இல்லை'}</p>`) + '</section>';
+        : `<p class="mu-none">${noDates[i] || 'இம்மாதம் வளர்பிறை முகூர்த்த நாட்கள் இல்லை'}</p>`) + (MU_MONTHS.BUILT.includes(i + 1) ? `<p><a href="${MU_MONTHS.SLUG[i]}/">${mn} 2027 – தேய்பிறை நாட்கள், நல்ல நேரம், சந்திராஷ்டமம் உட்பட முழு விவரம் →</a></p>` : '') + '</section>';
   }).join('');
 
   const counts = MONTHS_TA.map((mn, i) => byMonth[i] ? mn + ' ' + byMonth[i].map(r => r.day).join(', ') : null).filter(Boolean);
   const share = '💍 *2027 திருமண முகூர்த்த நாட்கள் (வளர்பிறை)*\n\n' + counts.join('\n') + '\n\nமுழு விவரம் 👇\n' + url;
 
+  const most = Math.max(...Object.values(byMonth).map(l => l.length));
   const faq = [
-    ['2027-இல் எத்தனை வளர்பிறை முகூர்த்த நாட்கள் உள்ளன?', `2027-இல் மொத்தம் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் உள்ளன. மே, ஜூன் மாதங்களில் அதிக நாட்கள் உள்ளன.`],
+    ['2027-இல் எத்தனை வளர்பிறை முகூர்த்த நாட்கள் உள்ளன?', `2027-இல் மொத்தம் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் உள்ளன. அதிகபட்சமாக ${MONTHS_TA.filter((mn, i) => (byMonth[i] || []).length === most).join(', ')} மாதத்தில் ${most} நாட்கள் உள்ளன.`],
     ['எந்த மாதங்களில் திருமணம் நடத்துவதில்லை?', 'தமிழ் மரபில் ஆடி, புரட்டாசி, மார்கழி மாதங்களில் பொதுவாகத் திருமணங்கள் நடத்தப்படுவதில்லை. அதனால் 2027 ஆகஸ்ட், அக்டோபர் மாதங்களில் முகூர்த்த நாட்கள் இல்லை.'],
     ['வளர்பிறை முகூர்த்தம் ஏன் சிறந்தது?', 'சந்திரன் வளரும் வளர்பிறை காலம் புதிய தொடக்கங்களுக்கு உகந்தது என்று கருதப்படுவதால், திருமணத்திற்கு வளர்பிறை முகூர்த்தமே முதல் தேர்வாக உள்ளது.'],
     ['முகூர்த்த நேரம் (லக்னம்) எப்படித் தெரிந்துகொள்வது?', 'நாள் முடிவான பின், மணமக்களின் ஜாதகத்தைக் கொண்டு குடும்ப ஜோதிடர் சரியான லக்ன நேரத்தைக் குறித்துக் கொடுப்பார். ராகு காலம், எமகண்டம் தவிர்க்கப்பட வேண்டும்.']
@@ -282,7 +285,7 @@ function muhurthamPage() {
   <div class="sp-cta"><div><b>நாள் குறிக்கும் முன் பொருத்தம் பார்த்தீர்களா?</b><br><span>மணமக்களின் நட்சத்திரம் கொடுத்து 10 பொருத்தமும் மதிப்பெண்ணுடன் இலவசமாகப் பாருங்கள்.</span></div><a href="${prefix}#check">பொருத்தம் பார் →</a></div>
   <h2 class="sp-h">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
   <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-  <p class="pc-note">தேதிகள் தமிழ்ப் பஞ்சாங்கக் காலண்டர்களில் வெளியிடப்பட்டவை; திதி, நட்சத்திரம் சென்னை சூரிய உதயத்தின்படி. ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப மாறுபடலாம் – இறுதி முடிவுக்கு ஜோதிடரை அணுகவும். தேய்பிறை முகூர்த்த நாட்கள் விரைவில் சேர்க்கப்படும்.</p>
+  <p class="pc-note">தேதிகள் தமிழ்ப் பஞ்சாங்கக் காலண்டர்களில் வெளியிடப்பட்டவை; திதி, நட்சத்திரம் சென்னை சூரிய உதயத்தின்படி. ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப மாறுபடலாம் – இறுதி முடிவுக்கு ஜோதிடரை அணுகவும். தேய்பிறை முகூர்த்த நாட்கள் ${MU_MONTHS.BUILT.map(m => `<a href="${MU_MONTHS.SLUG[m - 1]}/">${MONTHS_TA[m - 1]}</a>`).join(', ')} மாதப் பக்கங்களில் உள்ளன${MU_MONTHS.BUILT.length < 11 ? '; மற்ற மாதங்கள் விரைவில் சேர்க்கப்படும்' : ''}.</p>
 </article>`;
   return layout({ prefix, title: '2027 திருமண முகூர்த்த நாட்கள் – மாதவாரியாக முழு பட்டியல் | Muhurtham Dates 2027',
     desc: `✓ 2027-இன் ${rows.length} வளர்பிறை சுப முகூர்த்த நாட்கள் ✓ தமிழ்த் தேதி, கிழமை, திதி, நட்சத்திரத்துடன் ✓ ஒரே கிளிக்கில் WhatsApp-இல் குடும்பத்துடன் பகிரலாம். இலவசம். Tamil marriage muhurtham dates 2027.`,
@@ -1503,10 +1506,12 @@ fs.writeFileSync(path.join(ROOT, 'porutham/stree-deergham/index.html'), streePag
 fs.writeFileSync(path.join(ROOT, 'porutham/vasiyam/index.html'), vasiyamPage());
 fs.writeFileSync(path.join(ROOT, 'porutham/index.html'), poruthamHubPage());
 const kovilUrls = require('./kovil.js')({ ROOT, SITE, BRAND, layout });
+const muhurthamUrls = MU_MONTHS.build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham: MUHURTHAM_2027, layout, faqHtml, faqSchema, crumbSchema, starSlugs: SLUGS, rasiSlugs: RASI_SLUGS });
 const calendarUrls = require('./calendar.js')({ ROOT, SITE, BRAND, layout, muhurtham: MUHURTHAM_2027 });
 const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly'], ['/porutham/vedhai/', '0.8', 'monthly'], ['/porutham/ganam/', '0.8', 'monthly'], ['/porutham/yoni/', '0.8', 'monthly'], ['/porutham/dinam/', '0.8', 'monthly'], ['/porutham/rasi-porutham/', '0.8', 'monthly'], ['/porutham/rasi-athipathi/', '0.8', 'monthly'], ['/porutham/mahendram/', '0.8', 'monthly'], ['/porutham/stree-deergham/', '0.8', 'monthly'], ['/porutham/vasiyam/', '0.8', 'monthly']]
   .concat(RASI_SLUGS.filter((sl, i) => rasiBuilt(i + 1)).map(sl => ['/rasi/' + sl + '/', '0.8', 'monthly']))
   .concat(SLUGS.map(sl => ['/natchathiram/' + sl + '/', '0.8', 'monthly']))
+  .concat(muhurthamUrls)
   .concat(kovilUrls)
   .concat(calendarUrls)
   .concat([['/about.html', '0.3', 'yearly'], ['/privacy.html', '0.2', 'yearly'], ['/terms.html', '0.2', 'yearly']]);

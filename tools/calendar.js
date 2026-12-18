@@ -87,6 +87,7 @@ module.exports = function buildCalendar({ ROOT, SITE, BRAND, layout, muhurtham }
     const prefix = '../../', ym = m.month, url = `${SITE}/calendar/${ym}/`, title = name(ym), year = ym.slice(0, 4);
     const mon = M[+ym.slice(5) - 1], all = daysOf(ym);
     const mu = (m.muhurtham || muhurtham.map(l => l.split(' ')[0])).filter(d => d.startsWith(ym));
+    const muSlug = M_EN[+ym.slice(5) - 1].toLowerCase(), hasMuMonth = fs.existsSync(path.join(ROOT, 'muhurtham', year, muSlug, 'index.html'));
     const hasMu = fs.existsSync(path.join(ROOT, 'muhurtham', year, 'index.html'));
     m.sections.forEach(s => s.days.forEach(x => { if (!all.includes(x.d)) throw new Error('calendar: date outside month ' + x.d); }));
     m.festivals.forEach(x => { if (!all.includes(x.d)) throw new Error('calendar: date outside month ' + x.d); });
@@ -122,6 +123,7 @@ module.exports = function buildCalendar({ ROOT, SITE, BRAND, layout, muhurtham }
   <h2 class="sp-h" id="muhurtham">${title} முகூர்த்த நாட்கள்</h2>
   ${m.muhurthamNote ? `<p>${m.muhurthamNote}</p>` : ''}
   ${mu.length ? `<div class="mu-grid">${mu.map(d => card(d, 'வளர்பிறை', [pc(d).tithi.name + ' · ' + pc(d).nakshatram.name])).join('')}</div>` : '<p class="mu-none">இம்மாதம் வளர்பிறை முகூர்த்த நாட்கள் இல்லை</p>'}
+  ${hasMuMonth ? `<p><a href="${prefix}muhurtham/${year}/${muSlug}/">${title} முகூர்த்த நாட்கள் – தேய்பிறை நாட்கள், நல்ல நேரம் உட்பட →</a></p>` : ''}
   ${hasMu ? `<p><a href="${prefix}muhurtham/${year}/">${year}-இன் முழு முகூர்த்த நாட்கள் பட்டியல் →</a></p>` : ''}
   <h2 class="sp-h" id="festivals">${title} பண்டிகைகள், விசேஷ நாட்கள்</h2>
   <div class="mu-grid">${m.festivals.map(f => card(f.d, f.name, [f.note, f.holiday ? 'தமிழ்நாடு அரசு விடுமுறை' : ''].filter(Boolean))).join('')}</div>
