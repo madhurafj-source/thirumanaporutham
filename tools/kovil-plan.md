@@ -26,7 +26,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 8 | திருநாகேஸ்வரம் (ராகு தலம்) | thirunageswaram | done 2026-12-16 |
 | 9 | கீழப்பெரும்பள்ளம் (கேது தலம்) | keezhaperumpallam | done 2026-12-17 |
 | 10 | திருச்செந்தூர் முருகன் | thiruchendur | done 2026-12-17 |
-| 11 | பழனி தண்டாயுதபாணி | palani | todo |
+| 11 | பழனி தண்டாயுதபாணி | palani | done 2026-12-18 |
 | 12 | சுவாமிமலை | swamimalai | todo |
 | 13 | ஸ்ரீரங்கம் ரங்கநாதர் | srirangam | todo |
 | 14 | தஞ்சை பெரிய கோயில் | thanjavur-brihadeeswarar | todo |
