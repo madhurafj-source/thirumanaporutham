@@ -20,8 +20,8 @@ Rules for every task:
 | 7 | /porutham/rasi-porutham/ + /porutham/rasi-athipathi/ | done 2026-12-17 |
 | 8 | /porutham/mahendram/ + /porutham/stree-deergham/ + /porutham/vasiyam/ + /porutham/ hub | done 2026-12-18 |
 | 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | done 2026-12-19 |
-| 10 | Monthly muhurtham pages May–Aug 2027 – add entries 5–8 to MONTHS in tools/muhurtham-months.js (verify theipirai dates in 3+ calendars; August has no valarpirai dates – page code must handle an empty list) | todo |
-| 11 | Monthly muhurtham pages Sep–Dec 2027 | todo |
+| 10 | Monthly muhurtham pages May–Aug 2027 | done 2026-12-20 |
+| 11 | Monthly muhurtham pages Sep–Dec 2027 – add entries 9–12 to MONTHS. NOTE: the Aavani dates in MUHURTHAM_2027 (Sep 3, 5, 12, 13) are Vakya dates, one day behind panchangam.js (Aavani 1 = Aug 17 Thirukanitham, Aug 18 Vakya), so the Tamil-date check will fail the build: show the computed date + dateNote as on the August page, and recheck the Sep rows on /muhurtham/2027/ | todo |
 | 12 | /rahu-kalam/ – ராகு காலம் weekly table (Chennai) + explanation | todo |
 | 13 | /emagandam/ + /kuligai/ pages | todo |
 | 14 | /gowri-panchangam/ – full weekly Gowri table + explanation | todo |

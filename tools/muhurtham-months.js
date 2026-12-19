@@ -5,6 +5,8 @@
  * calendars; the build fails if the paksha or Tamil date disagrees with panchangam.js.
  * Tithi, star, nalla neram, rahu kalam, chandrashtamam are computed with panchangam.js for Chennai.
  * Fields: thei (days), also (days found only in some calendars), lead + more (HTML), faq ([q, a], month-specific).
+ * Optional: noValar / noThei (text when a paksha has no dates), titleBit, h1Bit, dateNote (day → text on its card),
+ * note (HTML, shown under the cards), sources (defaults to SOURCES).
  */
 'use strict';
 const fs = require('fs');
@@ -18,6 +20,14 @@ const SOURCES = [
   ['dailycalendartamil.com', 'https://www.dailycalendartamil.com/muhurtham-dates-2027/'],
   ['calendar.tamildot.com', 'https://calendar.tamildot.com/subha-muhurtham-dates'],
   ['tamilcalendar365.com', 'https://tamilcalendar365.com/tamil-muhurtham-dates-2027/']
+];
+
+// May–August were checked in these five (2026-12-20); all agree on every listed date
+const SOURCES_MAY_AUG = [
+  ['nammacalendar.com (வாக்கியம்)', 'https://nammacalendar.com/en/muhurtham/2027/'],
+  SOURCES[1], SOURCES[2],
+  ['monthlytamilcalendar.com', 'https://monthlytamilcalendar.com/tamil-muhurtham/'],
+  ['indianweddingplanners.in', 'https://www.indianweddingplanners.in/Blogs/Tamil-Muhurtham-Dates-2027']
 ];
 
 // key = month number
@@ -45,6 +55,37 @@ const MONTHS = {
     lead: 'ஏப்ரல் 2027-இல் பங்குனிக் கடைசி முகூர்த்தங்களும், ஏப்ரல் 14 தமிழ்ப் புத்தாண்டுக்குப் பிறகு சித்திரை மாத முதல் முகூர்த்தங்களும் வருகின்றன. வளர்பிறையில் மூன்று, தேய்பிறையில் நான்கு என ஏழு நாட்கள் உள்ளன.',
     more: 'ஆண்டின் முதல் மூன்று மாதங்களில் ஞாயிற்றுக்கிழமை முகூர்த்தமே இல்லாத நிலையில், ஏப்ரலில் 4, 11, 18 என மூன்று ஞாயிற்றுக்கிழமைகள் முகூர்த்த நாட்களாக அமைகின்றன. விடுமுறை நாளில் திருமணம் நடத்த விரும்புவோர் இவற்றை முதலில் பரிசீலிக்கலாம்.',
     faq: [['சித்திரை மாதத்தில் ஏப்ரல் 2027-இல் முகூர்த்தம் உண்டா?', 'உண்டு. சித்திரை மாதம் ஏப்ரல் 14 அன்று பிறக்கிறது. வளர்பிறையில் ஏப்ரல் 18 (சித்திரை 5), தேய்பிறையில் ஏப்ரல் 23 (சித்திரை 10), ஏப்ரல் 26 (சித்திரை 13) ஆகியவை முகூர்த்த நாட்கள்.']]
+  },
+  5: {
+    thei: [3, 23, 26, 27], also: [], sources: SOURCES_MAY_AUG,
+    lead: 'மே 2027-இல் ஒன்பது முகூர்த்த நாட்கள் உள்ளன – ஜனவரி முதல் ஆகஸ்ட் வரையிலான மாதங்களில் இதுவே அதிகம். சித்திரைக் கடைசியில் மூன்று, மே 15 அன்று பிறக்கும் வைகாசியில் ஆறு. வளர்பிறையில் ஐந்து, தேய்பிறையில் நான்கு.',
+    more: 'மே 16 ஞாயிறு, மே 17 திங்கள், மே 19 புதன் என ஒரே வாரத்தில் மூன்று வளர்பிறை முகூர்த்தங்கள் வருகின்றன. பள்ளி விடுமுறைக் காலம் என்பதால் வெளியூர் உறவினர்கள் வருவது எளிது; அதே காரணத்தால் மண்டபங்களுக்கும் பயணச்சீட்டுக்கும் தேவை அதிகமாக இருக்கலாம். கோடை வெயிலையும் மனதில் வைத்து காலை முகூர்த்தம், குடிநீர், நிழல் வசதிகளைத் திட்டமிடுங்கள்.',
+    faq: [['வைகாசி மாத முகூர்த்தங்கள் மே 2027-இல் எவை?', 'வைகாசி மாதம் மே 15 அன்று பிறக்கிறது. வளர்பிறையில் மே 16, 17, 19; தேய்பிறையில் மே 23, 26, 27 ஆகியவை வைகாசி முகூர்த்தங்கள். மே 3, 9, 12 ஆகியவை சித்திரை மாதத்தில் வருகின்றன.']]
+  },
+  6: {
+    thei: [24, 25], also: [14, 23], sources: SOURCES_MAY_AUG,
+    lead: 'ஜூன் 2027-இன் முதல் பாதியில் வைகாசி, ஜூன் 16 முதல் ஆனி. வளர்பிறையில் நான்கு, தேய்பிறையில் இரண்டு என ஆறு முகூர்த்த நாட்கள் உள்ளன.',
+    more: 'ஜூன் மாதத்தில் ஒரே ஞாயிற்றுக்கிழமை முகூர்த்தம் ஜூன் 13; மற்ற ஐந்தும் திங்கள், வியாழன், வெள்ளியில் வருகின்றன. ஜூன் 24 வியாழன், 25 வெள்ளி அடுத்தடுத்த நாட்கள் என்பதால் நிச்சயதார்த்தம், திருமணம் இரண்டையும் சேர்த்துத் திட்டமிட வசதி உண்டு. பள்ளி, கல்லூரி திறக்கும் காலம் என்பதால் குடும்பத்தினரின் விடுப்பை முன்கூட்டியே கேட்டுக்கொள்ளுங்கள்.',
+    faq: [['ஆனி மாதத்தில் ஜூன் 2027-இல் முகூர்த்தம் உண்டா?', 'உண்டு. ஆனி மாதம் ஜூன் 16 அன்று பிறக்கிறது. வளர்பிறையில் ஜூன் 17 (ஆனி 2), தேய்பிறையில் ஜூன் 24 (ஆனி 9), ஜூன் 25 (ஆனி 10) ஆகியவை முகூர்த்த நாட்கள். ஜூன் 7, 10, 13 ஆகியவை வைகாசி முகூர்த்தங்கள்.']]
+  },
+  7: {
+    thei: [], also: [7], sources: SOURCES_MAY_AUG,
+    titleBit: 'ஆனி மாத வளர்பிறை தேதிகள்', h1Bit: 'Aani Valarpirai',
+    noThei: 'ஜூலை 2027-இல் தேய்பிறை முகூர்த்த நாட்கள் இல்லை. ஜூலை 17 முதல் ஆடி மாதம் என்பதால், மாதத்தின் பிற்பகுதியில் வரும் தேய்பிறை நாட்கள் முகூர்த்தப் பட்டியல்களில் இடம்பெறுவதில்லை.',
+    lead: 'ஜூலை 2027-இல் மூன்று முகூர்த்த நாட்கள் உள்ளன; மூன்றுமே ஆனி மாத வளர்பிறையில் வருகின்றன. ஜூலை 17 அன்று ஆடி பிறப்பதால், அதற்குப் பிறகு இம்மாதம் முகூர்த்தம் இல்லை.',
+    more: 'ஜூலை 14 புதன்கிழமையைத் தவறவிட்டால் அடுத்த முகூர்த்தம் ஆவணியில், ஆகஸ்ட் 20 அன்றுதான். ஆடிக்கு முன் திருமணத்தை முடிக்க விரும்பும் குடும்பங்கள் இந்த மூன்று நாட்களையே நாடும் என்பதால் மண்டபத்தைச் சீக்கிரம் உறுதி செய்யுங்கள்.',
+    faq: [['ஆடி மாதத்துக்கு முன் கடைசி முகூர்த்தம் எது?', 'ஜூலை 14 புதன்கிழமை (ஆனி 29, வளர்பிறை). ஆடி மாதம் ஜூலை 17 அன்று பிறக்கிறது. ஆடியில் திருமணங்கள் நடத்துவது வழக்கமில்லை என்பதால், அடுத்த முகூர்த்தம் ஆவணி மாதத்தில் ஆகஸ்ட் 20 அன்று வருகிறது.']]
+  },
+  8: {
+    thei: [20, 29], also: [22], sources: SOURCES_MAY_AUG,
+    titleBit: 'ஆவணி மாத தேய்பிறை தேதிகள்', h1Bit: 'Aavani Theipirai',
+    noValar: 'ஆகஸ்ட் 2027-இல் வளர்பிறை முகூர்த்த நாட்கள் இல்லை. இம்மாத வளர்பிறை ஆடி மாதத்திலேயே வந்துவிடுகிறது; ஆவணி பிறந்த பிறகு மாதக் கடைசி வரை தேய்பிறைதான். அடுத்த வளர்பிறை முகூர்த்தம் செப்டம்பர் 3 வெள்ளிக்கிழமை.',
+    lead: 'ஆகஸ்ட் 2027-இன் முதல் பாதி ஆடி மாதம் என்பதால் முகூர்த்தம் இல்லை. ஆவணி பிறந்த பிறகு இரண்டு முகூர்த்த நாட்கள் உள்ளன; இரண்டும் தேய்பிறையில் வருகின்றன.',
+    more: 'ஆகஸ்ட் 29 ஞாயிற்றுக்கிழமை என்பதால் விடுமுறை நாள் தேடுவோருக்கு ஏற்றது. வளர்பிறையில்தான் நடத்த வேண்டும் என்ற குடும்ப வழக்கம் இருந்தால் செப்டம்பர் 3, 5, 12, 13 ஆகிய நாட்களைப் பார்க்கலாம்.',
+    dateNote: { 20: 'வாக்கியக் காலண்டரில் ஆவணி 3', 29: 'வாக்கியக் காலண்டரில் ஆவணி 12' },
+    note: '<b>ஆவணி 1 எப்போது?</b> சூரியன் சிம்ம ராசிக்குள் நுழைவது ஆகஸ்ட் 17 பிற்பகலில். அதனால் திருக்கணிதப்படி ஆவணி 1 ஆகஸ்ட் 17; வாக்கியக் காலண்டர்களில் ஆகஸ்ட் 18. தமிழ்த் தேதி ஒரு நாள் மாறினாலும் ஆங்கிலத் தேதியும் கிழமையும் ஒன்றே. மேலும், nammacalendar.com குறிப்பின்படி திருக்கணித பஞ்சாங்கத்தில் ஆகஸ்ட் 20 முகூர்த்த நாளாக இல்லை; திருக்கணிதம் பின்பற்றுவோர் ஜோதிடரிடம் கேட்டு உறுதி செய்யுங்கள்.',
+    faq: [
+      ['ஆடி முடிந்த பின் முதல் முகூர்த்தம் எப்போது?', 'ஆகஸ்ட் 20 வெள்ளிக்கிழமை (ஆவணி, தேய்பிறை). வளர்பிறையில் முதல் முகூர்த்தம் செப்டம்பர் 3 வெள்ளிக்கிழமை.']]
   }
 };
 const BUILT = Object.keys(MONTHS).map(Number).sort((a, b) => a - b);
@@ -86,6 +127,8 @@ function build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham, layout, faqHtml, faqSc
     const days = l => l.map(x => x.day).join(', ');
     const sundays = all.filter(x => x.r.weekday === 0), weekend = all.filter(x => x.r.weekday === 0 || x.r.weekday === 6);
     const tm = x => x.r.tamil.month + ' ' + x.r.tamil.day;
+    if (!valar.length && !conf.noValar || !thei.length && !conf.noThei) throw new Error('muhurtham: empty paksha needs noValar/noThei text, month ' + m);
+    const list = l => l.length ? mn + ' ' + days(l) : 'இல்லை';
     const n = new Date(Date.UTC(YEAR, m, 0)).getUTCDate();
     const spans = [];
     for (let d = 1; d <= n; d++) { const t = pc(iso(m, d)).tamil.month, l = spans[spans.length - 1]; if (l && l.t === t) l.to = d; else spans.push({ t, from: d, to: d }); }
@@ -94,7 +137,7 @@ function build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham, layout, faqHtml, faqSc
     const starBy = nm => P.STARS.find(s => s.ta === nm), rasiBy = nm => P.RASIS.find(r => r.ta === nm);
     const starL = nm => `<a href="${prefix}natchathiram/${starSlugs[starBy(nm).id - 1]}/">${nm}</a>`;
     const rasiL = nm => `<a href="${prefix}rasi/${rasiSlugs[rasiBy(nm).id - 1]}/">${nm}</a>`;
-    const card = x => `<a class="mu-day" href="${href(x.date)}"><span class="mu-num">${x.day}</span><span class="mu-info"><b>${mn} ${x.day}, ${x.r.weekdayTa}</b><span>${tm(x)} · ${x.pirai}</span><small>${x.r.tithi.name} (${until(x.date, x.r.tithi.end)}${then(x, x.r.tithi)})</small><small>${x.r.nakshatram.name} (${until(x.date, x.r.nakshatram.end)}${then(x, x.r.nakshatram)})</small></span></a>`;
+    const card = x => `<a class="mu-day" href="${href(x.date)}"><span class="mu-num">${x.day}</span><span class="mu-info"><b>${mn} ${x.day}, ${x.r.weekdayTa}</b><span>${tm(x)} · ${x.pirai}</span>${conf.dateNote && conf.dateNote[x.day] ? `<small>${conf.dateNote[x.day]}</small>` : ''}<small>${x.r.tithi.name} (${until(x.date, x.r.tithi.end)}${then(x, x.r.tithi)})</small><small>${x.r.nakshatram.name} (${until(x.date, x.r.nakshatram.end)}${then(x, x.r.nakshatram)})</small></span></a>`;
     const grid = l => `<div class="mu-grid">${l.map(card).join('')}</div>`;
 
     const timeTable = `<div class="tt-wrap" data-nosnippet><table class="tt"><thead><tr><th>தேதி</th><th>நல்ல நேரம் (பகல்)</th><th>ராகு காலம்</th><th>எமகண்டம்</th></tr></thead><tbody>${all.map(x =>
@@ -119,7 +162,7 @@ function build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham, layout, faqHtml, faqSc
     }).join('')}</tbody></table></div>`;
 
     const faq = [
-      [`${name}-இல் திருமண முகூர்த்த நாட்கள் எவை?`, `மொத்தம் ${all.length} நாட்கள். வளர்பிறை: ${mn} ${days(valar)}. தேய்பிறை: ${mn} ${days(thei)}.`],
+      [`${name}-இல் திருமண முகூர்த்த நாட்கள் எவை?`, `மொத்தம் ${all.length} நாட்கள். வளர்பிறை: ${list(valar)}. தேய்பிறை: ${list(thei)}.`],
       ...conf.faq,
       [`${name}-இல் சனி, ஞாயிறு முகூர்த்தம் உண்டா?`, weekend.length
         ? `${weekend.map(x => `${mn} ${x.day} ${x.r.weekdayTa} (${x.pirai})`).join(', ')} ஆகிய நாட்கள் உள்ளன.${weekend.length === sundays.length ? ' சனிக்கிழமை முகூர்த்தம் இல்லை.' : ''}`
@@ -128,27 +171,28 @@ function build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham, layout, faqHtml, faqSc
       ['பட்டியலில் உள்ள நாளில் எந்த நேரத்திலும் திருமணம் நடத்தலாமா?', 'இல்லை. முகூர்த்த நேரத்தை (லக்னத்தை) மணமக்களின் நட்சத்திரம், ராசியைப் பார்த்து ஜோதிடர் குறித்துத் தருவார். ராகு காலம், எமகண்டம் தவிர்க்கப்படும். இந்தப் பக்கத்தில் உள்ள நல்ல நேரம் பொதுவான வழிகாட்டி மட்டுமே.']
     ];
 
-    const share = `💍 *${name} திருமண முகூர்த்த நாட்கள்*\n\nவளர்பிறை:\n${valar.map(x => `${mn} ${x.day} ${x.r.weekdayTa} (${tm(x)})`).join('\n')}\n\nதேய்பிறை:\n${thei.map(x => `${mn} ${x.day} ${x.r.weekdayTa} (${tm(x)})`).join('\n')}\n\nமுழு விவரம் 👇\n${url}`;
+    const shareList = (t, l) => l.length ? `${t}:\n${l.map(x => `${mn} ${x.day} ${x.r.weekdayTa} (${tm(x)})`).join('\n')}\n\n` : '';
+    const share = `💍 *${name} திருமண முகூர்த்த நாட்கள்*\n\n${shareList('வளர்பிறை', valar)}${shareList('தேய்பிறை', thei)}முழு விவரம் 👇\n${url}`;
     const chips = `<div class="star-chips">${BUILT.map(k => `<a href="${prefix}muhurtham/${YEAR}/${SLUG[k - 1]}/"${k === m ? ' aria-current="page"' : ''}>${MONTHS_TA[k - 1]}</a>`).join('')}<a href="${prefix}muhurtham/${YEAR}/">${YEAR} முழு ஆண்டு</a></div>`;
     const cal = iso(m, 1).slice(0, 7), hasCal = fs.existsSync(path.join(ROOT, 'content/calendar', cal + '.json'));
     const prev = BUILT.includes(m - 1) ? m - 1 : 0, next = BUILT.includes(m + 1) ? m + 1 : 0;
-    const facts = [['வளர்பிறை', mn + ' ' + days(valar)], ['தேய்பிறை', mn + ' ' + days(thei)], ['ஞாயிறு முகூர்த்தம்', sundays.length ? mn + ' ' + days(sundays) : 'இல்லை'],
+    const facts = [['வளர்பிறை', list(valar)], ['தேய்பிறை', list(thei)], ['ஞாயிறு முகூர்த்தம்', sundays.length ? mn + ' ' + days(sundays) : 'இல்லை'],
       ['தமிழ் மாதங்கள்', spans.map(s => `${s.t} (${s.from}–${s.to})`).join(', ')]];
 
     const body = `
 <nav class="crumbs"><a href="${prefix}">முகப்பு</a> › <a href="${prefix}muhurtham/${YEAR}/">${YEAR} முகூர்த்த நாட்கள்</a> › ${mn}</nav>
 <article class="star-page">
-  <h1 class="sp-title">${name} முகூர்த்த நாட்கள்<small>${EN[m - 1]} ${YEAR} Tamil Muhurtham Dates · Valarpirai &amp; Theipirai</small></h1>
+  <h1 class="sp-title">${name} முகூர்த்த நாட்கள்<small>${EN[m - 1]} ${YEAR} Tamil Muhurtham Dates · ${conf.h1Bit || 'Valarpirai &amp; Theipirai'}</small></h1>
   <p class="sp-lead">${conf.lead}</p>
   <div class="sp-facts">${facts.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
   <div class="pc-share"><a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share)}">📲 ${name} முகூர்த்த நாட்களை WhatsApp-இல் பகிர்</a></div>
   <div class="ad-slot" data-place="top"></div>
   <h2 class="sp-h" id="valarpirai">${name} வளர்பிறை முகூர்த்த நாட்கள்</h2>
-  ${grid(valar)}
+  ${valar.length ? grid(valar) : `<p>${conf.noValar}</p>`}
   <h2 class="sp-h" id="theipirai">${name} தேய்பிறை முகூர்த்த நாட்கள்</h2>
-  ${grid(thei)}
+  ${thei.length ? grid(thei) : `<p>${conf.noThei}</p>`}
   <p>${conf.more}</p>
-  <p class="pc-note">திதி, நட்சத்திரம் ஆகியவை சூரிய உதயத்தில் நடப்பவை; அடைப்புக்குறிக்குள் அவை முடியும் நேரம். ஒரு நாளைத் தொட்டால் அன்றைய முழு பஞ்சாங்கம் திறக்கும்.</p>
+${conf.note ? `  <p>${conf.note}</p>\n` : ''}  <p class="pc-note">திதி, நட்சத்திரம் ஆகியவை சூரிய உதயத்தில் நடப்பவை; அடைப்புக்குறிக்குள் அவை முடியும் நேரம். ஒரு நாளைத் தொட்டால் அன்றைய முழு பஞ்சாங்கம் திறக்கும்.</p>
   <div class="ad-slot" data-place="in_guide"></div>
   <h2 class="sp-h" id="neram">முகூர்த்த நாட்களில் நல்ல நேரம், ராகு காலம், எமகண்டம்</h2>
   <p>கௌரி பஞ்சாங்கத்தின் நல்ல நேரங்களில், ராகு காலமோ எமகண்டமோ குறுக்கிடாதவை மட்டும் கீழே உள்ளன. இது சென்னை நேரம்; மற்ற ஊர்களுக்கு <a href="${prefix}panchangam/">பஞ்சாங்கம்</a> பக்கத்தில் ஊரை மாற்றிப் பாருங்கள்.</p>
@@ -163,9 +207,9 @@ function build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham, layout, faqHtml, faqSc
   ${hasCal ? `<p><a href="${prefix}calendar/${cal}/">${name} தமிழ் காலண்டர் – விரத நாட்கள், பண்டிகைகள் →</a></p>` : ''}
   <p class="pc-note">${conf.also.length ? `<b>காலண்டருக்குக் காலண்டர் வித்தியாசம்:</b> ${mn} ${conf.also.join(', ')} சில காலண்டர்களில் மட்டும் முகூர்த்த நாளாக உள்ளது; பல காலண்டர்கள் ஒத்துப்போகாததால் பட்டியலில் சேர்க்கவில்லை. ` : ''}முகூர்த்தத் தேதிகள் வெளியான தமிழ்க் காலண்டர்களுடன் ஒப்பிடப்பட்டவை. நேரங்கள் சென்னைக்குத் திருக்கணித முறையில் கணக்கிடப்பட்டவை; வாக்கியப் பஞ்சாங்கத்தில் திதி, நட்சத்திர நேரம் மாறலாம். இறுதி முடிவை குடும்ப ஜோதிடரிடம் உறுதி செய்யுங்கள்.</p>
   ${prev || next ? `<nav class="sp-nav">${prev ? `<a href="${prefix}muhurtham/${YEAR}/${SLUG[prev - 1]}/">← ${MONTHS_TA[prev - 1]} ${YEAR}</a>` : '<span></span>'}${next ? `<a href="${prefix}muhurtham/${YEAR}/${SLUG[next - 1]}/">${MONTHS_TA[next - 1]} ${YEAR} →</a>` : ''}</nav>` : ''}
-  <div class="kv-src"><b>ஆதாரங்கள்:</b> ${SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener nofollow">${t}</a>`).join(' · ')}</div>
+  <div class="kv-src"><b>ஆதாரங்கள்:</b> ${(conf.sources || SOURCES).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener nofollow">${t}</a>`).join(' · ')}</div>
 </article>`;
-    return layout({ prefix, title: `${name} முகூர்த்த நாட்கள் – வளர்பிறை, தேய்பிறை தேதிகள் | ${EN[m - 1]} ${YEAR} Muhurtham Dates`,
+    return layout({ prefix, title: `${name} முகூர்த்த நாட்கள் – ${conf.titleBit || 'வளர்பிறை, தேய்பிறை தேதிகள்'} | ${EN[m - 1]} ${YEAR} Muhurtham Dates`,
       desc: `✓ ${name}-இன் ${all.length} திருமண முகூர்த்த நாட்கள்: ${days(all)} ✓ நல்ல நேரம், ராகு காலம், சந்திராஷ்டம ராசியுடன் ✓ WhatsApp-இல் பகிரலாம். ${EN[m - 1]} ${YEAR} Tamil wedding dates.`,
       canonical: url, body, schema: [crumbSchema([[BRAND, SITE + '/'], [`${YEAR} முகூர்த்த நாட்கள்`, `${SITE}/muhurtham/${YEAR}/`], [`${name} முகூர்த்த நாட்கள்`, url]]), faqSchema(faq)] });
   }
