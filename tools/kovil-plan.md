@@ -33,7 +33,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 15 | திருவண்ணாமலை அருணாசலேஸ்வரர் | thiruvannamalai | done 2026-12-20 |
 | 16 | ராமேஸ்வரம் ராமநாதசுவாமி | rameswaram | done 2026-12-20 |
 | 17 | காஞ்சி காமாட்சி அம்மன் | kanchi-kamakshi | done 2026-12-21 |
-| 18 | காஞ்சி ஏகாம்பரேஸ்வரர் | kanchi-ekambareswarar | todo |
+| 18 | காஞ்சி ஏகாம்பரேஸ்வரர் | kanchi-ekambareswarar | done 2026-12-21 |
 | 19 | சிதம்பரம் நடராஜர் | chidambaram | todo |
 | 20 | மயிலாப்பூர் கபாலீஸ்வரர் | mylapore-kapaleeshwarar | todo |
 | 21 | திருவாரூர் தியாகராஜர் | thiruvarur | todo |
