@@ -22,8 +22,8 @@ Rules for every task:
 | 9 | Monthly muhurtham pages Jan–Apr 2027 (/muhurtham/2027/january/ …) | done 2026-12-19 |
 | 10 | Monthly muhurtham pages May–Aug 2027 | done 2026-12-20 |
 | 11 | Monthly muhurtham pages Sep–Dec 2027 – add entries 9–12 to MONTHS. NOTE: the Aavani dates in MUHURTHAM_2027 (Sep 3, 5, 12, 13) are Vakya dates, one day behind panchangam.js (Aavani 1 = Aug 17 Thirukanitham, Aug 18 Vakya), so the Tamil-date check will fail the build: show the computed date + dateNote as on the August page, and recheck the Sep rows on /muhurtham/2027/ | done 2026-12-21 |
-| 12 | /rahu-kalam/ – ராகு காலம் weekly table (Chennai) + explanation | todo |
-| 13 | /emagandam/ + /kuligai/ pages | todo |
+| 12 | /rahu-kalam/ – ராகு காலம் weekly table (Chennai) + explanation | done 2026-12-22 |
+| 13 | /emagandam/ + /kuligai/ pages | done 2026-12-22 |
 | 14 | /gowri-panchangam/ – full weekly Gowri table + explanation | todo |
 | 15 | /chandrashtamam/ – this month's chandrashtamam dates for all 12 rasis (computed) | todo |
 | 16 | Article: செவ்வாய் தோஷம் என்றால் என்ன (verified sources) | todo |
