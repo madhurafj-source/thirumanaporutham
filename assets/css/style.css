@@ -447,3 +447,4 @@ section[id],#result{scroll-margin-top:80px}
 .loc-done{background:#eef8ec;border-color:#b9dcb2}
 #locSlotPc .loc-offer{margin:10px 0 0}
 @media (max-width:640px){.loc-offer{margin:0 14px 14px}}
+.tt td.g-ok{color:#1d5a20;font-weight:600}.tt td.g-no{color:var(--bad)}.tt.gw td,.tt.gw th{font-size:14px;padding:8px}

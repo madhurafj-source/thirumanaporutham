@@ -23,7 +23,7 @@
 
   // Gowri Panchangam (Pambu Panchangam pattern). A=Amirdha U=Uthi L=Laabam D=Dhanam S=Sugam R=Rogam O=Soram V=Visham
   var GOWRI_DAY = ['UARLDSOV', 'AVRLDSOU', 'RLDSOUVA', 'LDSOVUAR', 'DSOUAVRL', 'SOUVARLD', 'OUVARLDS'];
-  var GOWRI_NIGHT = ['DSOVUARL', 'SOUAVRLD', 'OUVARLDS', 'UARLDSOV', 'AVRLDSOU', 'RLDSOUVA', 'LDSOUVAO'];
+  var GOWRI_NIGHT = ['DSOVUARL', 'SOUAVRLD', 'OUVARLDS', 'UARLDSOV', 'AVRLDSOU', 'RLDSOUVA', 'LDSOUVAR'];
   var GOWRI_NAME = { A: ['அமிர்தம்', true], U: ['உத்தி', true], L: ['லாபம்', true], D: ['தனம்', true], S: ['சுகம்', true], R: ['ரோகம்', false], O: ['சோரம்', false], V: ['விஷம்', false] };
 
   function T(ms) { return A.MakeTime(new Date(ms)); }

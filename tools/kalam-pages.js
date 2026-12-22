@@ -77,7 +77,7 @@ module.exports = function buildKalam({ ROOT, SITE, BRAND, VER, layout, faqHtml, 
   const minLen = Math.min(...dayLens) / 8, maxLen = Math.max(...dayLens) / 8;
 
   const chips = (prefix, cur) => '<div class="star-chips">' + ORDER.map(k => `<a href="${prefix}${KINDS[k].slug}/"${k === cur ? ' aria-current="page"' : ''}>${KINDS[k].ta}</a>`).join('') +
-    `<a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம் – நல்ல நேரம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}calendar/">மாதக் காலண்டர்</a></div>`;
+    `<a href="${prefix}gowri-panchangam/">கௌரி நல்ல நேரம்</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம் – நல்ல நேரம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}calendar/">மாதக் காலண்டர்</a></div>`;
 
   const TEXT = {
     rahu: {
