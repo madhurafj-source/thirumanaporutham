@@ -36,7 +36,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 18 | காஞ்சி ஏகாம்பரேஸ்வரர் | kanchi-ekambareswarar | done 2026-12-21 |
 | 19 | சிதம்பரம் நடராஜர் | chidambaram | done 2026-12-22 |
 | 20 | மயிலாப்பூர் கபாலீஸ்வரர் | mylapore-kapaleeshwarar | done 2026-12-22 |
-| 21 | திருவாரூர் தியாகராஜர் | thiruvarur | todo |
+| 21 | திருவாரூர் தியாகராஜர் | thiruvarur | done 2026-12-23 |
 | 22 | கும்பகோணம் சாரங்கபாணி | kumbakonam-sarangapani | todo |
 | 23 | சமயபுரம் மாரியம்மன் | samayapuram | todo |
 | 24 | திருவள்ளூர் வீரராகவப் பெருமாள் | thiruvallur-veeraraghava | todo |
