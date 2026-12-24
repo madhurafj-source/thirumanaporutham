@@ -38,7 +38,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 20 | மயிலாப்பூர் கபாலீஸ்வரர் | mylapore-kapaleeshwarar | done 2026-12-22 |
 | 21 | திருவாரூர் தியாகராஜர் | thiruvarur | done 2026-12-23 |
 | 22 | கும்பகோணம் சாரங்கபாணி | kumbakonam-sarangapani | done 2026-12-23 |
-| 23 | சமயபுரம் மாரியம்மன் | samayapuram | todo |
+| 23 | சமயபுரம் மாரியம்மன் | samayapuram | done 2026-12-24 |
 | 24 | திருவள்ளூர் வீரராகவப் பெருமாள் | thiruvallur-veeraraghava | todo |
 | 25 | திருத்தணி முருகன் | thiruthani | todo |
 | 26 | பழமுதிர்சோலை | pazhamudircholai | todo |
