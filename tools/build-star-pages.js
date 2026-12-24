@@ -92,7 +92,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="kolam" aria-hidden="true"></div><div class="wrap">
   <p class="foot-brand">${BRAND} · <span>மங்களம் உண்டாகட்டும்</span></p>
-  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள் விளக்கம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}calendar/">மாதக் காலண்டர்</a><a href="${prefix}rahu-kalam/">ராகு காலம் அட்டவணை</a><a href="${prefix}gowri-panchangam/">கௌரி நல்ல நேரம்</a><a href="${prefix}chandrashtamam/">சந்திராஷ்டமம்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
+  <nav class="foot-nav"><a href="${prefix}">முகப்பு</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}natchathiram/">நட்சத்திரப் பொருத்தம் பட்டியல்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள் விளக்கம்</a><a href="${prefix}kovil/">கோயில்கள்</a><a href="${prefix}calendar/">மாதக் காலண்டர்</a><a href="${prefix}rahu-kalam/">ராகு காலம் அட்டவணை</a><a href="${prefix}gowri-panchangam/">கௌரி நல்ல நேரம்</a><a href="${prefix}chandrashtamam/">சந்திராஷ்டமம்</a><a href="${prefix}katturai/">திருமண ஜோதிடக் கட்டுரைகள்</a><a href="${prefix}about.html">எங்களைப் பற்றி</a><a href="${prefix}privacy.html">Privacy Policy</a><a href="${prefix}terms.html">Terms</a></nav>
   <p class="disclaimer">இந்தப் பொருத்தங்கள் பாரம்பரிய ஜோதிட விதிகளின் அடிப்படையில் தகவலுக்காக மட்டுமே. திருமண முடிவுக்கு முன் முழு ஜாதகத்தை அனுபவமுள்ள ஜோதிடரிடம் காட்டவும்.</p>
   <p class="copy">© Madhura Thirumana Porutham</p>
 </div></footer>
@@ -1466,7 +1466,7 @@ function poruthamHubPage() {
 
   <h2 class="sp-h">கணிப்பான் முடிவுகள் – எவ்வளவு ஜோடிகளுக்கு?</h2>
   ${verdictTable}
-  <p>ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப ஜோதிடர்களின் விதிகள் சற்று மாறுபடலாம்; ஒவ்வொரு பொருத்தப் பக்கத்திலும் அந்த வேறுபாடுகளைக் குறிப்பிட்டுள்ளோம்.</p>
+  <p>ஊர், குடும்ப வழக்கத்திற்கு ஏற்ப ஜோதிடர்களின் விதிகள் சற்று மாறுபடலாம்; ஒவ்வொரு பொருத்தப் பக்கத்திலும் அந்த வேறுபாடுகளைக் குறிப்பிட்டுள்ளோம். நட்சத்திரப் பொருத்தத்துடன் ஜாதகத்தில் தனியாகப் பார்க்கப்படும் <a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a> பற்றியும் படியுங்கள்.</p>
 
   ${faqHtml(faq)}
 </article>`;
@@ -1512,6 +1512,7 @@ const muhurthamUrls = MU_MONTHS.build({ ROOT, SITE, BRAND, MONTHS_TA, muhurtham:
 const kalamUrls = require('./kalam-pages.js')({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema });
 const gowriUrls = require('./gowri-pages.js')({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema });
 const chandraUrls = require('./chandrashtamam-pages.js')({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema, rasiSlugs: RASI_SLUGS, starSlugs: SLUGS });
+const katturaiUrls = require('./katturai.js')({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema, rasiSlugs: RASI_SLUGS });
 const calendarUrls = require('./calendar.js')({ ROOT, SITE, BRAND, layout, muhurtham: MUHURTHAM_2027 });
 const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhurtham/2027/', '0.9', 'weekly'], ['/natchathiram/', '0.9', 'monthly'], ['/rasi/', '0.9', 'monthly'], ['/porutham/', '0.9', 'monthly'], ['/porutham/rajju/', '0.8', 'monthly'], ['/porutham/vedhai/', '0.8', 'monthly'], ['/porutham/ganam/', '0.8', 'monthly'], ['/porutham/yoni/', '0.8', 'monthly'], ['/porutham/dinam/', '0.8', 'monthly'], ['/porutham/rasi-porutham/', '0.8', 'monthly'], ['/porutham/rasi-athipathi/', '0.8', 'monthly'], ['/porutham/mahendram/', '0.8', 'monthly'], ['/porutham/stree-deergham/', '0.8', 'monthly'], ['/porutham/vasiyam/', '0.8', 'monthly']]
   .concat(RASI_SLUGS.filter((sl, i) => rasiBuilt(i + 1)).map(sl => ['/rasi/' + sl + '/', '0.8', 'monthly']))
@@ -1522,6 +1523,7 @@ const urls = [['/', '1.0', 'weekly'], ['/panchangam/', '0.9', 'daily'], ['/muhur
   .concat(kalamUrls)
   .concat(gowriUrls)
   .concat(chandraUrls)
+  .concat(katturaiUrls)
   .concat([['/about.html', '0.3', 'yearly'], ['/privacy.html', '0.2', 'yearly'], ['/terms.html', '0.2', 'yearly']]);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([u, p, c]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');

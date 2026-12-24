@@ -26,8 +26,8 @@ Rules for every task:
 | 13 | /emagandam/ + /kuligai/ pages | done 2026-12-22 |
 | 14 | /gowri-panchangam/ – full weekly Gowri table + explanation | done 2026-12-23 |
 | 15 | /chandrashtamam/ – this month's chandrashtamam dates for all 12 rasis (computed) | done 2026-12-24 |
-| 16 | Article: செவ்வாய் தோஷம் என்றால் என்ன (verified sources) | todo |
-| 17 | Article: ராகு கேது தோஷம் (verified sources) | todo |
+| 16 | Article: செவ்வாய் தோஷம் என்றால் என்ன (verified sources) | done 2026-12-25 |
+| 17 | Article: ராகு கேது தோஷம் (verified sources) – add as a new entry in ARTICLES in tools/katturai.js | todo |
 | 18 | Article: ஒரே நட்சத்திரம் திருமணம் செய்யலாமா (from engine rules) | todo |
 | 19 | Article: பொருத்தம் எத்தனை இருக்க வேண்டும் | todo |
 | 20 | Article: நட்சத்திரம் கண்டுபிடிப்பது எப்படி (birth details) | todo |
