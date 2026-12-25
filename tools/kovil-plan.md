@@ -40,7 +40,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 22 | கும்பகோணம் சாரங்கபாணி | kumbakonam-sarangapani | done 2026-12-23 |
 | 23 | சமயபுரம் மாரியம்மன் | samayapuram | done 2026-12-24 |
 | 24 | திருவள்ளூர் வீரராகவப் பெருமாள் | thiruvallur-veeraraghava | done 2026-12-24 |
-| 25 | திருத்தணி முருகன் | thiruthani | todo |
+| 25 | திருத்தணி முருகன் | thiruthani | done 2026-12-25 |
 | 26 | பழமுதிர்சோலை | pazhamudircholai | todo |
 | 27 | சூரியனார் கோயில் (நவக்கிரகம்) | suriyanar-koil | todo |
 | 28 | திங்களூர் (சந்திரன்) | thingalur | todo |
