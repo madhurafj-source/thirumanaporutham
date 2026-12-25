@@ -8,17 +8,24 @@
  * onlinejyotish.com – only points found in at least two of them are stated as general rules; points where
  * they differ are written as differences. Nothing here comes from porutham.js because the star matcher does
  * not look at Mars (said on the page).
+ *
+ * ராகு கேது தோஷம் (task 17, 2026-12-26): 1, 2, 7, 8 from lagna rule in assets/js/rahu-ketu-dosham.js (shared with the
+ * browser calculator). Rule given by astroved.com (article + blog), maalaimalar.com, nakkheeran.in; matching with a
+ * similar dosham chart: astroved, maalaimalar, nakkheeran. Exceptions are single-source each → described, not applied.
+ * Kala sarpa definition: astrosage.com + astroved blog. Temples: Thirunageswaram/Kalahasti (astroved, tamilporutham).
  */
 'use strict';
 const path = require('path');
 const fs = require('fs');
 
-const PUBLISHED = { 'sevvai-dosham': '2026-12-25' };
+const PUBLISHED = { 'sevvai-dosham': '2026-12-25', 'rahu-ketu-dosham': '2026-12-26' };
 
 module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema, rasiSlugs }) {
   const P = globalThis.Porutham;
   require(path.join(ROOT, 'assets/js/sevvai-dosham.js'));
   const SD = globalThis.SevvaiDosham;
+  require(path.join(ROOT, 'assets/js/rahu-ketu-dosham.js'));
+  const RK = globalThis.RahuKetuDosham;
   const R = id => P.RASIS[id - 1];
   const hubUrl = SITE + '/katturai/';
   const articleSchema = (headline, desc, url, slug) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, description: desc, inLanguage: 'ta', mainEntityOfPage: url,
@@ -130,7 +137,7 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
   ${faqHtml(faq)}
 
   <h2 class="sp-h">தொடர்புடைய பக்கங்கள்</h2>
-  <div class="star-chips"><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}kovil/vaitheeswaran-koil/">வைத்தீஸ்வரன் கோயில்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
+  <div class="star-chips"><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}rasi/">ராசிப் பொருத்தம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}kovil/vaitheeswaran-koil/">வைத்தீஸ்வரன் கோயில்</a><a href="${prefix}katturai/rahu-ketu-dosham/">ராகு கேது தோஷம்</a><a href="${prefix}muhurtham/2027/">2027 முகூர்த்த நாட்கள்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
   <p class="pc-note">இந்தக் கட்டுரை பாரம்பரிய ஜோதிட வழக்கங்களைத் தகவலுக்காக மட்டுமே தருகிறது. ஊருக்கு ஊர், ஜோதிடருக்கு ஜோதிடர் விதிகள் மாறுபடும். திருமண முடிவுக்கு முன் முழு ஜாதகத்தையும் அனுபவமுள்ள ஜோதிடரிடம் காட்டுங்கள்.</p>
   ${srcHtml(sources)}
 </article>
@@ -141,7 +148,123 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
       card: { h: 'செவ்வாய் தோஷம் என்றால் என்ன?', sub: 'Sevvai Dosham', p: `2, 4, 7, 8, 12ஆம் இட விதி, விதிவிலக்குகள், 144 லக்ன–செவ்வாய் அட்டவணை, ஜாதகத்தைச் சரிபார்க்கும் கணிப்பான்.` } };
   }
 
-  const ARTICLES = [sevvai()];
+  // ---------------- ராகு கேது தோஷம் ----------------
+  function rahuKetu() {
+    const slug = 'rahu-ketu-dosham', prefix = '../../', url = `${SITE}/katturai/${slug}/`;
+    // self-checks of the shared rule
+    if (RK.ketuOf(1) !== 7 || RK.ketuOf(7) !== 1 || RK.ketuOf(12) !== 6) throw new Error('rahu-ketu: ketu position broken');
+    if (!RK.check(1, 1).dosham || !RK.check(1, 2).dosham || RK.check(1, 3).dosham || !RK.check(1, 8).dosham || RK.check(5, 4).dosham) throw new Error('rahu-ketu: rule check broken');
+    let dosh = 0, p17 = 0, p28 = 0;
+    const grid = P.RASIS.map(l => P.RASIS.map(r => { const c = RK.check(l.id, r.id); if (c.dosham) { dosh++; if (c.pair === '1-7') p17++; else p28++; } return c; }));
+    if (dosh !== 48 || p17 !== 24 || p28 !== 24) throw new Error('rahu-ketu: grid count mismatch');
+    const cell = c => c.dosham ? `<td class="g-no" title="தோஷம்">${c.rahuHouse}</td>` : `<td>${c.rahuHouse}</td>`;
+    const gridTable = `<div class="tt-wrap"><table class="tt gw"><thead><tr><th>லக்னம் ↓ / ராகு →</th>${P.RASIS.map(m => `<th>${m.ta}</th>`).join('')}</tr></thead><tbody>` +
+      P.RASIS.map((l, i) => `<tr><td><b>${l.ta}</b></td>${grid[i].map(cell).join('')}</tr>`).join('') + '</tbody></table></div>';
+    const rasiIn = (l, h) => R(((l - 1 + h - 1) % 12) + 1).ta;
+    const lagnaRows = P.RASIS.map(l => `<tr><td><b>${l.ta}</b></td><td>${rasiIn(l.id, 1)} / ${rasiIn(l.id, 7)}</td><td>${rasiIn(l.id, 2)} / ${rasiIn(l.id, 8)}</td></tr>`).join('');
+    const ex = { l: 4, r: 10 }, exC = RK.check(ex.l, ex.r); // Kadagam lagna, Rahu in Makaram
+    const ex2 = { l: 4, r: 11 }, ex2C = RK.check(ex2.l, ex2.r); // Kadagam lagna, Rahu in Kumbam
+    if (!exC.dosham || exC.rahuHouse !== 7 || ex2C.rahuHouse !== 8 || ex2C.ketuHouse !== 2) throw new Error('rahu-ketu: example broken');
+
+    const sources = [
+      ['astroved.com – ராகு கேது தோஷம்', 'https://www.astroved.com/articles/rahu-kethu-dosham-tamil'],
+      ['astroved.com – ராகு கேது தோஷ பரிகாரம்', 'https://www.astroved.com/tamil/blog/ragu-kethu-dosham-neenga-eliya-pariharam/'],
+      ['maalaimalar.com – முக்கியமான ஜாதக தோஷங்கள்', 'https://www.maalaimalar.com/devotional/dosharemedies/important-dosham'],
+      ['nakkheeran.in – திருமணத் தடையும் ராகு-கேது தோஷமும்', 'https://www.nakkheeran.in/idhalgal/is-there-a-connection-between-obstacles-to-marriage-and-the-rahu-ketu-dosha-12682583'],
+      ['astrosage.com – கால சர்ப்ப தோஷம்', 'https://www.astrosage.com/tamil/kaala-sarpa-dosham.asp'],
+      ['tamilporutham.in – Rahu Ketu Dosha Samyam', 'https://www.tamilporutham.in/thirumana-porutham-tips/rahu-ketu-dosha-samyam-matching-tips']
+    ];
+    const faq = [
+      ['ராகு கேது தோஷம் என்றால் என்ன?', 'ஜாதகத்தில் லக்னத்திலிருந்து எண்ணும்போது 1 (லக்னம்), 2, 7, 8 ஆகிய இடங்களில் ராகு அல்லது கேது இருந்தால் அதை ராகு கேது தோஷம் என்கிறார்கள். சர்ப்ப தோஷம், நாக தோஷம் என்றும் சொல்வார்கள். 2ஆம் இடம் குடும்பம், 7ஆம் இடம் வாழ்க்கைத் துணை சார்ந்தவை என்பதால் திருமணப் பொருத்தத்தில் இது பார்க்கப்படுகிறது.'],
+      ['லக்னத்தில் ராகு இருந்தால் 7இல் கேது இருக்குமா?', `ஆம், எப்போதும். ராகுவும் கேதுவும் ஒருவருக்கொருவர் நேர் எதிரே – ராகு இருக்கும் ராசியிலிருந்து 7ஆம் ராசியில் கேது – இருப்பார்கள். அதனால் ராகு 1இல் என்றால் கேது 7இல்; ராகு 2இல் என்றால் கேது 8இல் (மாறியும் வரும்). 12 லக்னம் × 12 ராகு ராசி = 144 சேர்க்கைகளில் ${dosh} (மூன்றில் ஒரு பங்கு) இந்த விதிப்படி தோஷ அமைப்பாக வருகின்றன.`],
+      ['ராகு கேது தோஷம் உள்ளவர் யாரைத் திருமணம் செய்யலாம்?', 'பரவலான வழக்கம்: இதே போன்ற ராகு கேது தோஷம் உள்ள ஜாதகத்தைச் சேர்ப்பது. உதாரணமாக லக்னத்தில் ராகு அல்லது கேது உள்ள ஜாதகத்துக்கு, லக்னத்தில் ராகு அல்லது கேது உள்ள ஜாதகம். தோஷத்துக்கு தோஷம் சேரும்போது பாதிப்பு குறையும் என்று கருதுகிறார்கள். இறுதி முடிவுக்கு இரண்டு ஜாதகங்களையும் முழுமையாக ஜோதிடரிடம் காட்டுங்கள்.'],
+      ['கால சர்ப்ப தோஷமும் ராகு கேது தோஷமும் ஒன்றா?', 'இல்லை. ராகு கேது தோஷம் என்பது ராகு / கேது இருக்கும் இடத்தை (1, 2, 7, 8) வைத்துப் பார்க்கப்படுகிறது. கால சர்ப்ப தோஷம் என்பது சூரியன் முதல் சனி வரை உள்ள மற்ற ஏழு கிரகங்களும் ராகுவுக்கும் கேதுவுக்கும் இடையில் ஒரு பக்கமாக அடைபட்டிருக்கும் அமைப்பு. ஒரு ஜாதகத்தில் இரண்டும் இருக்கலாம், ஒன்று மட்டும் இருக்கலாம்.'],
+      ['உங்கள் பொருத்தம் கணிப்பான் ராகு கேது தோஷம் பார்க்குமா?', 'இல்லை. எங்கள் கணிப்பான் நட்சத்திரம், ராசி அடிப்படையிலான 10 பொருத்தங்களை மட்டுமே கணக்கிடுகிறது. ராகு கேது தோஷத்துக்கு பிறந்த நேர லக்னமும் ராகு இருக்கும் ராசியும் தேவை – அவை ஜாதகக் கட்டத்தில் இருக்கும். இந்தப் பக்கத்தில் உள்ள சிறு கணிப்பானில் அவற்றைக் கொடுத்து அடிப்படை விதியைச் சரிபார்க்கலாம்.']
+    ];
+    const title = 'ராகு கேது தோஷம் என்றால் என்ன? – 1, 2, 7, 8ஆம் இட விதி, பொருத்தம், பரிகாரம் | Rahu Ketu Dosham Tamil';
+    const desc = '✓ ராகு கேது (சர்ப்ப / நாக) தோஷம் எளிய தமிழ் விளக்கம் ✓ 144 லக்ன–ராகு அட்டவணை ✓ உங்கள் ஜாதகத்தைச் சரிபார்க்க இலவச கணிப்பான். Rahu Ketu dosham.';
+    const schema = [crumbSchema([[BRAND, SITE + '/'], ['திருமண ஜோதிடக் கட்டுரைகள்', hubUrl], ['ராகு கேது தோஷம்', url]]), articleSchema('ராகு கேது தோஷம் என்றால் என்ன?', desc, url, slug), faqSchema(faq)];
+
+    const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › <a href="${prefix}katturai/">கட்டுரைகள்</a> › ராகு கேது தோஷம்</nav>
+<article class="star-page">
+  <h1 class="sp-title">ராகு கேது தோஷம் என்றால் என்ன? எப்படிப் பார்ப்பது?<small>Rahu Ketu Dosham (Sarpa / Naga Dosham) – Tamil Guide</small></h1>
+  <p class="sp-lead">செவ்வாய் தோஷத்துடன் சேர்த்து திருமணப் பேச்சில் அடிக்கடி கேட்கப்படும் இன்னொரு கேள்வி: "ராகு கேது தோஷம் இருக்கிறதா?" இதைச் சர்ப்ப தோஷம், நாக தோஷம் என்றும் சொல்வார்கள். இது எப்படிக் கணக்கிடப்படுகிறது, பொருத்தம் பார்க்கும்போது என்ன செய்கிறார்கள், கால சர்ப்ப தோஷத்திலிருந்து எப்படி வேறுபடுகிறது என்பதை எளிய தமிழில் பார்க்கலாம். கீழே உள்ள கணிப்பானில் உங்கள் ஜாதகத்தையும் சரிபார்க்கலாம்.</p>
+
+  <div class="sp-facts">
+    <div><span>தோஷ இடங்கள்</span><b>1, 2, 7, 8</b></div>
+    <div><span>எண்ணத் தொடங்கும் இடம்</span><b>லக்னம்</b></div>
+    <div><span>வேறு பெயர்கள்</span><b>சர்ப்ப தோஷம், நாக தோஷம்</b></div>
+    <div><span>பொருத்தத்தில் வழக்கம்</span><b>இதே தோஷம் உள்ள ஜாதகம்</b></div>
+  </div>
+
+  <h2 class="sp-h">ராகு கேது தோஷம் – அடிப்படை விதி</h2>
+  <p>ஜாதகக் கட்டத்தில் லக்னம் "ல" என்றும், ராகு "ரா", கேது "கே" என்றும் குறிக்கப்பட்டிருக்கும். லக்னம் உள்ள கட்டத்தை 1 என்று வைத்து, கடிகாரச் சுற்றில் (மேஷம் → ரிஷபம் → மிதுனம் …) ராகு உள்ள கட்டம் வரை எண்ணுங்கள். ராகு அல்லது கேது <b>1 (லக்னம்), 2, 7, 8</b> ஆகிய இடங்களில் ஒன்றில் இருந்தால், அடிப்படை விதிப்படி ராகு கேது தோஷம் உண்டு.</p>
+  <p>ராகுவும் கேதுவும் எப்போதும் நேர் எதிரே – ஒருவரிலிருந்து மற்றவர் 7ஆம் ராசியில் – இருப்பதால், இந்தத் தோஷம் எப்போதும் இரண்டு அச்சுகளில் ஒன்றாகவே வரும்:</p>
+  <ul>
+    <li><b>1–7 அச்சு:</b> லக்னத்தில் ராகு, 7இல் கேது – அல்லது லக்னத்தில் கேது, 7இல் ராகு.</li>
+    <li><b>2–8 அச்சு:</b> 2இல் ராகு, 8இல் கேது – அல்லது 2இல் கேது, 8இல் ராகு.</li>
+  </ul>
+  <p><b>உதாரணம்:</b> ${R(ex.l).ta} லக்னம், ராகு ${R(ex.r).ta} ராசியில் → ராகு ${exC.rahuHouse}ஆம் இடம், கேது ${R(exC.ketu).ta} = ${exC.ketuHouse}ஆம் இடம் (லக்னம்) → <span class="no">1–7 அச்சில் தோஷம்</span>. அதே லக்னத்துக்கு ராகு ${R(ex2.r).ta} ராசியில் இருந்தால் ராகு ${ex2C.rahuHouse}ஆம் இடம், கேது ${R(ex2C.ketu).ta} = ${ex2C.ketuHouse}ஆம் இடம் → <span class="no">2–8 அச்சில் தோஷம்</span>.</p>
+
+  <div class="ad-slot" data-place="top"></div>
+
+  <h2 class="sp-h">உங்கள் ஜாதகத்தில் ராகு கேது தோஷம் – சரிபார்க்கும் கணிப்பான்</h2>
+  <p class="muted-note">உங்கள் ஜாதகக் கட்டத்தைப் பார்த்து லக்னம் உள்ள ராசியையும் ராகு உள்ள ராசியையும் தேர்வு செய்யுங்கள். கேது எந்த ராசியில் என்பதை கணிப்பானே கணக்கிடும்.</p>
+  <div class="pc-controls" data-nosnippet>
+    <label>லக்னம்<select id="rkLagna"></select></label>
+    <label>ராகு இருக்கும் ராசி<select id="rkRahu"></select></label>
+  </div>
+  <div id="rkOut" aria-live="polite" data-nosnippet><p class="pc-loading">ஏற்றுகிறது…</p></div>
+  <p class="pc-note">இந்தக் கணிப்பான் 1, 2, 7, 8ஆம் இட அடிப்படை விதியை மட்டுமே பார்க்கிறது. கீழே சொல்லப்பட்டுள்ள விதிவிலக்குகளில் ஜோதிடர்களிடையே ஒருமித்த கருத்து இல்லாததால் அவற்றைக் கணிப்பானில் சேர்க்கவில்லை.</p>
+
+  ${cta(prefix)}
+
+  <h2 class="sp-h">12 லக்னம் × 12 ராகு ராசி – தோஷ அட்டவணை</h2>
+  <p>ஒவ்வொரு கட்டத்திலும் உள்ள எண் = லக்னத்திலிருந்து ராகு இருக்கும் இடம். <span class="no">சிவப்பு</span> = அடிப்படை விதிப்படி தோஷம் (ராகு 1, 2, 7, 8இல் – அப்போது கேது 7, 8, 1, 2இல்).</p>
+  ${gridTable}
+  <p>144 சேர்க்கைகளில் <b>${dosh}</b> (மூன்றில் ஒரு பங்கு) தோஷ அமைப்புகள் – ${p17} 1–7 அச்சிலும், ${p28} 2–8 அச்சிலும். அதாவது எந்த லக்னமானாலும், ராகு இருக்கக்கூடிய 12 ராசிகளில் 4 ராசிகள் இந்த விதிப்படி தோஷம் தரும். அதனால் "ராகு கேது தோஷம்" என்பது அரிதான ஒன்றல்ல; பயப்படாமல் முழு ஜாதகத்தையும் பார்ப்பதே சரி.</p>
+  <div class="tt-wrap"><table class="tt"><thead><tr><th>லக்னம்</th><th>1–7 அச்சு: ராகு / கேது இந்த ராசிகளில்</th><th>2–8 அச்சு: ராகு / கேது இந்த ராசிகளில்</th></tr></thead><tbody>${lagnaRows}</tbody></table></div>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">விதிவிலக்குகள் – ஆதாரங்கள் வேறுபடுகின்றன</h2>
+  <p>செவ்வாய் தோஷத்தைப் போல ராகு கேது தோஷத்துக்கு எல்லோரும் ஏற்கும் விதிவிலக்குப் பட்டியல் இல்லை. நாங்கள் பார்த்த ஆதாரங்கள் ஒவ்வொன்றும் வெவ்வேறு கருத்தைச் சொல்கின்றன:</p>
+  <ul>
+    <li>அந்த இடங்கள் ராகு / கேதுவுக்கு உச்ச அல்லது நட்பு வீடுகளாக இருந்தால் தோஷம் இல்லை; நீச்ச வீடுகளாக இருந்தால் பாதிப்பு அதிகம் (astroved).</li>
+    <li>7ஆம் இட ராகு / கேதுவை குரு பார்த்தால் பாதிப்பு குறையும் (tamilporutham).</li>
+    <li>தசா புக்தி சாதகமாக இருந்தால் திருமணம் தடைபடாது; பெண்ணுக்குச் செவ்வாயும் ஆணுக்குச் சுக்கிரனும் நல்ல நிலையில் இருந்தால் பாதிப்பு குறையும் (nakkheeran).</li>
+  </ul>
+  <p class="muted-note">இவை ஒவ்வொன்றும் ஒரு ஆதாரம் மட்டும் சொல்வதால், பொது விதியாக எழுதவில்லை; கணிப்பானிலும் சேர்க்கவில்லை. உங்கள் குடும்ப ஜோதிடரின் வழக்கப்படி பாருங்கள்.</p>
+
+  <h2 class="sp-h">கால சர்ப்ப தோஷம் – வேறுபாடு என்ன?</h2>
+  <p>பெயர் ஒத்திருந்தாலும் கால சர்ப்ப தோஷம் வேறு. சூரியன், சந்திரன், செவ்வாய், புதன், குரு, சுக்கிரன், சனி ஆகிய ஏழு கிரகங்களும் ராகுவுக்கும் கேதுவுக்கும் இடையே ஒரே பக்கமாக அடைபட்டிருந்தால் அது கால சர்ப்ப தோஷம். ராகு கேது தோஷம் அவை இருக்கும் இடத்தை (1, 2, 7, 8) மட்டும் வைத்துப் பார்க்கப்படுகிறது; கால சர்ப்ப தோஷம் மற்ற கிரகங்களின் நிலையையும் பார்க்கிறது. இந்தப் பக்கத்தின் கணிப்பான் கால சர்ப்ப தோஷத்தைப் பார்ப்பதில்லை.</p>
+
+  <h2 class="sp-h">திருமணப் பொருத்தத்தில் ராகு கேது தோஷம்</h2>
+  <p>நட்சத்திரப் பொருத்தம் (<a href="${prefix}porutham/">10 பொருத்தங்கள்</a>) நட்சத்திரம், ராசியை மட்டுமே வைத்துப் பார்க்கப்படுகிறது; ராகு கேது தோஷம், <a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a> இரண்டும் ஜாதகக் கட்டத்தில் உள்ள கிரக நிலையை வைத்துப் பார்க்கப்படுகின்றன. நாங்கள் பார்த்த ஆதாரங்களில் பொதுவாக உள்ள வழக்கம்:</p>
+  <ul>
+    <li>ராகு கேது தோஷம் உள்ள ஜாதகத்துக்கு, இதே போன்ற தோஷம் உள்ள ஜாதகத்தைச் சேர்ப்பது (உதாரணம்: லக்னத்தில் ராகு / கேது உள்ளவருக்கு லக்னத்தில் ராகு / கேது உள்ளவர்). தோஷத்துக்கு தோஷம் சேரும்போது பாதிப்பு குறையும் என்று கருதப்படுகிறது.</li>
+    <li>ஒருவருக்கு மட்டும் தோஷம் இருந்தால் முடிவை ஜோதிடர் முழு ஜாதகத்தையும் பார்த்துச் சொல்வது வழக்கம்.</li>
+    <li>இருவருக்கும் தோஷம் இல்லை என்றால் இந்தக் கேள்வியே இல்லை; பிறகு <a href="${prefix}porutham/rajju/">ரஜ்ஜு</a>, <a href="${prefix}porutham/vedhai/">வேதை</a> போன்ற நட்சத்திரப் பொருத்தங்களைப் பாருங்கள்.</li>
+  </ul>
+
+  <h2 class="sp-h">பரிகாரம் – மக்கள் பின்பற்றும் வழிபாடுகள்</h2>
+  <p>ராகு கேது தோஷத்துக்குப் பரிகாரமாக பரவலாகச் சொல்லப்படுபவை: நவக்கிரகத் தலங்களில் ராகுவுக்குரிய <a href="${prefix}kovil/thirunageswaram/">திருநாகேஸ்வரம்</a> (<a href="${prefix}rahu-kalam/">ராகு காலத்தில்</a> பாலபிஷேகம்), கேதுவுக்குரிய <a href="${prefix}kovil/keezhaperumpallam/">கீழப்பெரும்பள்ளம்</a>, ஆந்திராவில் உள்ள ஸ்ரீகாளஹஸ்தி கோயில் வழிபாடு; அம்மன் கோயில்கள், புற்றுக் கோயில்களில் உள்ள நாக சிலைக்கு மஞ்சள் கலந்த பால் அபிஷேகம்; நாகாபரணம் அணிந்த சிவனுக்கு வில்வ மாலை சாற்றி வழிபடுதல். எந்தப் பரிகாரம், எப்போது என்பதை உங்கள் குடும்ப ஜோதிடரிடம் கேட்டுச் செய்யுங்கள்.</p>
+
+  ${faqHtml(faq)}
+
+  <h2 class="sp-h">தொடர்புடைய பக்கங்கள்</h2>
+  <div class="star-chips"><a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}kovil/thirunageswaram/">திருநாகேஸ்வரம்</a><a href="${prefix}kovil/keezhaperumpallam/">கீழப்பெரும்பள்ளம்</a><a href="${prefix}rahu-kalam/">ராகு காலம்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
+  <p class="pc-note">இந்தக் கட்டுரை பாரம்பரிய ஜோதிட வழக்கங்களைத் தகவலுக்காக மட்டுமே தருகிறது. ஊருக்கு ஊர், ஜோதிடருக்கு ஜோதிடர் விதிகள் மாறுபடும். திருமண முடிவுக்கு முன் முழு ஜாதகத்தையும் அனுபவமுள்ள ஜோதிடரிடம் காட்டுங்கள்.</p>
+  ${srcHtml(sources)}
+</article>
+<script src="${prefix}assets/js/porutham.js?v=${VER}"></script>
+<script src="${prefix}assets/js/rahu-ketu-dosham.js?v=${VER}"></script>`;
+    return { slug, url, title, desc, body, schema, prefix,
+      card: { h: 'ராகு கேது தோஷம் என்றால் என்ன?', sub: 'Rahu Ketu Dosham', p: `1, 2, 7, 8ஆம் இட விதி, 144 லக்ன–ராகு அட்டவணை, கால சர்ப்ப தோஷ வேறுபாடு, ஜாதகத்தைச் சரிபார்க்கும் கணிப்பான்.` } };
+  }
+
+  const ARTICLES = [rahuKetu(), sevvai()];
 
   // ---------------- hub ----------------
   const prefix = '../';
@@ -170,7 +293,7 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
   const out = [['/katturai/', '0.7', 'weekly']];
   fs.mkdirSync(path.join(ROOT, 'katturai'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'katturai/index.html'), layout({ prefix, title: 'திருமண ஜோதிடக் கட்டுரைகள் – தோஷம், பொருத்தம் எளிய விளக்கம் | Marriage Astrology Tamil',
-    desc: '✓ செவ்வாய் தோஷம் போன்ற கேள்விகளுக்கு எளிய தமிழ் விளக்கம் ✓ ஆதாரங்களுடன், அட்டவணைகளுடன் ✓ முற்றிலும் இலவசம். Marriage astrology articles in Tamil.',
+    desc: '✓ செவ்வாய் தோஷம், ராகு கேது தோஷம் போன்ற கேள்விகளுக்கு எளிய தமிழ் விளக்கம் ✓ ஆதாரங்களுடன், அட்டவணைகளுடன் ✓ முற்றிலும் இலவசம். Marriage astrology articles in Tamil.',
     canonical: hubUrl, body: hubBody, schema: hubSchema }));
   ARTICLES.forEach(a => {
     const d = path.join(ROOT, 'katturai', a.slug);
