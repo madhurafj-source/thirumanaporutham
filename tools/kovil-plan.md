@@ -42,7 +42,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 24 | திருவள்ளூர் வீரராகவப் பெருமாள் | thiruvallur-veeraraghava | done 2026-12-24 |
 | 25 | திருத்தணி முருகன் | thiruthani | done 2026-12-25 |
 | 26 | பழமுதிர்சோலை | pazhamudircholai | done 2026-12-25 |
-| 27 | சூரியனார் கோயில் (நவக்கிரகம்) | suriyanar-koil | todo |
+| 27 | சூரியனார் கோயில் (நவக்கிரகம்) | suriyanar-koil | done 2026-12-26 |
 | 28 | திங்களூர் (சந்திரன்) | thingalur | todo |
 | 29 | ஆலங்குடி (குரு) | alangudi | todo |
 | 30 | கஞ்சனூர் (சுக்கிரன்) | kanjanur | todo |
