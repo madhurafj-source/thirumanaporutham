@@ -13,12 +13,16 @@
  * browser calculator). Rule given by astroved.com (article + blog), maalaimalar.com, nakkheeran.in; matching with a
  * similar dosham chart: astroved, maalaimalar, nakkheeran. Exceptions are single-source each → described, not applied.
  * Kala sarpa definition: astrosage.com + astroved blog. Temples: Thirunageswaram/Kalahasti (astroved, tamilporutham).
+ *
+ * ஒரே நட்சத்திரம் திருமணம் (task 18, 2026-12-27): all porutham results from porutham.js (match() for every same-star / rasi case;
+ * build asserts rajju always fails, vedhai never). Published same-star lists compared, not merged: astroved.com (Tamil blog),
+ * findyourfate.com (10 porutham, Tamil), hindu-blog.com; onlinejyotish.com (same star alone not a full bar).
  */
 'use strict';
 const path = require('path');
 const fs = require('fs');
 
-const PUBLISHED = { 'sevvai-dosham': '2026-12-25', 'rahu-ketu-dosham': '2026-12-26' };
+const PUBLISHED = { 'sevvai-dosham': '2026-12-25', 'rahu-ketu-dosham': '2026-12-26', 'ore-natchathiram-thirumanam': '2026-12-27' };
 
 module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema, rasiSlugs }) {
   const P = globalThis.Porutham;
@@ -254,7 +258,7 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
   ${faqHtml(faq)}
 
   <h2 class="sp-h">தொடர்புடைய பக்கங்கள்</h2>
-  <div class="star-chips"><a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}kovil/thirunageswaram/">திருநாகேஸ்வரம்</a><a href="${prefix}kovil/keezhaperumpallam/">கீழப்பெரும்பள்ளம்</a><a href="${prefix}rahu-kalam/">ராகு காலம்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
+  <div class="star-chips"><a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}kovil/thirunageswaram/">திருநாகேஸ்வரம்</a><a href="${prefix}kovil/keezhaperumpallam/">கீழப்பெரும்பள்ளம்</a><a href="${prefix}rahu-kalam/">ராகு காலம்</a><a href="${prefix}katturai/ore-natchathiram-thirumanam/">ஒரே நட்சத்திரம் திருமணம்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
   <p class="pc-note">இந்தக் கட்டுரை பாரம்பரிய ஜோதிட வழக்கங்களைத் தகவலுக்காக மட்டுமே தருகிறது. ஊருக்கு ஊர், ஜோதிடருக்கு ஜோதிடர் விதிகள் மாறுபடும். திருமண முடிவுக்கு முன் முழு ஜாதகத்தையும் அனுபவமுள்ள ஜோதிடரிடம் காட்டுங்கள்.</p>
   ${srcHtml(sources)}
 </article>
@@ -264,7 +268,162 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
       card: { h: 'ராகு கேது தோஷம் என்றால் என்ன?', sub: 'Rahu Ketu Dosham', p: `1, 2, 7, 8ஆம் இட விதி, 144 லக்ன–ராகு அட்டவணை, கால சர்ப்ப தோஷ வேறுபாடு, ஜாதகத்தைச் சரிபார்க்கும் கணிப்பான்.` } };
   }
 
-  const ARTICLES = [rahuKetu(), sevvai()];
+  // ---------------- ஒரே நட்சத்திரம் திருமணம் ----------------
+  function oreNatchathiram() {
+    const slug = 'ore-natchathiram-thirumanam', prefix = '../../', url = `${SITE}/katturai/${slug}/`;
+    const SL = ['ashwini', 'bharani', 'krithigai', 'rohini', 'mirugasirisham', 'thiruvathirai', 'punarpoosam', 'poosam', 'ayilyam',
+      'magam', 'pooram', 'uthiram', 'hastham', 'chithirai', 'swathi', 'visakam', 'anusham', 'kettai', 'moolam', 'pooradam',
+      'uthiradam', 'thiruvonam', 'avittam', 'sathayam', 'poorattathi', 'uthirattathi', 'revathi'];
+    const starA = id => `<a href="${prefix}natchathiram/${SL[id - 1]}/">${P.STARS[id - 1].ta}</a>`;
+    const KEYS = P.ORDER;
+    // every same-star case from the engine (same star, each possible rasi pair)
+    const rows = P.STARS.map(s => {
+      const rs = P.rasisForStar(s.id);
+      const cases = [];
+      rs.forEach(a => rs.forEach(b => cases.push({ a, b, m: P.match({ star: s.id, rasi: a }, { star: s.id, rasi: b }) })));
+      return { s, rs, cases, same: cases.filter(c => c.a === c.b) };
+    });
+    // self-checks: same star → same rajju always, vedhai never, verdict always 'bad'
+    rows.forEach(r => r.cases.forEach(c => {
+      const st = k => c.m.items[KEYS.indexOf(k)].status;
+      if (st('rajju') !== 'none') throw new Error('ore: same star must fail rajju');
+      if (st('vedhai') !== 'uthamam') throw new Error('ore: same star cannot be vedhai');
+      if (c.m.verdict.level !== 'bad') throw new Error('ore: verdict should be rajju-bad');
+      if (st('ganam') !== 'uthamam' || st('yoni') !== 'uthamam' || st('mahendram') !== 'none' || st('stree') !== 'none') throw new Error('ore: fixed same-star results changed');
+    }));
+    rows.forEach(r => r.same.forEach(c => { const st = k => c.m.items[KEYS.indexOf(k)].status;
+      if (st('adhipathi') !== 'uthamam' || st('rasi') !== 'madhyamam' || st('vasiyam') !== 'madhyamam') throw new Error('ore: same-rasi results changed'); }));
+    const dinamOf = id => rows[id - 1].same[0].m.items[0].status;
+    const grade = { uthamam: [], madhyamam: [], none: [] };
+    P.STARS.forEach(s => grade[dinamOf(s.id)].push(s.id));
+    if (grade.uthamam.length !== 7 || grade.madhyamam.length !== 12 || grade.none.length !== 8) throw new Error('ore: same-star grading changed');
+    const scores = rows.map(r => r.same[0].m.score);
+    const maxScore = Math.max(...scores), minScore = Math.min(...scores);
+    const twoRasi = rows.filter(r => r.rs.length === 2);
+    if (twoRasi.length !== 9) throw new Error('ore: expected 9 stars in two rasis');
+
+    // published same-star lists (checked 2026-12-27) – g = good, m = medium / with parihara, x = avoid, missing = not listed
+    const SRC = {
+      astroved: { g: [4, 6, 10, 13, 16, 22, 26, 27], m: [1, 3, 5, 7, 8, 11, 12, 14, 17, 20], x: [2, 9, 15, 18, 19, 23, 24, 25] },
+      findyourfate: { g: [4, 6, 10, 13, 16, 21, 22, 27], m: [1, 3, 5, 7, 8, 14, 25, 26], x: [] },
+      hindublog: { g: [4, 6, 8, 10, 16, 22, 26, 27], m: [], x: [3, 5, 7, 12, 13, 14, 18, 20, 21, 23, 25] }
+    };
+    const srcGrade = (k, id) => SRC[k].g.includes(id) ? 'g' : SRC[k].m.includes(id) ? 'm' : SRC[k].x.includes(id) ? 'x' : '';
+    const ours = id => ({ uthamam: 'g', madhyamam: 'm', none: 'x' })[dinamOf(id)];
+    const allGood = P.STARS.filter(s => ours(s.id) === 'g' && ['astroved', 'findyourfate', 'hindublog'].every(k => srcGrade(k, s.id) === 'g')).map(s => s.id);
+    const anyAvoid = P.STARS.filter(s => ours(s.id) === 'x' || ['astroved', 'hindublog'].some(k => srcGrade(k, s.id) === 'x')).map(s => s.id);
+    const gradesOf = id => [ours(id), srcGrade('astroved', id), srcGrade('findyourfate', id), srcGrade('hindublog', id)];
+    const mixed = P.STARS.filter(s => gradesOf(s.id).includes('g') && gradesOf(s.id).includes('x')).map(s => s.id);
+    if (allGood.join() !== '4,6,10,16,22,27') throw new Error('ore: all-agree list changed: ' + allGood.join());
+    const gCell = g => g === 'g' ? '<td class="g-ok">நல்லது</td>' : g === 'm' ? '<td>மத்திமம்</td>' : g === 'x' ? '<td class="g-no">தவிர்க்க</td>' : '<td>–</td>';
+    const cmpRows = P.STARS.map(s => `<tr><td>${starA(s.id)}</td>${gCell(ours(s.id))}${gCell(srcGrade('astroved', s.id))}${gCell(srcGrade('findyourfate', s.id))}${gCell(srcGrade('hindublog', s.id))}</tr>`).join('');
+
+    const ST = st => P.STATUS[st].ta;
+    const cls = st => st === 'uthamam' ? 'g-ok' : st === 'none' ? 'g-no' : '';
+    const ex = rows[3].same[0].m; // Rohini – Rohini
+    const breakdown = ex.items.map(i => `<tr><td>${i.info.ta}</td><td class="${cls(i.status)}">${ST(i.status)}</td></tr>`).join('');
+    const starRows = rows.map(r => `<tr><td>${starA(r.s.id)}</td><td>${r.rs.map(id => R(id).ta).join(' / ')}</td><td>${P.RAJJU_NAME[P.rajjuOf(r.s.id)].ta}</td><td class="${cls(dinamOf(r.s.id))}">${ST(dinamOf(r.s.id))}</td><td>${r.same[0].m.score}/100</td></tr>`).join('');
+    const twoRows = twoRasi.map(r => {
+      const [a, b] = r.rs;
+      const c = (x, y) => r.cases.find(q => q.a === x && q.b === y).m;
+      const rp = m => m.items[KEYS.indexOf('rasi')].status;
+      return `<tr><td>${starA(r.s.id)}</td><td>${R(a).ta} / ${R(b).ta}</td><td class="${cls(rp(c(a, a)))}">${ST(rp(c(a, a)))} · ${c(a, a).score}</td><td class="${cls(rp(c(a, b)))}">${ST(rp(c(a, b)))} · ${c(a, b).score}</td><td class="${cls(rp(c(b, a)))}">${ST(rp(c(b, a)))} · ${c(b, a).score}</td></tr>`;
+    }).join('');
+    const k3 = rows[2], k3ab = k3.cases.find(q => q.a === 1 && q.b === 2).m, k3ba = k3.cases.find(q => q.a === 2 && q.b === 1).m;
+    const names = ids => ids.map(starA).join(', ');
+
+    const sources = [
+      ['astroved.com – ஒரே ராசி நட்சத்திரத்தில் திருமணம் செய்யலாமா?', 'https://www.astroved.com/tamil/blog/ore-rasi-ore-natchathirathil-piranthavarkal-thirumanam-seyalama/'],
+      ['findyourfate.com – 10 பொருத்தம்', 'https://www.findyourfate.com/indianastro/10porutham/10poruthamtamil.htm'],
+      ['hindu-blog.com – Same Nakshatra Marriage', 'https://www.hindu-blog.com/2024/01/same-nakshatra-marriage-in-hindu.html'],
+      ['onlinejyotish.com – நட்சத்திரப் பொருத்த தோஷ நிவர்த்தி', 'https://www.onlinejyotish.com/tamil-astrology/star-match-dosha-bhanga.php'],
+      ['astroved.com – ரஜ்ஜு பொருத்தம்', 'https://www.astroved.com/articles/rajju-porutham-in-tamil']
+    ];
+    const faq = [
+      ['ஒரே நட்சத்திரத்தில் பிறந்தவர்கள் திருமணம் செய்யலாமா?', `எல்லோரும் ஏற்கும் ஒரே பதில் இல்லை. சில நட்சத்திரங்களுக்கு ஒரே நட்சத்திரத் திருமணம் நல்லது என்றும், சிலவற்றுக்குப் பரிகாரத்துடன் செய்யலாம் என்றும், சிலவற்றுக்குத் தவிர்க்க வேண்டும் என்றும் சொல்லப்படுகிறது; இந்தப் பட்டியல் ஆதாரத்துக்கு ஆதாரம் மாறுகிறது. நாங்கள் பார்த்த நான்கு பட்டியல்களிலும் (எங்கள் கணிப்பான் உட்பட) "நல்லது" என்று வருபவை: ${allGood.map(id => P.STARS[id - 1].ta).join(', ')}. ஒரே நட்சத்திரம் என்றால் ரஜ்ஜுவும் ஒன்றாகும் என்பதால் முழு ஜாதகத்தையும் ஜோதிடரிடம் காட்டுங்கள்.`],
+      ['ஒரே நட்சத்திரம் என்றால் ரஜ்ஜு பொருத்தம் இருக்குமா?', `இருக்காது. ஒரு நட்சத்திரம் ஐந்து ரஜ்ஜுகளில் ஒன்றில் மட்டுமே வரும்; அதனால் இருவருக்கும் ஒரே நட்சத்திரம் என்றால் ரஜ்ஜுவும் ஒன்றே. எங்கள் கணிப்பான் 27 நட்சத்திரங்களுக்கும் ஒரே நட்சத்திர ஜோடியில் "ரஜ்ஜு பொருத்தம் இல்லை" என்றே முடிவு காட்டும். நாங்கள் பார்த்த ஆதாரங்கள் ஒரே நட்சத்திரத்துக்கான ரஜ்ஜு விதிவிலக்கு எதையும் சொல்லவில்லை.`],
+      ['ஒரே நட்சத்திரம் ஒரே ராசி என்றால் என்ன?', 'astroved கட்டுரைப்படி ஒரே ராசி, ஒரே நட்சத்திரம் என்றால் இருவருக்கும் தசா புக்தி ஒரே காலத்தில் நடக்கும்; ஏழரைச் சனி போன்ற சிரமங்களும் ஒரே நேரத்தில் வரும் என்பதால் பெரியவர்கள் தவிர்க்கச் சொன்னார்கள்; ஒரே பாதம் என்றால் இன்னும் கவனம் தேவை என்கிறது. ஒரே ராசி, வேறு நட்சத்திரம் என்றால் தசா புக்தி வேறுபடுவதால் திருமணம் செய்யலாம் என்றும் அதே கட்டுரை சொல்கிறது.'],
+      ['ஒரே நட்சத்திரம், வேறு ராசி என்பது எப்படி வரும்?', `${twoRasi.map(r => r.s.ta).join(', ')} – இந்த ${twoRasi.length} நட்சத்திரங்களின் நான்கு பாதங்கள் இரண்டு ராசிகளில் பிரிந்து வருகின்றன. உதாரணமாக கார்த்திகை 1ஆம் பாதம் மேஷம், 2–4 பாதங்கள் ரிஷபம். அப்போது ஒரே நட்சத்திரமாக இருந்தாலும் ராசி வேறு; ராசிப் பொருத்தம் மாறும், ஆனால் ரஜ்ஜு அப்போதும் ஒன்றே.`],
+      ['ஒரே நட்சத்திரத்துக்கு எங்கள் கணிப்பான் எத்தனை மதிப்பெண் தரும்?', `ஒரே நட்சத்திரம், ஒரே ராசி என்றால் 27 நட்சத்திரங்களுக்கும் ${minScore} முதல் ${maxScore} வரை (100க்கு). கணம், யோனி, ராசி அதிபதி, வேதை எப்போதும் உத்தமம்; ராசி, வசியம் மத்திமம்; மகேந்திரம், ஸ்திரீ தீர்க்கம், ரஜ்ஜு எப்போதும் கிடைக்காது; தினம் ஏக நட்சத்திர விதிப்படி மாறும். ரஜ்ஜு இல்லாததால் முடிவு எப்போதும் "ரஜ்ஜு பொருத்தம் இல்லை – பொதுவாகப் பரிந்துரைக்கப்படுவதில்லை".`]
+    ];
+    const title = 'ஒரே நட்சத்திரம் திருமணம் செய்யலாமா? – 27 நட்சத்திர ஏக நட்சத்திரப் பட்டியல் | Same Star Marriage Tamil';
+    const desc = '✓ ஒரே நட்சத்திரத் திருமணம் – எந்த நட்சத்திரம் நல்லது, எது தவிர்க்கப்படுகிறது ✓ 4 பட்டியல்கள் ஒப்பீடு ✓ ரஜ்ஜு, ராசி முழு விவரம் தமிழில். Same nakshatra marriage.';
+    const schema = [crumbSchema([[BRAND, SITE + '/'], ['திருமண ஜோதிடக் கட்டுரைகள்', hubUrl], ['ஒரே நட்சத்திரம் திருமணம்', url]]), articleSchema('ஒரே நட்சத்திரம் திருமணம் செய்யலாமா?', desc, url, slug), faqSchema(faq)];
+
+    const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › <a href="${prefix}katturai/">கட்டுரைகள்</a> › ஒரே நட்சத்திரம் திருமணம்</nav>
+<article class="star-page">
+  <h1 class="sp-title">ஒரே நட்சத்திரம் – திருமணம் செய்யலாமா?<small>Same Nakshatra (Eka Nakshatra) Marriage – Tamil Guide</small></h1>
+  <p class="sp-lead">மணமகனுக்கும் மணமகளுக்கும் ஒரே நட்சத்திரம் – உதாரணமாக இருவரும் ரோகிணி – என்றால் பொருத்தம் எப்படி? "ஏக நட்சத்திரம்" என்று சொல்லப்படும் இந்த நிலைக்குத் தனி விதிகள் உண்டு. எங்கள் பொருத்தக் கணிப்பான் இதை எப்படிக் கணக்கிடுகிறது, ஜோதிட ஆதாரங்கள் எங்கே ஒத்துப்போகின்றன, எங்கே வேறுபடுகின்றன என்பதை 27 நட்சத்திர அட்டவணையுடன் பார்க்கலாம்.</p>
+
+  <div class="sp-facts">
+    <div><span>ரஜ்ஜு பொருத்தம்</span><b>இல்லை (எப்போதும் ஒரே ரஜ்ஜு)</b></div>
+    <div><span>வேதை தோஷம்</span><b>எப்போதும் இல்லை</b></div>
+    <div><span>எல்லாப் பட்டியலிலும் "நல்லது"</span><b>${allGood.length} நட்சத்திரங்கள்</b></div>
+    <div><span>எங்கள் மதிப்பெண் (ஒரே ராசி)</span><b>${minScore}–${maxScore} / 100</b></div>
+  </div>
+
+  <h2 class="sp-h">சுருக்கமான பதில்</h2>
+  <ul>
+    <li>ஒரே நட்சத்திரத் திருமணத்துக்கு <b>எல்லோரும் ஏற்கும் ஒரே பட்டியல் இல்லை</b>. நாங்கள் பார்த்த நான்கு பட்டியல்களிலும் "நல்லது" என்று வருபவை ${names(allGood)} மட்டுமே.</li>
+    <li>ஒரே நட்சத்திரம் என்றால் இருவரும் ஒரே <a href="${prefix}porutham/rajju/">ரஜ்ஜுவில்</a> வருவார்கள். அதனால் எங்கள் கணிப்பான் எந்த நட்சத்திரத்துக்கும் "ரஜ்ஜு பொருத்தம் இல்லை" என்றே முடிவு காட்டும்.</li>
+    <li>ஒரே நட்சத்திரம் என்பது மட்டுமே திருமணத்துக்கு முழுத் தடை ஆகாது; பாதம், ராசி, மற்ற பொருத்தங்கள், முழு ஜாதகம் பார்த்து முடிவு செய்ய வேண்டும் என்று onlinejyotish சொல்கிறது. ஒரே ராசி, ஒரே நட்சத்திரம் என்றால் தவிர்ப்பதே நல்லது என்றும் (ஒரே பாதம் என்றால் இன்னும் கவனம்), அதே நேரத்தில் சில நட்சத்திரங்களுக்கு ஒரே நட்சத்திரத் திருமணம் நல்லது என்றும் astroved கட்டுரை சொல்கிறது.</li>
+  </ul>
+
+  <div class="ad-slot" data-place="top"></div>
+
+  <h2 class="sp-h">ஒரே நட்சத்திரத்துக்கு 10 பொருத்தமும் எப்படி வரும்?</h2>
+  <p>பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் வரை எண்ணும்போது ஒரே நட்சத்திரம் என்றால் எண்ணிக்கை 1. இதனால் எண்ணிக்கையை வைத்துப் பார்க்கும் பொருத்தங்களும், இருவரின் நட்சத்திரக் குணங்களை ஒப்பிடும் பொருத்தங்களும் ஒரு நிலையான முடிவைத் தருகின்றன. உதாரணமாக இருவரும் ${starA(4)} (${R(rows[3].rs[0]).ta} ராசி) என்றால் எங்கள் கணிப்பான் தரும் முடிவு:</p>
+  <div class="tt-wrap"><table class="tt"><thead><tr><th>பொருத்தம்</th><th>ரோகிணி – ரோகிணி</th></tr></thead><tbody>${breakdown}</tbody></table></div>
+  <ul>
+    <li><b>எப்போதும் கிடைப்பவை:</b> <a href="${prefix}porutham/ganam/">கணம்</a> (ஒரே கணம்), <a href="${prefix}porutham/yoni/">யோனி</a> (ஒரே மிருகம்), <a href="${prefix}porutham/vedhai/">வேதை</a> (ஒரு நட்சத்திரம் தனக்குத்தானே வேதை ஆகாது).</li>
+    <li><b>எப்போதும் கிடைக்காதவை:</b> <a href="${prefix}porutham/mahendram/">மகேந்திரம்</a>, <a href="${prefix}porutham/stree-deergham/">ஸ்திரீ தீர்க்கம்</a> (எண்ணிக்கை 1 என்பதால்), <a href="${prefix}porutham/rajju/">ரஜ்ஜு</a> (ஒரே ரஜ்ஜு).</li>
+    <li><b>நட்சத்திரத்துக்கு நட்சத்திரம் மாறுவது:</b> <a href="${prefix}porutham/dinam/">தினப் பொருத்தம்</a> – ஏக நட்சத்திர விதிப்படி (கீழே அட்டவணை). ஒரே ராசி என்றால் <a href="${prefix}porutham/rasi-porutham/">ராசிப் பொருத்தம்</a> மத்திமம், <a href="${prefix}porutham/rasi-athipathi/">ராசி அதிபதி</a> உத்தமம் (ஒரே அதிபதி), வசியம் மத்திமம்; ராசி வேறு என்றால் இவை மாறும்.</li>
+  </ul>
+  <p>ரஜ்ஜு இல்லாததால், மதிப்பெண் எவ்வளவாக இருந்தாலும் எங்கள் கணிப்பானின் இறுதி முடிவு "ரஜ்ஜு பொருத்தம் இல்லை – பொதுவாகப் பரிந்துரைக்கப்படுவதில்லை" என்பதே.</p>
+
+  ${cta(prefix)}
+
+  <h2 class="sp-h">27 நட்சத்திரங்கள் – ஒரே நட்சத்திர ஜோடி அட்டவணை</h2>
+  <p class="muted-note">"ஏக நட்சத்திரம்" நெடுவரிசை = எங்கள் கணிப்பானில் இருவருக்கும் அதே நட்சத்திரம் என்றால் தினப் பொருத்தம். மதிப்பெண் = ஒரே நட்சத்திரம், ஒரே ராசி (இரண்டு ராசியில் வரும் நட்சத்திரங்களுக்கு முதல் ராசி).</p>
+  <div class="tt-wrap"><table class="tt"><thead><tr><th>நட்சத்திரம்</th><th>ராசி</th><th>ரஜ்ஜு</th><th>ஏக நட்சத்திரம்</th><th>மதிப்பெண்</th></tr></thead><tbody>${starRows}</tbody></table></div>
+  <p>எங்கள் கணிப்பானில் உத்தமம்: ${names(grade.uthamam)} (${grade.uthamam.length}). மத்திமம்: ${names(grade.madhyamam)} (${grade.madhyamam.length}). பொருத்தம் இல்லை: ${names(grade.none)} (${grade.none.length}).</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">ஆதாரங்கள் எப்படி வேறுபடுகின்றன?</h2>
+  <p>ஏக நட்சத்திரப் பட்டியல் ஜோதிடருக்கு ஜோதிடர் மாறுகிறது. நாங்கள் பார்த்த மூன்று வெளியீடுகளையும் எங்கள் கணிப்பானையும் கீழே ஒப்பிட்டுள்ளோம். "–" = அந்த ஆதாரம் அந்த நட்சத்திரத்தைக் குறிப்பிடவில்லை. astroved "மத்திமம்" நட்சத்திரங்களுக்குப் பரிகாரம் செய்த பின் திருமணம் செய்யலாம் என்கிறது; hindu-blog நல்லது / தவிர்க்க என இரண்டு பிரிவுகள் மட்டுமே தருகிறது.</p>
+  <div class="tt-wrap"><table class="tt gw"><thead><tr><th>நட்சத்திரம்</th><th>எங்கள் கணிப்பான்</th><th>astroved</th><th>findyourfate</th><th>hindu-blog</th></tr></thead><tbody>${cmpRows}</tbody></table></div>
+  <ul>
+    <li><b>நான்கிலும் "நல்லது":</b> ${names(allGood)}.</li>
+    <li><b>குறைந்தது ஒரு பட்டியலில் "தவிர்க்க":</b> ${names(anyAvoid)} – இவற்றுக்கு ஒரே நட்சத்திர வரன் என்றால் உங்கள் குடும்ப ஜோதிடரின் வழக்கத்தைக் கேட்டு முடிவு செய்யுங்கள்.</li>
+    <li><b>ஒரு பட்டியலில் "நல்லது", இன்னொன்றில் "தவிர்க்க":</b> ${names(mixed)} – ஆதாரங்கள் நேரெதிராக வேறுபடும் நட்சத்திரங்கள்.</li>
+  </ul>
+
+  <h2 class="sp-h">ஒரே நட்சத்திரம், வேறு ராசி</h2>
+  <p>${twoRasi.length} நட்சத்திரங்களின் பாதங்கள் இரண்டு ராசிகளில் பிரிந்து வருகின்றன. அப்போது ஒரே நட்சத்திரமாக இருந்தாலும் இருவரின் ராசி வேறாக இருக்கலாம். ராசிப் பொருத்தம் பெண் ராசியிலிருந்து ஆண் ராசி வரை எண்ணப்படுவதால், யார் எந்த ராசி என்பதைப் பொறுத்து முடிவு மாறும். உதாரணம்: கார்த்திகை – பெண் மேஷம், ஆண் ரிஷபம் என்றால் ஆண் ராசி 2ஆவது → ராசிப் பொருத்தம் ${ST(k3ab.items[KEYS.indexOf('rasi')].status)}, மதிப்பெண் ${k3ab.score}; பெண் ரிஷபம், ஆண் மேஷம் என்றால் 12ஆவது → ${ST(k3ba.items[KEYS.indexOf('rasi')].status)}, மதிப்பெண் ${k3ba.score}. எந்த நிலையிலும் ரஜ்ஜு ஒன்றே.</p>
+  <div class="tt-wrap"><table class="tt gw"><thead><tr><th>நட்சத்திரம்</th><th>ராசிகள் (அ / ஆ)</th><th>இருவரும் ஒரே ராசி (அ)</th><th>பெண் அ, ஆண் ஆ</th><th>பெண் ஆ, ஆண் அ</th></tr></thead><tbody>${twoRows}</tbody></table></div>
+  <p class="muted-note">ஒவ்வொரு கட்டத்திலும்: ராசிப் பொருத்தம் · மொத்த மதிப்பெண் (100க்கு). ராசி அதிபதி, வசியம் போன்றவையும் ராசி மாறும்போது மாறுவதால் மதிப்பெண் மாறுகிறது.</p>
+
+  <h2 class="sp-h">ஒரே நட்சத்திர வரன் வந்தால் என்ன செய்யலாம்?</h2>
+  <ul>
+    <li>முதலில் நட்சத்திரம் சரியா என்று உறுதி செய்யுங்கள் – பிறந்த நேரம் நட்சத்திர மாற்ற நேரத்துக்கு அருகில் இருந்தால் நட்சத்திரம் மாறலாம். முகப்புப் பக்கத்தில் பிறந்த தேதி, நேரம், ஊர் கொடுத்து நட்சத்திரம், பாதம், ராசியைச் சரிபார்க்கலாம்.</li>
+    <li>இருவரின் பாதமும் ராசியும் ஒன்றா வேறா என்று பாருங்கள்; ஒரே பாதம் என்றால் கூடுதல் கவனம் தேவை என்று ஆதாரங்கள் சொல்கின்றன.</li>
+    <li>நட்சத்திரப் பொருத்தத்தோடு <a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a>, <a href="${prefix}katturai/rahu-ketu-dosham/">ராகு கேது தோஷம்</a>, தசா சந்திப்பு ஆகியவற்றையும் சேர்த்து முழு ஜாதகத்தையும் ஜோதிடரிடம் காட்டுங்கள்.</li>
+  </ul>
+
+  ${faqHtml(faq)}
+
+  <h2 class="sp-h">தொடர்புடைய பக்கங்கள்</h2>
+  <div class="star-chips"><a href="${prefix}porutham/dinam/">தினப் பொருத்தம்</a><a href="${prefix}porutham/rajju/">ரஜ்ஜு பொருத்தம்</a><a href="${prefix}porutham/rasi-porutham/">ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}katturai/sevvai-dosham/">செவ்வாய் தோஷம்</a><a href="${prefix}katturai/rahu-ketu-dosham/">ராகு கேது தோஷம்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
+  <p class="pc-note">இந்தக் கட்டுரை பாரம்பரிய ஜோதிட வழக்கங்களைத் தகவலுக்காக மட்டுமே தருகிறது. ஊருக்கு ஊர், ஜோதிடருக்கு ஜோதிடர் விதிகள் மாறுபடும். திருமண முடிவுக்கு முன் முழு ஜாதகத்தையும் அனுபவமுள்ள ஜோதிடரிடம் காட்டுங்கள்.</p>
+  ${srcHtml(sources)}
+</article>`;
+    return { slug, url, title, desc, body, schema, prefix,
+      card: { h: 'ஒரே நட்சத்திரம் திருமணம் செய்யலாமா?', sub: 'Same Nakshatra Marriage', p: '27 நட்சத்திர ஏக நட்சத்திர அட்டவணை, 4 பட்டியல்கள் ஒப்பீடு, ரஜ்ஜு, ஒரே நட்சத்திரம் வேறு ராசி விளக்கம்.' } };
+  }
+
+  const ARTICLES = [oreNatchathiram(), rahuKetu(), sevvai()];
 
   // ---------------- hub ----------------
   const prefix = '../';
