@@ -47,7 +47,7 @@ Build: `NODE_PATH=/tmp/ae/node_modules node tools/build-star-pages.js` (builds /
 | 29 | ஆலங்குடி (குரு) | alangudi | done 2026-12-27 |
 | 30 | கஞ்சனூர் (சுக்கிரன்) | kanjanur | done 2026-12-27 |
 | 31 | திருநள்ளாறு (சனி) | thirunallar | done 2026-12-28 |
-| 32 | திருவெண்காடு (புதன்) | thiruvenkadu | todo |
+| 32 | திருவெண்காடு (புதன்) | thiruvenkadu | done 2026-12-28 |
 | 33 | ஒப்பிலியப்பன் கோயில் | oppiliappan | todo |
 | 34 | மதுரை கூடலழகர் | koodal-azhagar | todo |
 | 35 | ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் | srivilliputhur-andal | todo |
