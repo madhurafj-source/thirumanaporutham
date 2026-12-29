@@ -130,5 +130,23 @@
     };
   }
 
-  root.Panchangam = { compute: compute, WEEKDAY: WEEKDAY };
+  // Janma nakshatram for one instant (UTC ms): Moon's sidereal longitude (Lahiri) -> star, pada, rasi.
+  // Place does not enter here; the caller converts local birth time to UTC with the birth time zone.
+  function birthStar(ms) {
+    var lon = moonSid(ms), ni = Math.floor(lon / NAK);
+    var within = lon - ni * NAK;
+    var pada = Math.floor(within / (NAK / 4)) + 1;
+    var rasi = Math.floor(lon / 30) + 1;
+    return {
+      lon: lon,
+      starId: ni + 1, star: P.STARS[ni].ta, starEn: P.STARS[ni].en,
+      pada: pada,
+      rasiId: rasi, rasi: P.RASIS[rasi - 1].ta, rasiEn: P.RASIS[rasi - 1].en,
+      edge: Math.min(within, NAK - within) < 0.25, // ~30 min of Moon travel from a star change
+      end: findCross(moonSid, ((ni + 1) * NAK) % 360, ms, 36),
+      nextStar: P.STARS[(ni + 1) % 27].ta
+    };
+  }
+
+  root.Panchangam = { compute: compute, birthStar: birthStar, WEEKDAY: WEEKDAY };
 })(typeof window !== 'undefined' ? window : globalThis);

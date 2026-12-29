@@ -30,7 +30,7 @@ Rules for every task:
 | 17 | Article: ராகு கேது தோஷம் (verified sources) – add as a new entry in ARTICLES in tools/katturai.js | done 2026-12-26 |
 | 18 | Article: ஒரே நட்சத்திரம் திருமணம் செய்யலாமா (from engine rules) | done 2026-12-27 |
 | 19 | Article: பொருத்தம் எத்தனை இருக்க வேண்டும் | done 2026-12-28 |
-| 20 | Article: நட்சத்திரம் கண்டுபிடிப்பது எப்படி (birth details) | todo |
+| 20 | Article: நட்சத்திரம் கண்டுபிடிப்பது எப்படி (birth details) | done 2026-12-29 |
 | 21 | Star-pair pages batch 1: most searched pairs (e.g. rohini-uthiram) – 20 pages, unique computed content | todo |
 | 22 | Star-pair pages batch 2 – 20 pages | todo |
 | 23 | Star-pair pages batch 3 – 20 pages | todo |

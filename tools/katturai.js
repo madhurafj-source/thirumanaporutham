@@ -3,6 +3,11 @@
  * Linked from the footer ("திருமண ஜோதிடக் கட்டுரைகள்" → /katturai/) and contextually from guide pages.
  * Add later articles (seo-plan tasks 17–20, 26, 27) as new entries in ARTICLES.
  *
+ * நட்சத்திரம் கண்டுபிடிப்பது எப்படி (task 20, 2026-12-29): star/pada/rasi from Panchangam.birthStar()
+ * (assets/js/panchangam.js, Moon sidereal longitude, Lahiri) shared with the browser calculator
+ * (assets/js/janma-natchathiram-page.js); 27-star table from porutham.js. Traditions checked in
+ * lagnal.com (Tamil), unmesham.com, vedicastrolab.com, viaastro.com, rishtawala.in.
+ *
  * செவ்வாய் தோஷம் (task 16, 2026-12-25): counting rules come from assets/js/sevvai-dosham.js (shared with the
  * browser calculator). Traditions checked in: astroved.com (Tamil), newkerala.com, astrosage.com (Tamil),
  * onlinejyotish.com – only points found in at least two of them are stated as general rules; points where
@@ -27,7 +32,7 @@
 const path = require('path');
 const fs = require('fs');
 
-const PUBLISHED = { 'sevvai-dosham': '2026-12-25', 'rahu-ketu-dosham': '2026-12-26', 'ore-natchathiram-thirumanam': '2026-12-27', 'porutham-ethanai-irukka-vendum': '2026-12-28' };
+const PUBLISHED = { 'sevvai-dosham': '2026-12-25', 'rahu-ketu-dosham': '2026-12-26', 'ore-natchathiram-thirumanam': '2026-12-27', 'porutham-ethanai-irukka-vendum': '2026-12-28', 'natchathiram-kandupidippadhu-eppadi': '2026-12-29' };
 
 module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtml, faqSchema, crumbSchema, rasiSlugs }) {
   const P = globalThis.Porutham;
@@ -429,6 +434,129 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
   }
 
   // ---------------- பொருத்தம் எத்தனை இருக்க வேண்டும் ----------------
+  // ---------------- நட்சத்திரம் கண்டுபிடிப்பது எப்படி ----------------
+  function janmaNatchathiram() {
+    const slug = 'natchathiram-kandupidippadhu-eppadi', prefix = '../../', url = `${SITE}/katturai/${slug}/`;
+    require(path.join(ROOT, 'assets/js/panchangam.js'));
+    const PG = globalThis.Panchangam;
+    const SL = ['ashwini', 'bharani', 'krithigai', 'rohini', 'mirugasirisham', 'thiruvathirai', 'punarpoosam', 'poosam', 'ayilyam',
+      'magam', 'pooram', 'uthiram', 'hastham', 'chithirai', 'swathi', 'visakam', 'anusham', 'kettai', 'moolam', 'pooradam',
+      'uthiradam', 'thiruvonam', 'avittam', 'sathayam', 'poorattathi', 'uthirattathi', 'revathi'];
+    // worked example from the engine: 29 Dec 2026, Chennai/IST – Pooram in the morning, Uthiram after its end
+    const exMorning = PG.birthStar(Date.UTC(2026, 11, 29, 4, 30)); // 10:00 IST
+    const exEvening = PG.birthStar(Date.UTC(2026, 11, 29, 12, 30)); // 18:00 IST
+    if (exMorning.star !== 'பூரம்' || exEvening.star !== 'உத்திரம்') throw new Error('janma: worked example changed');
+    const endIst = new Date(exMorning.end + 5.5 * 3600000);
+    const endStr = `மதியம் ${endIst.getUTCHours() - 12}:${String(endIst.getUTCMinutes()).padStart(2, '0')}`;
+    // sunrise star of the same day must agree with birthStar at sunrise
+    const day = PG.compute('2026-12-29', { lat: 13.0827, lon: 80.2707, tz: 5.5 });
+    if (PG.birthStar(day.sunrise).starId !== day.nakshatram.id) throw new Error('janma: sunrise mismatch');
+    // 27-star table from porutham.js (pada -> rasi), degree spans are (id-1)*13°20' .. id*13°20'
+    const deg = n => { const d = Math.floor(n * 40 / 3), m = Math.round((n * 40 / 3 - d) * 60); return `${d}°${m ? String(m).padStart(2, '0') + '′' : ''}`; };
+    const starRows = P.STARS.map(s => {
+      const padas = [1, 2, 3, 4].map(p => R(P.rasiFor(s.id, p)).ta);
+      const same = padas.every(x => x === padas[0]);
+      return `<tr><td>${s.id}</td><td><a href="${prefix}natchathiram/${SL[s.id - 1]}/"><b>${s.ta}</b></a> <small>${s.en}</small></td><td>${deg(s.id - 1)} – ${deg(s.id)}</td><td>${same ? padas[0] : padas.map((x, i) => `${i + 1}: ${x}`).join(' · ')}</td></tr>`;
+    }).join('');
+    const splitCount = P.STARS.filter(s => P.rasisForStar(s.id).length > 1).length;
+    if (splitCount !== 9) throw new Error('janma: split-rasi star count changed');
+
+    const sources = [
+      ['lagnal.com – பிறந்த நட்சத்திரம் கண்டுபிடிக்க', 'https://lagnal.com/tamil/blog/find-birth-star-natchathiram'],
+      ['unmesham.com – How to find your nakshatra', 'https://unmesham.com/blog/how-to-find-your-nakshatra/'],
+      ['vedicastrolab.com – Nakshatra calculator / Lahiri ayanamsa', 'https://vedicastrolab.com/learn/lahiri-ayanamsa'],
+      ['viaastro.com – Nakshatra calculator', 'https://viaastro.com/nakshatra-calculator'],
+      ['rishtawala.in – Kundali matching by name', 'https://www.rishtawala.in/blog/kundali-matching-by-name'],
+      ['unmesham.com – வாக்கியம் vs திருக்கணிதம்', 'https://unmesham.com/blog/vakyam-vs-thirukanitham/']
+    ];
+    const faq = [
+      ['பிறந்த தேதி மட்டும் தெரிந்தால் நட்சத்திரம் கண்டுபிடிக்க முடியுமா?',
+        'பெரும்பாலும் ஒன்று அல்லது இரண்டு நட்சத்திரங்களுக்குள் குறுக்க முடியும். சந்திரன் ஒரு நாளில் சுமார் 13 பாகை நகர்வதால், பல நாட்களில் நள்ளிரவுக்குள் நட்சத்திரம் மாறிவிடும். மேலே உள்ள கணிப்பானில் தேதியை மட்டும் கொடுத்தால் அந்த நாளில் வரும் நட்சத்திரங்களையும், மாறும் நேரத்தையும் காட்டும். காலையா மாலையா என்பதாவது தெரிந்தால் பெரும்பாலும் உறுதி செய்துவிடலாம்.'],
+      ['பிறந்த நேரம் தெரியாவிட்டால் என்ன செய்வது?',
+        'முதலில் ஜாதகம் இருக்கிறதா என்று பாருங்கள் – நட்சத்திரம் அதில் எழுதியிருக்கும். மருத்துவமனை டிஸ்சார்ஜ் சீட்டு, பிறப்புச் சான்றிதழ், குடும்ப நாட்குறிப்பு ஆகியவற்றிலும் நேரம் இருக்கலாம். எதுவும் கிடைக்காவிட்டால் அந்த நாளின் இரண்டு நட்சத்திரங்களையும் வைத்து, மாறும் நேரத்தையும் குடும்பத்தினர் நினைவில் வைத்திருக்கும் காலை/மாலை விவரத்தையும் ஒப்பிடுங்கள். பாதம் மட்டும் உறுதியாகாமல் போகலாம்.'],
+      ['பெயரை வைத்து நட்சத்திரம் கண்டுபிடிக்கலாமா?',
+        'பெயர் பிறந்த நட்சத்திரப் பாதத்தின் எழுத்தில் தொடங்கும்படி வைக்கப்பட்டிருந்தால் மட்டுமே அது சரியாக வரும். இன்று பெரும்பாலான பெயர்கள் பிடித்திருக்கிறது என்பதற்காகவோ, குடும்பப் பெயராகவோ வைக்கப்படுகின்றன. அதனால் பெயரை வைத்து ஊகிப்பது நம்பகமான வழி அல்ல; தேதியை வைத்துக் கணக்கிடுவதே சிறந்தது.'],
+      ['காலண்டரில் உள்ள நட்சத்திரமும் என் நட்சத்திரமும் ஏன் வேறுபடுகிறது?',
+        'தமிழ் காலண்டர் அந்த நாள் சூரிய உதயத்தில் இருந்த நட்சத்திரத்தை அச்சிட்டு, அது முடியும் நேரத்தையும் தரும். நீங்கள் அந்த நேரத்துக்குப் பிறகு பிறந்திருந்தால் உங்கள் நட்சத்திரம் அடுத்தது. உதாரணம்: 29 டிசம்பர் 2026 காலண்டரில் பூரம், ' + endStr + ' வரை; அன்று மாலை பிறந்த குழந்தையின் நட்சத்திரம் உத்திரம்.'],
+      ['வேறு இணையதளம் வேறு நட்சத்திரம் காட்டுகிறதே, ஏன்?',
+        'பெரும்பாலும் இரண்டு காரணங்கள்: நேர மண்டலம் (வெளிநாட்டில் பிறந்து இந்திய நேரம் கொடுத்திருப்பது, அல்லது கோடை நேரம்) மற்றும் அயனாம்சம். நாங்கள் லாஹிரி அயனாம்சம் பயன்படுத்துகிறோம் – இந்தியப் பஞ்சாங்கங்கள் பெரும்பாலும் பயன்படுத்துவது இதுவே. ராமன் போன்ற வேறு அயனாம்சம் சுமார் ஒன்றரை பாகை வரை வேறுபடும்; நட்சத்திரம் மாறும் நேரத்துக்கு அருகில் பிறந்தவர்களுக்கு அது பாதத்தையோ நட்சத்திரத்தையோ மாற்றிவிடும். வாக்கியப் பஞ்சாங்கத்தில் எழுதப்பட்ட பழைய ஜாதகமும் சில நிமிடங்கள் முதல் சில மணி நேரம் வரை வேறுபடலாம்.']
+    ];
+    const title = 'நட்சத்திரம் கண்டுபிடிப்பது எப்படி? – பிறந்த தேதி, நேரம் வைத்து ஜன்ம நட்சத்திரம் | Birth Star Finder';
+    const desc = '✓ பிறந்த தேதி, நேரம் கொடுத்தால் நட்சத்திரம், பாதம், ராசி உடனே ✓ நேரம் தெரியாவிட்டால் அந்த நாளின் நட்சத்திரங்கள் ✓ முற்றிலும் இலவசம், தமிழில் விளக்கம். Find your birth star (janma nakshatra).';
+    const schema = [crumbSchema([[BRAND, SITE + '/'], ['திருமண ஜோதிடக் கட்டுரைகள்', hubUrl], ['நட்சத்திரம் கண்டுபிடிப்பது எப்படி', url]]),
+      articleSchema('நட்சத்திரம் கண்டுபிடிப்பது எப்படி?', desc, url, slug), faqSchema(faq)];
+
+    const body = `
+<nav class="crumbs"><a href="${prefix}">முகப்பு</a> › <a href="${prefix}katturai/">கட்டுரைகள்</a> › நட்சத்திரம் கண்டுபிடிப்பது எப்படி</nav>
+<article class="star-page">
+  <h1 class="sp-title">நட்சத்திரம் கண்டுபிடிப்பது எப்படி? என் நட்சத்திரம் என்ன?<small>How to Find Your Birth Star (Janma Nakshatra)</small></h1>
+  <p class="sp-lead">பொருத்தம் பார்க்கவோ, அர்ச்சனை செய்யவோ, ஜாதகம் எழுதவோ முதலில் கேட்பது: "உங்கள் நட்சத்திரம் என்ன?" தெரியாவிட்டால் பிறந்த தேதியும் நேரமும் இருந்தால் போதும் – கீழே உள்ள கணிப்பானில் கொடுங்கள், நட்சத்திரம், பாதம், ராசி மூன்றும் வரும். நேரம் தெரியாதவர்களுக்கு என்ன செய்வது என்பதும் இந்தப் பக்கத்தில் உள்ளது.</p>
+
+  <div class="sp-facts">
+    <div><span>தேவையானவை</span><b>பிறந்த தேதி + நேரம் + நேர மண்டலம்</b></div>
+    <div><span>ஜன்ம நட்சத்திரம்</span><b>பிறந்த நொடியில் சந்திரன் இருந்த நட்சத்திரம்</b></div>
+    <div><span>ஒரு நட்சத்திரம்</span><b>13°20′ · 4 பாதங்கள்</b></div>
+    <div><span>சந்திரன் நகர்வு</span><b>ஒரு நாளில் சுமார் 13 பாகை</b></div>
+  </div>
+
+  <h2 class="sp-h">உங்கள் நட்சத்திரம் – கணிப்பான்</h2>
+  <p class="muted-note">பிறந்த தேதி, நேரம், பிறந்த ஊரின் நேர மண்டலம் கொடுங்கள். நேரம் தெரியாவிட்டால் அதைக் காலியாக விடுங்கள் – அந்த நாளில் வரும் நட்சத்திரங்களைக் காட்டும்.</p>
+  <div class="pc-controls" data-nosnippet>
+    <label>பிறந்த தேதி<input type="date" id="jnDate"></label>
+    <label>பிறந்த நேரம் (தெரிந்தால்)<input type="time" id="jnTime"></label>
+    <label>நேர மண்டலம்<select id="jnTz"></select></label>
+  </div>
+  <div id="jnOut" aria-live="polite" data-nosnippet><p class="pc-loading">ஏற்றுகிறது…</p></div>
+  <p class="pc-note">கணக்கீடு: பிறந்த நொடியில் சந்திரனின் நிலை (லாஹிரி அயனாம்சம்) – எங்கள் <a href="${prefix}panchangam/">பஞ்சாங்கக் கணிப்பான்</a> பயன்படுத்தும் அதே முறை. முகப்புப் பக்கப் பொருத்தக் கணிப்பானிலும் பிறந்த விவரம் கொடுத்து நட்சத்திரம் கண்டுபிடிக்கலாம்.</p>
+
+  ${cta(prefix)}
+
+  <div class="ad-slot" data-place="top"></div>
+
+  <h2 class="sp-h">ஜன்ம நட்சத்திரம் என்றால் என்ன?</h2>
+  <p>நீங்கள் பிறந்த நொடியில் வானத்தில் <b>சந்திரன் எந்த நட்சத்திரப் பகுதியில் இருந்தாரோ</b>, அதுதான் உங்கள் ஜன்ம நட்சத்திரம். வான வட்டம் 360 பாகை; அதை 27 நட்சத்திரங்களாகப் பிரித்தால் ஒவ்வொன்றும் <b>13°20′</b>. ஒவ்வொரு நட்சத்திரமும் 4 பாதங்களாகப் (ஒவ்வொன்றும் 3°20′) பிரிக்கப்பட்டுள்ளது – மொத்தம் 108 பாதங்கள். 9 பாதங்கள் சேர்ந்தால் ஒரு ராசி (30°). அதனால் நட்சத்திரம் தெரிந்தால் பாதத்தை வைத்து ராசியும் தெரிந்துவிடும்; ${splitCount} நட்சத்திரங்கள் இரண்டு ராசிகளில் பரவியிருக்கின்றன (கீழே அட்டவணை).</p>
+  <p>சந்திரன் வேகமாக நகர்பவர்: ஒரு நாளில் சுமார் <b>13 பாகை</b> (12–15 பாகை வரை மாறும்). அதாவது ஒரு நட்சத்திரத்தைக் கடக்கச் சுமார் ஒரு நாள் (21–27 மணி நேரம்), ஒரு பாதத்தைக் கடக்கச் சுமார் 6 மணி நேரம். அதனால்தான் <b>பிறந்த நேரம் முக்கியம்</b>: நட்சத்திரம் மாறும் நேரத்துக்கு அருகில் பிறந்திருந்தால், ஒரு மணி நேர வித்தியாசமே பாதத்தை மாற்றும்; மிக அருகில் இருந்தால் நட்சத்திரமே மாறும்.</p>
+  <p><b>உதாரணம்:</b> 29 டிசம்பர் 2026 அன்று காலை 10 மணிக்குப் (இந்திய நேரம்) பிறந்த குழந்தையின் நட்சத்திரம் <b>${exMorning.star}</b> (${exMorning.pada}ஆம் பாதம், ${exMorning.rasi} ராசி). அதே நாள் மாலை 6 மணிக்குப் பிறந்த குழந்தையின் நட்சத்திரம் <b>${exEvening.star}</b> – ஏனெனில் ${exMorning.star} ${endStr} உடன் முடிந்துவிட்டது. ஒரே தேதி, இரண்டு நட்சத்திரங்கள்!</p>
+
+  <h2 class="sp-h">பிறந்த ஊர் முக்கியமா?</h2>
+  <p>நட்சத்திரத்துக்கு ஊரின் அட்சரேகை, தீர்க்கரேகை தேவையில்லை. ஒரே நொடியில் சந்திரன் எல்லா ஊர்களுக்கும் ஒரே இடத்தில்தான் இருப்பார். ஊர் முக்கியமாவது <b>நேர மண்டலத்துக்காக</b> மட்டுமே: "காலை 10 மணி" என்பது சென்னையிலா, சிங்கப்பூரிலா, லண்டனிலா என்பதைப் பொறுத்து உண்மையான நொடி மாறும். வெளிநாட்டில் பிறந்தவர்கள் அந்த நாட்டின் நேர மண்டலத்தைத் தேர்வு செய்யுங்கள்; கோடை நேரம் (daylight saving) இருந்த காலத்தில் பிறந்திருந்தால் அதற்கான விருப்பத்தைத் தேர்வு செய்ய வேண்டும். லக்னம் கண்டுபிடிக்கத்தான் பிறந்த ஊரின் சரியான இடம் தேவை – அது ஜாதகத்தில் பார்க்கப்படுவது.</p>
+
+  <h2 class="sp-h">காலண்டரை வைத்துக் கண்டுபிடிப்பது</h2>
+  <p>பழைய தமிழ் காலண்டர் அல்லது பஞ்சாங்கம் இருந்தால் அதிலும் பார்க்கலாம். காலண்டர் அந்த நாள் <b>சூரிய உதயத்தில்</b> இருந்த நட்சத்திரத்தையும், அது முடியும் நேரத்தையும் அச்சிடும். பிறந்த நேரம் அந்த முடிவு நேரத்துக்கு முன் என்றால் அதே நட்சத்திரம்; பின் என்றால் அடுத்த நட்சத்திரம். பிறந்த ஆண்டின் காலண்டரையே பார்க்க வேண்டும் – ஒவ்வொரு ஆண்டும் தேதிகள் மாறும். பழைய குறிப்புகளில் நாழிகையில் நேரம் எழுதியிருந்தால் (1 நாழிகை = 24 நிமிடம், சூரிய உதயத்திலிருந்து எண்ணுவது) அதை மணி நேரமாக மாற்றிக் கொள்ளுங்கள். எங்கள் <a href="${prefix}panchangam/">பஞ்சாங்கப் பக்கத்தில்</a> எந்தத் தேதியையும் தேர்வு செய்து அன்றைய நட்சத்திரமும் முடிவு நேரமும் பார்க்கலாம்.</p>
+
+  <div class="ad-slot" data-place="in_guide"></div>
+
+  <h2 class="sp-h">நேரம் தெரியாவிட்டால்?</h2>
+  <ul>
+    <li><b>ஜாதகம்:</b> எழுதிய ஜாதகம் இருந்தால் நட்சத்திரம், பாதம், ராசி அதிலேயே இருக்கும்.</li>
+    <li><b>ஆவணங்கள்:</b> மருத்துவமனை டிஸ்சார்ஜ் சீட்டு, பிறப்புச் சான்றிதழ், குடும்ப நாட்குறிப்பு.</li>
+    <li><b>தேதி மட்டும்:</b> மேலே கணிப்பானில் தேதியை மட்டும் கொடுங்கள். அந்த நாள் முழுவதும் ஒரே நட்சத்திரம் என்றால் அதுவே உங்களுடையது. இரண்டு வந்தால், மாறும் நேரத்தையும் "காலையில் பிறந்தார் / இரவில் பிறந்தார்" என்ற குடும்ப நினைவையும் ஒப்பிடுங்கள்.</li>
+    <li><b>பெயரை வைத்து ஊகிக்காதீர்கள்:</b> பெயர் நட்சத்திரப் பாத எழுத்தில் வைக்கப்பட்டிருந்தால் மட்டுமே அந்த முறை சரியாகும். இன்று பெரும்பாலும் அப்படி வைப்பதில்லை.</li>
+  </ul>
+
+  <h2 class="sp-h">27 நட்சத்திரங்கள் – பாதம், ராசி அட்டவணை</h2>
+  <p>ஒவ்வொரு நட்சத்திரத்தின் வானப் பகுதியும், அதன் பாதங்கள் எந்த ராசியில் வருகின்றன என்பதும்:</p>
+  <div class="tt-wrap"><table class="tt"><thead><tr><th>#</th><th>நட்சத்திரம்</th><th>பாகை</th><th>பாதம் → ராசி</th></tr></thead><tbody>${starRows}</tbody></table></div>
+  <p class="pc-note">பாகைகள் மேஷம் தொடக்கத்திலிருந்து (அயனாம்சம் கழித்த சாயன நிலை). அட்டவணை எங்கள் பொருத்தக் கணிப்பானின் தரவிலிருந்து உருவாக்கப்பட்டது.</p>
+
+  <h2 class="sp-h">ஏன் சில நேரம் வேறு நட்சத்திரம் வருகிறது?</h2>
+  <p>நட்சத்திரம் மாறும் நேரத்துக்கு மிக அருகில் பிறந்தவர்களுக்கு, கணக்கிடும் முறையைப் பொறுத்து முடிவு மாறலாம். நாங்கள் <b>லாஹிரி அயனாம்சம்</b> பயன்படுத்துகிறோம் – இந்திய அரசின் நாட்காட்டி சீர்திருத்தக் குழு பரிந்துரைத்த, பெரும்பாலான இந்தியப் பஞ்சாங்கங்கள் பயன்படுத்தும் முறை. ராமன் அயனாம்சம் சுமார் ஒன்றரை பாகை வேறுபடும்; அது சந்திரனின் சுமார் மூன்று மணி நேர நகர்வுக்குச் சமம். வாக்கியப் பஞ்சாங்கத்தில் எழுதப்பட்ட பழைய ஜாதகங்களில் நட்சத்திர முடிவு நேரம் சில நிமிடங்கள் முதல் சில மணி நேரம் வரை வேறுபடலாம். உங்கள் பிறந்த நேரம் மாற்றத்துக்கு அருகில் இருந்தால் கணிப்பான் எச்சரிக்கும் – அப்போது குடும்ப ஜாதகத்தில் உள்ளதையே வைத்துக்கொள்ளுங்கள்.</p>
+
+  ${faqHtml(faq)}
+
+  <h2 class="sp-h">தொடர்புடைய பக்கங்கள்</h2>
+  <div class="star-chips"><a href="${prefix}natchathiram/">27 நட்சத்திரங்கள்</a><a href="${prefix}rasi/">12 ராசிப் பொருத்தம்</a><a href="${prefix}porutham/">10 பொருத்தங்கள்</a><a href="${prefix}panchangam/">இன்றைய பஞ்சாங்கம்</a><a href="${prefix}katturai/porutham-ethanai-irukka-vendum/">பொருத்தம் எத்தனை இருக்க வேண்டும்?</a><a href="${prefix}katturai/ore-natchathiram-thirumanam/">ஒரே நட்சத்திரம் திருமணம்</a><a href="${prefix}katturai/">எல்லாக் கட்டுரைகளும்</a></div>
+  <p class="pc-note">இந்தக் கட்டுரை பாரம்பரிய ஜோதிட வழக்கங்களைத் தகவலுக்காக மட்டுமே தருகிறது. திருமண முடிவுக்கு முன் முழு ஜாதகத்தையும் அனுபவமுள்ள ஜோதிடரிடம் காட்டுங்கள்.</p>
+  ${srcHtml(sources)}
+</article>
+<script src="${prefix}assets/js/porutham.js?v=${VER}"></script>
+<script src="${prefix}assets/vendor/astronomy.browser.min.js"></script>
+<script src="${prefix}assets/js/panchangam.js?v=${VER}"></script>
+<script src="${prefix}assets/js/janma-natchathiram-page.js?v=${VER}"></script>`;
+    return { slug, url, title, desc, body, schema, prefix,
+      card: { h: 'நட்சத்திரம் கண்டுபிடிப்பது எப்படி?', sub: 'Find Your Birth Star', p: 'பிறந்த தேதி, நேரம் வைத்து ஜன்ம நட்சத்திரம், பாதம், ராசி கண்டுபிடிக்கும் கணிப்பான் + நேரம் தெரியாதவர்களுக்கான வழிகள்.' } };
+  }
+
   function ethanaiPorutham() {
     const slug = 'porutham-ethanai-irukka-vendum', prefix = '../../', url = `${SITE}/katturai/${slug}/`;
     const SL = ['ashwini', 'bharani', 'krithigai', 'rohini', 'mirugasirisham', 'thiruvathirai', 'punarpoosam', 'poosam', 'ayilyam',
@@ -591,7 +719,7 @@ module.exports = function buildKatturai({ ROOT, SITE, BRAND, VER, layout, faqHtm
       card: { h: 'திருமணப் பொருத்தம் எத்தனை இருக்க வேண்டும்?', sub: 'How Many Porutham Needed', p: '10இல் எத்தனை போதும் – ஆதாரங்கள் ஒப்பீடு, 1296 ஜோடிகளின் கணக்கு, ரஜ்ஜு ஏன் கட்டாயம், உதாரணங்கள்.' } };
   }
 
-  const ARTICLES = [ethanaiPorutham(), oreNatchathiram(), rahuKetu(), sevvai()];
+  const ARTICLES = [janmaNatchathiram(), ethanaiPorutham(), oreNatchathiram(), rahuKetu(), sevvai()];
 
   // ---------------- hub ----------------
   const prefix = '../';
