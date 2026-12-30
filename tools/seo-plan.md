@@ -31,7 +31,7 @@ Rules for every task:
 | 18 | Article: ஒரே நட்சத்திரம் திருமணம் செய்யலாமா (from engine rules) | done 2026-12-27 |
 | 19 | Article: பொருத்தம் எத்தனை இருக்க வேண்டும் | done 2026-12-28 |
 | 20 | Article: நட்சத்திரம் கண்டுபிடிப்பது எப்படி (birth details) | done 2026-12-29 |
-| 21 | Star-pair pages batch 1: most searched pairs (e.g. rohini-uthiram) – 20 pages, unique computed content | todo |
+| 21 | Star-pair pages batch 1: most searched pairs (e.g. rohini-uthiram) – 20 pages, unique computed content | done 2026-12-30 |
 | 22 | Star-pair pages batch 2 – 20 pages | todo |
 | 23 | Star-pair pages batch 3 – 20 pages | todo |
 | 24 | Technical: per-page OG images (share card style), image alt text, lazy fonts, Lighthouse fixes | todo |
